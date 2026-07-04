@@ -181,6 +181,37 @@
             border-color: var(--primary);
             background-color: #eff6ff;
         }
+        .option-label.correct{
+
+    background:#dcfce7;
+
+    border:2px solid #16a34a;
+
+    color:#166534;
+
+    font-weight:bold;
+
+}
+
+.option-label.wrong{
+
+    background:#fee2e2;
+
+    border:2px solid #dc2626;
+
+    color:#991b1b;
+
+    font-weight:bold;
+
+}
+
+.option-label.disabled{
+
+    pointer-events:none;
+
+    opacity:.95;
+
+}
 
         .option-label input {
             margin-right: 1rem;
@@ -720,6 +751,7 @@
 }
         ];
 
+        let answeredQuestions = {};
         let currentIndex = 0;
         let userAnswers = {};
         let timerInterval;
@@ -788,7 +820,7 @@
             for (const [key, value] of Object.entries(data.options)) {
                 const isSelected = userAnswers[currentIndex] === key;
                 const div = document.createElement('div');
-                div.className = `option-label ${isSelected ? 'selected' : ''}`;
+                div.className="option-label";
                 div.onclick = () => selectAnswer(key);
                 
                 div.innerHTML = `
@@ -798,7 +830,33 @@
                 `;
                 optionsArea.appendChild(div);
             }
+            if(answeredQuestions[currentIndex]){
 
+    const benar=quizData[currentIndex].answer;
+
+    const user=userAnswers[currentIndex];
+
+    document.querySelectorAll(".option-label").forEach((el,index)=>{
+
+        const pilihan=["A","B","C","D"][index];
+
+        el.classList.add("disabled");
+
+        if(pilihan===benar){
+
+            el.classList.add("correct");
+
+        }
+
+        if(pilihan===user && user!==benar){
+
+            el.classList.add("wrong");
+
+        }
+
+    });
+
+}
             // Update button states
             document.getElementById('btnPrev').style.visibility = currentIndex === 0 ? 'hidden' : 'visible';
             document.getElementById('btnNext').innerText = currentIndex === quizData.length - 1 ? 'Selesai' : 'Selanjutnya';
@@ -813,11 +871,37 @@
             loadQuestion(); // reload to show selected state
         }
 
-        function clearAnswer() {
-            delete userAnswers[currentIndex];
-            const navBtn = document.getElementById(`navBtn-${currentIndex}`);
-            navBtn.classList.remove('answered');
-            loadQuestion();
+    function selectAnswer(key){
+
+    if(answeredQuestions[currentIndex]) return;
+
+    userAnswers[currentIndex]=key;
+
+    answeredQuestions[currentIndex]=true;
+
+    const benar=quizData[currentIndex].answer;
+
+    document.querySelectorAll(".option-label").forEach((el,index)=>{
+
+        const pilihan=["A","B","C","D"][index];
+
+        el.classList.add("disabled");
+
+        if(pilihan===benar){
+
+            el.classList.add("correct");
+
+        }
+
+        if(pilihan===key && key!==benar){
+
+            el.classList.add("wrong");
+
+        }
+
+    });
+
+    document.getElementById(`navBtn-${currentIndex}`).classList.add("answered");
         }
 
         function nextQuestion() {
