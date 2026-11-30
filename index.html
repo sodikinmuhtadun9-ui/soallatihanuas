@@ -685,114 +685,1164 @@
         // =========================================================================
         // 3. DATA SOAL ADMINISTRASI SERVER (STSI4302) - 50 SOAL
         // =========================================================================
-        const soalAdminServer = [
-            { id: 1, text: "Tugas utama seorang administrator server dalam mengelola infrastruktur teknologi informasi organisasi adalah...", options: { A: "Merancang antarmuka pengguna aplikasi mobile", B: "Memastikan ketersediaan, keamanan, keandalan, dan kinerja optimal layanan server secara berkelanjutan", C: "Membuat konten pemasaran media sosial", D: "Menulis dokumen kontrak hukum perusahaan" }, answer: "B" },
-            { id: 2, text: "Sistem operasi server berbasis open-source yang paling luas digunakan pada lingkungan server internet karena stabilitas, keamanan, dan efisiensi sumber dayanya adalah...", options: { A: "Windows ME", B: "Linux (seperti Ubuntu Server, Debian, RHEL)", C: "macOS Home", D: "MS-DOS" }, answer: "B" },
-            { id: 3, text: "Pada struktur sistem berkas (filesystem) standar Linux (FHS), direktori yang berfungsi menyimpan seluruh file konfigurasi sistem dan layanan server (seperti jaringan, SSH, dan web server) adalah...", options: { A: "/bin", B: "/etc", C: "/var", D: "/tmp" }, answer: "B" },
-            { id: 4, text: "Direktori pada sistem Linux yang secara khusus digunakan untuk menyimpan data yang berubah secara dinamis selama sistem berjalan, seperti file log sistem (/var/log) dan spool antrean, adalah...", options: { A: "/usr", B: "/boot", C: "/var", D: "/opt" }, answer: "C" },
-            { id: 5, text: "Perintah pada terminal Linux yang digunakan untuk mengubah hak akses (permissions) suatu file atau direktori adalah...", options: { A: "chown", B: "chmod", C: "chgrp", D: "passwd" }, answer: "B" },
-            { id: 6, text: "Jika sebuah file di Linux diberi hak akses dengan perintah chmod 750 laporan.txt, arti dari angka izin tersebut adalah...", options: { A: "Owner memiliki akses rwx, Group memiliki r-x, dan Others tidak memiliki akses sama sekali (---)", B: "Semua pengguna memiliki akses penuh rwx", C: "Owner hanya bisa membaca, Group bisa menulis", D: "File hanya dapat dieksekusi oleh root" }, answer: "A" },
-            { id: 7, text: "Perintah Linux yang berfungsi mengubah kepemilikan user dan group dari sebuah file atau direktori adalah...", options: { A: "chmod", B: "chown", C: "usermod", D: "ls -la" }, answer: "B" },
-            { id: 8, text: "Pada sistem Linux modern yang menggunakan systemd, perintah untuk memulai (menjalankan) layanan web server Nginx secara langsung adalah...", options: { A: "systemctl enable nginx", B: "systemctl start nginx", C: "systemctl status nginx", D: "service nginx reload-all" }, answer: "B" },
-            { id: 9, text: "Sedangkan perintah systemctl enable nginx bertujuan untuk...", options: { A: "Menghentikan layanan Nginx sementara", B: "Mengatur agar layanan Nginx otomatis berjalan setiap kali server melakukan booting", C: "Menghapus paket Nginx dari sistem", D: "Memeriksa kesalahan sintaks konfigurasi" }, answer: "B" },
-            { id: 10, text: "Protokol jaringan yang bekerja pada port default TCP 22 dan menyediakan saluran komunikasi terenkripsi untuk administrasi jarak jauh (remote login) ke server Linux adalah...", options: { A: "Telnet", B: "FTP", C: "SSH (Secure Shell)", D: "HTTP" }, answer: "C" },
-            { id: 11, text: "Praktik pengamanan (hardening) layanan SSH yang sangat dianjurkan pada server produksi adalah...", options: { A: "Mengizinkan login langsung menggunakan akun root tanpa password", B: "Menonaktifkan login langsung root (PermitRootLogin no) dan menggunakan autentikasi berbasis SSH Key Pair", C: "Mengganti SSH dengan protokol Telnet agar lebih cepat", D: "Membuka akses port 22 untuk seluruh alamat IP publik tanpa pembatasan" }, answer: "B" },
-            { id: 12, text: "Layanan jaringan yang bertugas secara otomatis mengalokasikan alamat IP, subnet mask, default gateway, dan alamat server DNS kepada perangkat klien dalam jaringan adalah...", options: { A: "DNS Server", B: "DHCP Server", C: "Proxy Server", D: "NTP Server" }, answer: "B" },
-            { id: 13, text: "Dalam proses perolehan alamat IP dari DHCP Server oleh klien, urutan empat tahapan pesan yang dikenal dengan istilah DORA adalah...", options: { A: "Discover – Offer – Request – Acknowledge", B: "Direct – Open – Reply – Accept", C: "Detect – Obtain – Route – Assign", D: "Download – Offer – Reset – Acknowledge" }, answer: "A" },
-            { id: 14, text: "Layanan jaringan yang berfungsi menerjemahkan nama domain yang mudah diingat manusia (seperti www.ut.ac.id) menjadi alamat IP numerik yang dipahami perangkat jaringan adalah...", options: { A: "DHCP", B: "DNS (Domain Name System)", C: "SNMP", D: "LDAP" }, answer: "B" },
-            { id: 15, text: "Jenis catatan (resource record) pada zona DNS yang memetakan sebuah nama host atau domain langsung ke alamat IPv4 32-bit adalah...", options: { A: "AAAA Record", B: "A Record", C: "MX Record", D: "PTR Record" }, answer: "B" },
-            { id: 16, text: "Record DNS yang berfungsi menentukan server email mana yang bertanggung jawab menerima surat elektronik untuk suatu nama domain adalah...", options: { A: "CNAME Record", B: "NS Record", C: "MX (Mail Exchanger) Record", D: "TXT Record" }, answer: "C" },
-            { id: 17, text: "Perangkat lunak DNS server open-source yang paling populer digunakan pada sistem operasi Linux/Unix adalah...", options: { A: "Postfix", B: "BIND (Berkeley Internet Name Domain)", C: "Samba", D: "Squid" }, answer: "B" },
-            { id: 18, text: "Port standar yang digunakan oleh layanan HTTP dan HTTPS pada Web Server secara berturut-turut adalah...", options: { A: "Port 21 dan Port 22", B: "Port 80 dan Port 443", C: "Port 25 dan Port 110", D: "Port 53 dan Port 67" }, answer: "B" },
-            { id: 19, text: "Fitur pada web server (seperti Apache dan Nginx) yang memungkinkan satu mesin server fisik dengan satu alamat IP menampung dan melayani banyak nama domain website yang berbeda sekaligus adalah...", options: { A: "Port Forwarding", B: "Virtual Host / Server Block", C: "RAID Mirroring", D: "NAT Masquerade" }, answer: "B" },
-            { id: 20, text: "Peran Reverse Proxy (seperti Nginx di depan server aplikasi backend) dalam arsitektur server modern adalah...", options: { A: "Menyembunyikan identitas klien saat mengakses internet luar", B: "Menerima permintaan dari klien eksternal, meneruskannya ke server backend internal, serta dapat melakukan load balancing dan terminasi SSL", C: "Menggantikan fungsi BIOS pada motherboard server", D: "Menghapus seluruh cache browser pengguna" }, answer: "B" },
-            { id: 21, text: "Sertifikat digital SSL/TLS pada web server berfungsi untuk...", options: { A: "Mempercepat kapasitas harddisk server", B: "Menyediakan enkripsi komunikasi data antara browser klien dan server serta memverifikasi identitas domain", C: "Menggantikan alamat IP dengan MAC Address", D: "Memblokir seluruh trafik HTTP masuk" }, answer: "B" },
-            { id: 22, text: "Dalam sistem layanan surat elektronik (Mail Server), protokol yang digunakan untuk mengirimkan dan meneruskan email antar-server mail adalah...", options: { A: "POP3", B: "IMAP", C: "SMTP (Simple Mail Transfer Protocol)", D: "SNMP" }, answer: "C" },
-            { id: 23, text: "Perbedaan utama antara protokol IMAP dan POP3 saat klien mengambil email dari mail server adalah...", options: { A: "IMAP menyinkronkan folder dan menyimpan salinan email di server sehingga dapat diakses dari banyak perangkat, sedangkan POP3 umumnya mengunduh email ke perangkat lokal dan menghapusnya dari server", B: "POP3 menggunakan enkripsi otomatis sedangkan IMAP tidak", C: "IMAP hanya berfungsi untuk mengirim email keluar", D: "POP3 tidak memerlukan autentikasi username dan password" }, answer: "A" },
-            { id: 24, text: "Layanan perangkat lunak open-source pada Linux yang mengimplementasikan protokol SMB/CIFS sehingga server Linux dapat berbagi file dan printer dengan klien Windows secara mulus adalah...", options: { A: "NFS", B: "Samba", C: "OpenLDAP", D: "Docker" }, answer: "B" },
-            { id: 25, text: "Protokol berbagi berkas jaringan standar yang dirancang khusus untuk lingkungan sistem operasi Unix dan Linux agar direktori jarak jauh dapat di-mount seolah-olah direktori lokal adalah...", options: { A: "FTP", B: "NFS (Network File System)", C: "SMTP", D: "Telnet" }, answer: "B" },
-            { id: 26, text: "Teknologi penyimpanan yang menggabungkan beberapa disk fisik menjadi satu unit logis untuk meningkatkan keandalan data (redundansi) dan/atau kecepatan baca-tulis disebut...", options: { A: "LVM", B: "RAID (Redundant Array of Independent Disks)", C: "SAN", D: "Swap Partition" }, answer: "B" },
-            { id: 27, text: "Konfigurasi RAID yang menduplikasi (mirroring) data secara identik ke dua buah harddisk sehingga jika satu disk rusak sistem tetap berjalan normal tanpa kehilangan data adalah...", options: { A: "RAID 0", B: "RAID 1", C: "RAID 5", D: "JBOD" }, answer: "B" },
-            { id: 28, text: "Kelemahan utama dari konfigurasi RAID 0 (Striping) apabila digunakan pada server produksi adalah...", options: { A: "Kecepatan baca-tulis paling lambat", B: "Tidak memiliki toleransi kesalahan (redundansi) sama sekali sehingga kerusakan satu disk menyebabkan hilangnya seluruh data", C: "Membutuhkan minimal 5 buah harddisk", D: "Kapasitas penyimpanan berkurang 75%" }, answer: "B" },
-            { id: 29, text: "Fitur pengelolaan penyimpanan pada Linux yang memungkinkan administrator mengubah ukuran partisi (volume logis) secara fleksibel dan menambahkan disk baru tanpa harus mempartisi ulang dari awal adalah...", options: { A: "BIOS", B: "LVM (Logical Volume Manager)", C: "GRUB", D: "fstab" }, answer: "B" },
-            { id: 30, text: "File konfigurasi pada sistem Linux yang berisi daftar partisi dan filesystem yang akan di-mount secara otomatis saat sistem booting adalah...", options: { A: "/etc/hosts", B: "/etc/fstab", C: "/etc/resolv.conf", D: "/etc/passwd" }, answer: "B" },
-            { id: 31, text: "Strategi pencadangan data (backup) yang hanya menyalin file-file yang berubah atau baru ditambahkan sejak waktu backup penuh (full backup) terakhir dilakukan disebut...", options: { A: "Full Backup", B: "Differential Backup", C: "Cold Backup", D: "Mirroring" }, answer: "B" },
-            { id: 32, text: "Strategi backup yang hanya menyalin perubahan data sejak backup terakhir jenis apa pun (baik full maupun incremental sebelumnya) sehingga proses backup sangat cepat dan hemat ruang penyimpanan adalah...", options: { A: "Full Backup", B: "Incremental Backup", C: "Snapshot Penuh", D: "Replication" }, answer: "B" },
-            { id: 33, text: "Untuk menjadwalkan eksekusi skrip pemeliharaan atau backup server secara otomatis pada waktu tertentu di sistem Linux, layanan yang digunakan adalah...", options: { A: "systemd-journald", B: "cron (crontab)", C: "netplan", D: "ufw" }, answer: "B" },
-            { id: 34, text: "Pada entri crontab dengan format '0 2 * * * /usr/local/bin/backup.sh', kapan skrip backup.sh akan dijalankan oleh server?", options: { A: "Setiap 2 menit sekali", B: "Setiap hari pada pukul 02.00 dini hari", C: "Setiap tanggal 2 setiap bulan", D: "Setiap hari Senin pukul 00.02" }, answer: "B" },
-            { id: 35, text: "Perintah Linux yang digunakan untuk memantau proses yang sedang berjalan, penggunaan CPU, serta pemakaian memori RAM secara real-time dan interaktif adalah...", options: { A: "df -h", B: "top atau htop", C: "uname -a", D: "ifconfig" }, answer: "B" },
-            { id: 36, text: "Untuk memeriksa sisa kapasitas ruang penyimpanan pada seluruh partisi disk yang terpasang dalam format satuan yang mudah dibaca manusia (GB/MB), perintah yang digunakan adalah...", options: { A: "free -m", B: "df -h", C: "ps aux", D: "netstat -tuln" }, answer: "B" },
-            { id: 37, text: "Perintah pada server Linux modern untuk melihat daftar port jaringan yang sedang dalam status mendengarkan (listening) beserta proses layanan yang menggunakannya adalah...", options: { A: "ss -tulnp", B: "lsblk", C: "dmesg", D: "traceroute" }, answer: "A" },
-            { id: 38, text: "Firewall bawaan pada distribusi Ubuntu Server yang menyediakan antarmuka perintah sederhana untuk mengelola aturan penyaringan paket iptables/nftables adalah...", options: { A: "SELinux", B: "UFW (Uncomplicated Firewall)", C: "AppArmor", D: "Fail2ban" }, answer: "B" },
-            { id: 39, text: "Perangkat lunak keamanan server yang memantau file log autentikasi secara real-time dan secara otomatis memblokir alamat IP yang melakukan percobaan login gagal berulang kali (serangan brute-force) adalah...", options: { A: "Squid", B: "Fail2ban", C: "Rsync", D: "Nagios" }, answer: "B" },
-            { id: 40, text: "Protokol jaringan yang digunakan oleh server untuk menyinkronkan waktu jam sistem secara akurat dengan referensi server waktu standar dunia agar catatan log dan sertifikat keamanan tetap valid adalah...", options: { A: "SNMP", B: "NTP (Network Time Protocol)", C: "ICMP", D: "ARP" }, answer: "B" },
-            { id: 41, text: "Protokol standar yang digunakan oleh sistem monitoring jaringan (seperti Zabbix, Nagios, atau Cacti) untuk mengumpulkan metrik kinerja dan status kesehatan perangkat server dari jarak jauh adalah...", options: { A: "SMTP", B: "SNMP (Simple Network Management Protocol)", C: "DHCP", D: "TFTP" }, answer: "B" },
-            { id: 42, text: "Dalam teknologi virtualisasi server, perangkat lunak lapisan abstraksi yang memungkinkan beberapa mesin virtual (Virtual Machine) dengan sistem operasi berbeda berjalan bersamaan di atas satu server fisik adalah...", options: { A: "Container Engine", B: "Hypervisor", C: "Load Balancer", D: "Reverse Proxy" }, answer: "B" },
-            { id: 43, text: "Perbedaan mendasar antara Virtual Machine (VM) dan Container (seperti Docker) terletak pada arsitekturnya, yaitu...", options: { A: "Container menjalankan sistem operasi tamu (Guest OS) lengkap beserta kernel terpisah untuk setiap aplikasi", B: "Container berbagi kernel sistem operasi host yang sama dan hanya mengisolasi pustaka serta proses aplikasi sehingga jauh lebih ringan dan cepat", C: "VM tidak memerlukan perangkat keras server", D: "Container hanya dapat berjalan di sistem operasi Windows" }, answer: "B" },
-            { id: 44, text: "Teknik pendistribusian beban lalu lintas permintaan klien ke beberapa server backend secara merata agar tidak terjadi kelebihan beban (overload) pada satu server tunggal disebut...", options: { A: "Virtual Hosting", B: "Load Balancing", C: "Port Mirroring", D: "DNS Caching" }, answer: "B" },
-            { id: 45, text: "Algoritma load balancing paling dasar yang membagikan permintaan masuk secara bergiliran dan berurutan ke setiap server dalam daftar pool adalah...", options: { A: "Least Connections", B: "Round Robin", C: "IP Hash", D: "Weighted Response Time" }, answer: "B" },
-            { id: 46, text: "Layanan direktori terpusat berbasis protokol terbuka (seperti OpenLDAP atau Active Directory) di dalam infrastruktur server berfungsi utama untuk...", options: { A: "Menyimpan file video streaming", B: "Mengelola autentikasi terpusat (Single Sign-On), akun pengguna, grup, dan kebijakan akses jaringan", C: "Mengompresi file cadangan", D: "Menerjemahkan alamat IP menjadi domain" }, answer: "B" },
-            { id: 47, text: "Pada sistem Linux, informasi akun pengguna sistem (seperti username, UID, GID, direktori home, dan shell default) disimpan pada berkas...", options: { A: "/etc/shadow", B: "/etc/passwd", C: "/etc/group", D: "/etc/hosts" }, answer: "B" },
-            { id: 48, text: "Sedangkan kata sandi (password) pengguna yang sudah terenkripsi (hashed) beserta informasi kebijakan kedaluwarsa password di Linux disimpan secara aman pada berkas...", options: { A: "/etc/passwd", B: "/etc/shadow", C: "/etc/profile", D: "/etc/sudoers" }, answer: "B" },
-            { id: 49, text: "Dalam perencanaan pemulihan bencana (Disaster Recovery) server, metrik RPO (Recovery Point Objective) mengukur...", options: { A: "Batas waktu maksimal yang dapat ditoleransi untuk memulihkan sistem agar kembali beroperasi", B: "Batas maksimal toleransi kehilangan data yang diukur berdasarkan selisih waktu antara pencadangan terakhir dan saat terjadinya bencana", C: "Jumlah biaya pembelian perangkat server cadangan", D: "Kecepatan koneksi internet kantor pusat" }, answer: "B" },
-            { id: 50, text: "Langkah pertama yang sistematis dan paling tepat ketika administrator server menghadapi insiden layanan web server tiba-tiba tidak dapat diakses oleh pengguna adalah...", options: { A: "Langsung memformat ulang harddisk server", B: "Memeriksa status layanan, konektivitas jaringan/port, serta membaca catatan error log sistem untuk mengidentifikasi akar penyebabnya", C: "Mengganti nama domain perusahaan", D: "Mematikan server tanpa memeriksa log" }, answer: "B" }
-        ];
+        const soalAdministrasiServer = [
+  {
+    id: 1,
+    text: "Dalam arsitektur jaringan client-server, tanggung jawab utama seorang administrator server dalam menjaga ketersediaan layanan (high availability) adalah...",
+    options: {
+      A: "Merancang antarmuka pengguna aplikasi web di sisi browser klien",
+      B: "Mengelola konfigurasi layanan jaringan, keamanan akses, manajemen sumber daya, serta pemulihan sistem server",
+      C: "Mengganti seluruh perangkat keras komputer klien secara berkala",
+      D: "Menghapus seluruh log sistem setiap hari agar kapasitas penyimpanan tetap kosong"
+    },
+    answer: "B"
+  },
+  {
+    id: 2,
+    text: "Berdasarkan standar Filesystem Hierarchy Standard (FHS) pada sistem operasi Linux CentOS 7, direktori utama yang menyimpan seluruh berkas konfigurasi sistem dan layanan server adalah...",
+    options: {
+      A: "/etc",
+      B: "/var",
+      C: "/usr",
+      D: "/opt"
+    },
+    answer: "A"
+  },
+  {
+    id: 3,
+    text: "Perintah yang tepat digunakan administrator pada CentOS 7 untuk membuat akun pengguna baru bernama 'kikin' sekaligus otomatis membuatkan direktori home dan menetapkan shell /bin/bash adalah...",
+    options: {
+      A: "addgroup -u kikin /bin/bash",
+      B: "usermod -aG kikin /home/kikin",
+      C: "useradd -m -s /bin/bash kikin",
+      D: "passwd -n kikin /bin/bash"
+    },
+    answer: "C"
+  },
+  {
+    id: 4,
+    text: "Informasi kata sandi pengguna yang telah terenkripsi (hashed) beserta kebijakan masa berlaku akun pada sistem operasi Linux disimpan secara aman pada berkas...",
+    options: {
+      A: "/etc/passwd",
+      B: "/etc/shadow",
+      C: "/etc/group",
+      D: "/etc/skel"
+    },
+    answer: "B"
+  },
+  {
+    id: 5,
+    text: "Urutan tahapan konfigurasi Logical Volume Management (LVM) yang benar mulai dari inisialisasi partisi fisik hingga siap diformat ke sistem berkas ext4 adalah...",
+    options: {
+      A: "vgcreate -> pvcreate -> lvcreate -> mkfs.ext4",
+      B: "lvcreate -> vgcreate -> pvcreate -> mkfs.ext4",
+      C: "pvcreate -> lvcreate -> vgcreate -> mkfs.ext4",
+      D: "pvcreate -> vgcreate -> lvcreate -> mkfs.ext4"
+    },
+    answer: "D"
+  },
+  {
+    id: 6,
+    text: "Untuk mengetahui nilai UUID dari partisi disk atau Logical Volume sebelum didaftarkan ke dalam berkas /etc/fstab agar terpasang otomatis saat booting, perintah yang digunakan adalah...",
+    options: {
+      A: "blkid",
+      B: "lsmod",
+      C: "uname -a",
+      D: "netstat -tulnp"
+    },
+    answer: "A"
+  },
+  {
+    id: 7,
+    text: "Struktur kapasitas 512 byte pada sektor pertama hard disk yang menggunakan skema partisi Master Boot Record (MBR) terbagi atas...",
+    options: {
+      A: "512 byte boot code, 64 byte tabel partisi, dan 16 byte boot signature",
+      B: "440 byte boot code, 70 byte tabel partisi, dan 2 byte GUID header",
+      C: "446 byte boot code, 64 byte tabel partisi, dan 2 byte boot signature (0x55AA)",
+      D: "256 byte boot code, 254 byte tabel partisi, dan 2 byte LBA header"
+    },
+    answer: "C"
+  },
+  {
+    id: 8,
+    text: "Jumlah maksimal partisi primer (primary partition) yang dapat dibuat pada sebuah hard disk yang menggunakan tabel partisi MBR tanpa membuat extended partition adalah...",
+    options: {
+      A: "2 partisi",
+      B: "4 partisi",
+      C: "8 partisi",
+      D: "128 partisi"
+    },
+    answer: "B"
+  },
+  {
+    id: 9,
+    text: "Keunggulan utama tabel partisi GUID Partition Table (GPT) dibandingkan skema MBR tradisional pada server penyimpanan modern adalah...",
+    options: {
+      A: "Hanya dapat berjalan pada sistem operasi 16-bit tanpa dukungan UEFI",
+      B: "Membatasi ukuran maksimal partisi hanya sebesar 2 TB per disk",
+      C: "Menghilangkan kebutuhan sistem berkas seperti ext4 dan XFS",
+      D: "Mendukung kapasitas disk lebih dari 2 TB serta hingga 128 partisi primer tanpa extended partition"
+    },
+    answer: "D"
+  },
+  {
+    id: 10,
+    text: "Tingkat konfigurasi RAID yang menerapkan block-level striping dengan dua blok paritas terdistribusi sehingga server tetap beroperasi normal meskipun 2 hard disk rusak bersamaan adalah...",
+    options: {
+      A: "RAID 0",
+      B: "RAID 1",
+      C: "RAID 6",
+      D: "RAID 5"
+    },
+    answer: "C"
+  },
+  {
+    id: 11,
+    text: "Konfigurasi RAID yang menggabungkan teknik disk mirroring dan disk striping dengan kebutuhan minimal 4 buah hard disk untuk memperoleh performa tinggi sekaligus toleransi kesalahan adalah...",
+    options: {
+      A: "RAID 10 (RAID 1+0)",
+      B: "RAID 0",
+      C: "RAID 5",
+      D: "JBOD"
+    },
+    answer: "A"
+  },
+  {
+    id: 12,
+    text: "Pada layanan berbagi berkas Samba di Linux, daemon yang bertugas menangani protokol SMB untuk file sharing, print sharing, dan autentikasi klien Windows adalah...",
+    options: {
+      A: "nmbd",
+      B: "smbd",
+      C: "rpcbind",
+      D: "xinetd"
+    },
+    answer: "B"
+  },
+  {
+    id: 13,
+    text: "Perintah utilitas bawaan paket Samba yang dijalankan administrator untuk memeriksa kebenaran sintaks pada berkas /etc/samba/smb.conf sebelum layanan dijalankan adalah...",
+    options: {
+      A: "smbclient -L",
+      B: "pdbedit -a",
+      C: "exportfs -v",
+      D: "testparm"
+    },
+    answer: "D"
+  },
+  {
+    id: 14,
+    text: "Berkas konfigurasi pada server Linux yang digunakan untuk mendefinisikan direktori lokal beserta hak akses jaringan klien pada layanan Network File System (NFS) adalah...",
+    options: {
+      A: "/etc/exports",
+      B: "/etc/fstab",
+      C: "/etc/hosts.allow",
+      D: "/etc/resolv.conf"
+    },
+    answer: "A"
+  },
+  {
+    id: 15,
+    text: "Setelah menambahkan entri direktori baru pada /etc/exports di server NFS CentOS 7, perintah yang digunakan untuk menerapkan perubahan tersebut tanpa me-restart layanan penuh adalah...",
+    options: {
+      A: "showmount -e",
+      B: "mount -a",
+      C: "exportfs -r",
+      D: "testparm -s"
+    },
+    answer: "C"
+  },
+  {
+    id: 16,
+    text: "Administrator menetapkan izin akses suatu direktori menggunakan perintah chmod 750 /srv/proyek. Hak akses yang dimiliki pengguna kategori Group pada direktori tersebut adalah...",
+    options: {
+      A: "Read, Write, dan Execute",
+      B: "Read dan Execute saja",
+      C: "Read dan Write saja",
+      D: "Tidak memiliki hak akses sama sekali"
+    },
+    answer: "B"
+  },
+  {
+    id: 17,
+    text: "Direktori /tmp pada Linux memiliki izin oktal 1777 (Sticky Bit). Fungsi angka 1 pada digit paling depan konfigurasi hak akses tersebut adalah...",
+    options: {
+      A: "Menjalankan file di dalam direktori dengan hak akses root (SUID)",
+      B: "Mewariskan kepemilikan group induk ke seluruh subdirektori baru (SGID)",
+      C: "Mengunci direktori agar tidak dapat dibaca oleh pengguna mana pun",
+      D: "Mencegah pengguna menghapus atau mengganti nama berkas milik pengguna lain di dalam direktori tersebut"
+    },
+    answer: "D"
+  },
+  {
+    id: 18,
+    text: "Dalam arsitektur protokol File Transfer Protocol (FTP), nomor port standar yang digunakan untuk jalur kontrol (command) dan jalur transfer data secara berturut-turut adalah...",
+    options: {
+      A: "Port 21 untuk kontrol dan Port 20 untuk transfer data",
+      B: "Port 20 untuk kontrol dan Port 21 untuk transfer data",
+      C: "Port 22 untuk kontrol dan Port 23 untuk transfer data",
+      D: "Port 25 untuk kontrol dan Port 110 untuk transfer data"
+    },
+    answer: "A"
+  },
+  {
+    id: 19,
+    text: "Untuk membatasi pengguna lokal yang login ke server FTP vsftpd agar terkunci di dalam home directory miliknya sendiri dan tidak dapat menjelajahi direktori sistem, parameter yang diaktifkan pada /etc/vsftpd/vsftpd.conf adalah...",
+    options: {
+      A: "anonymous_enable=NO",
+      B: "write_enable=YES",
+      C: "chroot_local_user=YES",
+      D: "local_enable=YES"
+    },
+    answer: "C"
+  },
+  {
+    id: 20,
+    text: "Administrator menambahkan aturan pembukaan port pada CentOS 7 menggunakan perintah firewall-cmd --permanent --add-port=5901/tcp, namun koneksi masih ditolak. Langkah agar aturan permanen tersebut langsung aktif tanpa me-reboot server adalah...",
+    options: {
+      A: "Menjalankan perintah iptables -F",
+      B: "Menjalankan perintah firewall-cmd --reload",
+      C: "Menghapus berkas /etc/sysconfig/network",
+      D: "Menjalankan perintah systemctl mask firewalld"
+    },
+    answer: "B"
+  },
+  {
+    id: 21,
+    text: "Urutan tahapan mekanisme DORA yang tepat saat komputer klien meminta konfigurasi alamat IP otomatis dari server DHCP adalah...",
+    options: {
+      A: "DHCP Discover -> DHCP Offer -> DHCP Request -> DHCP Acknowledgment",
+      B: "DHCP Offer -> DHCP Discover -> DHCP Request -> DHCP Acknowledgment",
+      C: "DHCP Request -> DHCP Offer -> DHCP Discover -> DHCP Acknowledgment",
+      D: "DHCP Discover -> DHCP Request -> DHCP Offer -> DHCP Acknowledgment"
+    },
+    answer: "A"
+  },
+  {
+    id: 22,
+    text: "Pada berkas konfigurasi /etc/dhcpd.conf, pasangan parameter yang digunakan administrator untuk memberikan alamat IP tetap (reservasi) berdasarkan alamat fisik kartu jaringan klien adalah...",
+    options: {
+      A: "range dynamic-bootp dan option routers",
+      B: "default-lease-time dan max-lease-time",
+      C: "option domain-name dan subnet-mask",
+      D: "hardware ethernet dan fixed-address"
+    },
+    answer: "D"
+  },
+  {
+    id: 23,
+    text: "Organisasi di Indonesia yang berwenang mengelola registri nama domain tingkat tinggi kode negara .id (seperti .ac.id, .co.id, dan .go.id) adalah...",
+    options: {
+      A: "IDNIC-APJII",
+      B: "PANDI",
+      C: "ICANN",
+      D: "IANA"
+    },
+    answer: "B"
+  },
+  {
+    id: 24,
+    text: "Jenis resource record pada konfigurasi DNS server BIND yang berfungsi memetakan nama host atau domain menjadi alamat IPv4 pada file Forward Lookup Zone adalah...",
+    options: {
+      A: "A Record",
+      B: "PTR Record",
+      C: "MX Record",
+      D: "NS Record"
+    },
+    answer: "A"
+  },
+  {
+    id: 25,
+    text: "Pada konfigurasi DNS Server menggunakan BIND, jenis resource record yang digunakan untuk memetakan kembali alamat IP menjadi nama domain pada file Reverse Lookup Zone adalah...",
+    options: {
+      A: "CNAME",
+      B: "SOA",
+      C: "PTR",
+      D: "AAAA"
+    },
+    answer: "C"
+  },
+  {
+    id: 26,
+    text: "Resource record pada zona DNS yang berfungsi menentukan server pengelola pengiriman email (Mail Transfer Agent) tujuan untuk suatu nama domain beserta nilai prioritasnya adalah...",
+    options: {
+      A: "TXT Record",
+      B: "CNAME Record",
+      C: "PTR Record",
+      D: "MX Record"
+    },
+    answer: "D"
+  },
+  {
+    id: 27,
+    text: "Setelah membuat berkas Virtual Host baru di direktori /etc/httpd/conf.d/, perintah bawaan Apache yang dijalankan untuk memverifikasi validitas sintaks konfigurasi sebelum layanan di-restart adalah...",
+    options: {
+      A: "systemctl check httpd",
+      B: "apachectl configtest",
+      C: "openssl verify httpd.conf",
+      D: "httpd --reset-zone"
+    },
+    answer: "B"
+  },
+  {
+    id: 28,
+    text: "Modul tambahan pada web server Apache di CentOS 7 yang wajib dipasang agar server mendukung enkripsi komunikasi HTTPS pada port 443 adalah...",
+    options: {
+      A: "mod_rewrite",
+      B: "mod_proxy",
+      C: "mod_ssl",
+      D: "mod_headers"
+    },
+    answer: "C"
+  },
+  {
+    id: 29,
+    text: "Berkas konfigurasi bawaan yang mengatur lokasi sertifikat SSLCertificateFile dan kunci privat SSLCertificateKeyFile untuk layanan HTTPS Apache pada CentOS 7 adalah...",
+    options: {
+      A: "/etc/httpd/conf.d/ssl.conf",
+      B: "/etc/ssh/sshd_config",
+      C: "/etc/postfix/main.cf",
+      D: "/etc/dovecot/dovecot.conf"
+    },
+    answer: "A"
+  },
+  {
+    id: 30,
+    text: "Perintah interaktif yang direkomendasikan dijalankan segera setelah menginstal paket mariadb-server di CentOS 7 untuk mengatur kata sandi root, menghapus user anonim, dan menonaktifkan login root jarak jauh adalah...",
+    options: {
+      A: "mysqldump --secure-all",
+      B: "mariadb-admin flush-privileges",
+      C: "systemctl secure mariadb",
+      D: "mysql_secure_installation"
+    },
+    answer: "D"
+  },
+  {
+    id: 31,
+    text: "Administrator menjadwalkan skrip backup database /srv/backup.sh agar berjalan otomatis setiap hari tepat pukul 00.00 melalui crontab. Baris konfigurasi penjadwalan yang benar adalah...",
+    options: {
+      A: "* * 0 0 * bash /srv/backup.sh",
+      B: "0 0 * * * bash /srv/backup.sh",
+      C: "24 0 * * * bash /srv/backup.sh",
+      D: "0 12 * * 0 bash /srv/backup.sh"
+    },
+    answer: "B"
+  },
+  {
+    id: 32,
+    text: "Alasan utama protokol Telnet (port 23) tidak direkomendasikan digunakan untuk administrasi jarak jauh pada server produksi dibandingkan SSH (port 22) adalah...",
+    options: {
+      A: "Telnet tidak mendukung arsitektur jaringan TCP/IP",
+      B: "Telnet hanya dapat diakses menggunakan peramban web",
+      C: "Telnet mengirimkan data autentikasi dan perintah dalam bentuk plaintext tanpa enkripsi",
+      D: "Telnet tidak dapat berjalan pada sistem operasi berbasis Linux"
+    },
+    answer: "C"
+  },
+  {
+    id: 33,
+    text: "Berkas konfigurasi utama pada sisi server yang digunakan untuk mengatur port layanan, versi protokol, dan pembatasan pengguna pada OpenSSH daemon di CentOS 7 adalah...",
+    options: {
+      A: "/etc/ssh/sshd_config",
+      B: "/etc/ssh/ssh_config",
+      C: "/etc/xinetd.d/telnet",
+      D: "/etc/sysconfig/sshd"
+    },
+    answer: "A"
+  },
+  {
+    id: 34,
+    text: "Untuk meningkatkan keamanan akses remote SSH pada berkas /etc/ssh/sshd_config agar hanya pengguna bernama 'adminut' yang diizinkan melakukan login melalui port 2002, parameter yang ditambahkan adalah...",
+    options: {
+      A: "PermitUser adminut dan ListenPort 2002",
+      B: "EnableUsers adminut dan Socket 2002",
+      C: "AuthUsers adminut dan BindPort 2002",
+      D: "AllowUsers adminut dan Port 2002"
+    },
+    answer: "D"
+  },
+  {
+    id: 35,
+    text: "Perintah yang digunakan untuk membangkitkan pasangan kunci publik dan kunci privat dengan algoritma RSA guna menerapkan autentikasi SSH tanpa kata sandi adalah...",
+    options: {
+      A: "ssh-copy-id -g rsa",
+      B: "ssh-keygen -t rsa",
+      C: "openssl genrsa -ssh",
+      D: "sshd --create-key"
+    },
+    answer: "B"
+  },
+  {
+    id: 36,
+    text: "Sistem berbagi desktop grafis jarak jauh Virtual Network Computing (VNC) bekerja dengan mengirimkan pembaruan tampilan grafis dari server ke klien menggunakan protokol...",
+    options: {
+      A: "Simple Mail Transfer Protocol (SMTP)",
+      B: "File Transfer Protocol (FTP)",
+      C: "Remote Frame Buffer (RFB)",
+      D: "Lightweight Directory Access Protocol (LDAP)"
+    },
+    answer: "C"
+  },
+  {
+    id: 37,
+    text: "Pada konfigurasi TigerVNC di CentOS 7, berkas layanan disalin menjadi /etc/systemd/system/vncserver@:2.service untuk sesi tampilan kedua. Nomor port TCP standar yang digunakan layanan VNC untuk sesi tersebut adalah...",
+    options: {
+      A: "5900",
+      B: "5901",
+      C: "5802",
+      D: "5902"
+    },
+    answer: "D"
+  },
+  {
+    id: 38,
+    text: "Dalam arsitektur layanan email, komponen yang bertugas melakukan perutean (routing) dan pengiriman pesan email antar-server menggunakan protokol SMTP adalah...",
+    options: {
+      A: "Mail Transfer Agent (MTA)",
+      B: "Mail User Agent (MUA)",
+      C: "Mail Delivery Agent (MDA)",
+      D: "Domain Name System (DNS)"
+    },
+    answer: "A"
+  },
+  {
+    id: 39,
+    text: "Seorang karyawan mengakses email perusahaan dari laptop kantor dan ponsel pintar secara bersamaan sehingga status pesan terbaca dan folder arsip selalu tersinkronisasi di server. Protokol dan komponen server yang menangani layanan tersebut adalah...",
+    options: {
+      A: "POP3 pada port 110 melalui Postfix",
+      B: "IMAP pada port 143 melalui Dovecot",
+      C: "SMTP pada port 25 melalui SquirrelMail",
+      D: "RFB pada port 5901 melalui TigerVNC"
+    },
+    answer: "B"
+  },
+  {
+    id: 40,
+    text: "Saat mengonfigurasi Postfix sebagai Mail Transfer Agent di CentOS 7, administrator menetapkan parameter home_mailbox = Maildir/ pada /etc/postfix/main.cf. Dampak pengaturan ini terhadap pesan masuk milik pengguna 'budi' adalah...",
+    options: {
+      A: "Seluruh pesan masuk digabungkan menjadi satu berkas tunggal di /var/spool/mail/budi",
+      B: "Pesan masuk otomatis dihapus setelah 24 jam tanpa disimpan ke disk",
+      C: "Setiap pesan masuk disimpan sebagai berkas terpisah di dalam direktori /home/budi/Maildir/new",
+      D: "Pesan masuk hanya dapat dibaca melalui antarmuka terminal root"
+    },
+    answer: "C"
+  },
+  {
+    id: 41,
+    text: "Pada konfigurasi Dovecot di CentOS 7, berkas konfigurasi utama yang mengatur daftar protokol layanan email yang diaktifkan seperti protocols = imap pop3 lmtp adalah...",
+    options: {
+      A: "/etc/dovecot/dovecot.conf",
+      B: "/etc/postfix/main.cf",
+      C: "/etc/httpd/conf/httpd.conf",
+      D: "/etc/vsftpd/vsftpd.conf"
+    },
+    answer: "A"
+  },
+  {
+    id: 42,
+    text: "Untuk mengonfigurasi identitas organisasi, nama domain, serta pengaturan server IMAP/SMTP pada klien webmail SquirrelMail melalui menu interaktif berbasis teks di terminal, skrip yang dijalankan adalah...",
+    options: {
+      A: "/etc/postfix/post-install",
+      B: "/usr/bin/dovecot-config",
+      C: "/etc/httpd/conf.d/webmail.sh",
+      D: "/usr/share/squirrelmail/config/conf.pl"
+    },
+    answer: "D"
+  },
+  {
+    id: 43,
+    text: "Direktif yang ditambahkan ke dalam berkas konfigurasi Apache /etc/httpd/conf/httpd.conf agar aplikasi SquirrelMail dapat diakses pengguna melalui alamat http://domain/webmail adalah...",
+    options: {
+      A: "Redirect /webmail /var/www/html",
+      B: "Alias /webmail /usr/share/squirrelmail",
+      C: "DocumentRoot /usr/share/squirrelmail",
+      D: "ProxyPass /webmail http://localhost:143"
+    },
+    answer: "B"
+  },
+  {
+    id: 44,
+    text: "Standar internasional dan nasional yang menjadi acuan dalam perancangan infrastruktur fisik, tata ruang, serta klasifikasi tingkatan (Tier) keandalan sebuah Data Center adalah...",
+    options: {
+      A: "ISO/IEC 25010 dan IEEE 802.11",
+      B: "ITIL v4 dan COBIT 2019",
+      C: "TIA-942 dan SNI 8799-1",
+      D: "RFC 1918 dan WCAG 2.1"
+    },
+    answer: "C"
+  },
+  {
+    id: 45,
+    text: "Karakteristik utama Data Center Tier 3 (Concurrently Maintainable) berdasarkan standar TIA-942 adalah...",
+    options: {
+      A: "Memiliki ketersediaan 99,982% dengan redundansi N+1 sehingga pemeliharaan terjadwal dapat dilakukan tanpa mematikan operasional sistem",
+      B: "Memiliki jalur distribusi tunggal tanpa komponen cadangan sehingga setiap pemeliharaan mengharuskan sistem mati total",
+      C: "Memiliki redundansi penuh 2(N+1) dengan seluruh jalur distribusi aktif bersamaan dan toleransi downtime 0,4 jam/tahun",
+      D: "Tidak menggunakan UPS maupun generator cadangan karena mengandalkan pasokan listrik tunggal"
+    },
+    answer: "A"
+  },
+  {
+    id: 46,
+    text: "Sebuah bank nasional merancang pusat data utama yang wajib tetap beroperasi tanpa henti meskipun terjadi kegagalan mendadak pada salah satu jalur distribusi listrik maupun saat pemeliharaan terencana dengan target ketersediaan 99,995%. Klasifikasi Tier TIA-942 yang sesuai adalah...",
+    options: {
+      A: "Tier 1 (Basic)",
+      B: "Tier 2 (Redundant Components)",
+      C: "Tier 3 (Concurrently Maintainable)",
+      D: "Tier 4 (Fault Tolerant) dengan redundansi 2(N+1)"
+    },
+    answer: "D"
+  },
+  {
+    id: 47,
+    text: "Manajemen menetapkan kebijakan pemulihan bencana bahwa jika pusat data utama mati total pada pukul 10.00 WIB, transaksi maksimal hanya boleh hilang sejak pukul 09.45 WIB dan layanan harus kembali normal paling lambat pukul 12.00 WIB. Nilai RPO dan RTO kebijakan tersebut adalah...",
+    options: {
+      A: "RPO 2 jam dan RTO 15 menit",
+      B: "RPO 15 menit dan RTO 2 jam",
+      C: "RPO 0 menit dan RTO 15 menit",
+      D: "RPO 12 jam dan RTO 10 jam"
+    },
+    answer: "B"
+  },
+  {
+    id: 48,
+    text: "Jenis fasilitas Disaster Recovery Center (DRC) yang dilengkapi perangkat keras lengkap dan replikasi data secara real-time atau mendekati real-time sehingga menghasilkan nilai RPO dan RTO paling minimal adalah...",
+    options: {
+      A: "Cold backup site",
+      B: "Warm backup site",
+      C: "Hot backup site",
+      D: "Offline tape vault"
+    },
+    answer: "C"
+  },
+  {
+    id: 49,
+    text: "Perbedaan mendasar antara Hypervisor Tipe 1 (Bare-metal) dan Hypervisor Tipe 2 (Hosted) pada arsitektur virtualisasi server adalah...",
+    options: {
+      A: "Hypervisor Tipe 1 berjalan langsung di atas perangkat keras fisik tanpa OS host sehingga berkinerja tinggi, sedangkan Tipe 2 berjalan di atas sistem operasi host",
+      B: "Hypervisor Tipe 1 hanya mendukung sistem operasi Windows, sedangkan Tipe 2 hanya mendukung distribusi Linux",
+      C: "Hypervisor Tipe 1 tidak dapat menjalankan lebih dari satu mesin virtual, sedangkan Tipe 2 mendukung ratusan VM",
+      D: "Hypervisor Tipe 1 memerlukan sistem operasi host seperti Windows 10, sedangkan Tipe 2 dipasang langsung pada BIOS"
+    },
+    answer: "A"
+  },
+  {
+    id: 50,
+    text: "Saat administrator melakukan kloning mesin virtual pada VMware Workstation dengan menyalin folder berkas .vmx, opsi yang harus dipilih pada kotak dialog ketika mesin virtual salinan pertama kali dijalankan agar menghasilkan UUID dan alamat MAC baru adalah...",
+    options: {
+      A: "I Moved It",
+      B: "Restore Snapshot",
+      C: "Convert to Template",
+      D: "I Copied It"
+    },
+    answer: "D"
+  }
+];
 
         // =========================================================================
         // 4. DATA SOAL BASIS DATA (STSI4105) - 50 SOAL
         // =========================================================================
-        const soalBasisData = [
-            { id: 1, text: "Kumpulan data yang saling terhubung secara logis dan terorganisasi sedemikian rupa sehingga dapat diakses, dikelola, serta diperbarui secara efisien untuk memenuhi kebutuhan informasi organisasi dinamakan...", options: { A: "Sistem Operasi", B: "Basis Data (Database)", C: "Perangkat Keras", D: "Jaringan Komputer" }, answer: "B" },
-            { id: 2, text: "Kelemahan utama pendekatan pemrosesan file tradisional (file-based system) sebelum munculnya DBMS adalah terjadinya duplikasi data yang sama di berbagai file terpisah yang disebut...", options: { A: "Integritas data", B: "Redundansi data (Data Redundancy)", C: "Independensi data", D: "Normalisasi" }, answer: "B" },
-            { id: 3, text: "Perangkat lunak sistem yang memungkinkan pengguna mendefinisikan, membuat, memelihara, dan mengendalikan akses ke basis data (seperti PostgreSQL, MySQL, dan Oracle) adalah...", options: { A: "ERP", B: "DBMS (Database Management System)", C: "IDE", D: "Compiler" }, answer: "B" },
-            { id: 4, text: "Dalam arsitektur tiga skema ANSI-SPARC, tingkat skema yang menggambarkan struktur logis seluruh basis data bagi komunitas pengguna (entitas, atribut, relasi, dan batasan) tanpa memedulikan detail penyimpanan fisik adalah...", options: { A: "Skema Internal (Fisik)", B: "Skema Konseptual", C: "Skema Eksternal (View)", D: "Skema Perangkat Keras" }, answer: "B" },
-            { id: 5, text: "Kemampuan untuk mengubah skema fisik penyimpanan data (misalnya menambah indeks atau memindahkan disk) tanpa harus mengubah skema konseptual maupun program aplikasi disebut...", options: { A: "Independensi data logis", B: "Independensi data fisik", C: "Redundansi terkendali", D: "Konkurensi transaksi" }, answer: "B" },
-            { id: 6, text: "Pada pemodelan Entity-Relationship Diagram (ERD), objek atau konsep di dunia nyata yang dapat dibedakan secara unik dan datanya disimpan di dalam basis data disebut...", options: { A: "Atribut", B: "Entitas (Entity)", C: "Kardinalitas", D: "Domain" }, answer: "B" },
-            { id: 7, text: "Dalam notasi standar ERD Chen, simbol yang digunakan untuk merepresentasikan suatu Relasi (Relationship) antar-entitas adalah bentuk...", options: { A: "Persegi panjang", B: "Oval (Elips)", C: "Belah ketupat (Diamond)", D: "Segitiga" }, answer: "C" },
-            { id: 8, text: "Atribut pada entitas yang nilainya tidak disimpan secara fisik di dalam tabel, melainkan dihitung atau diturunkan dari atribut lain (misalnya atribut Umur yang dihitung dari Tanggal_Lahir) adalah...", options: { A: "Atribut komposit", B: "Atribut bernilai banyak (Multivalued)", C: "Atribut turunan (Derived attribute)", D: "Atribut kunci" }, answer: "C" },
-            { id: 9, text: "Entitas yang keberadaannya sangat bergantung pada keberadaan entitas induknya dan tidak memiliki kunci primer sendiri secara utuh dinamakan...", options: { A: "Entitas kuat (Strong entity)", B: "Entitas lemah (Weak entity)", C: "Entitas asosiatif", D: "Supertype" }, answer: "B" },
-            { id: 10, text: "Jika satu mahasiswa dapat mengambil banyak mata kuliah, dan satu mata kuliah dapat diambil oleh banyak mahasiswa, maka derajat kardinalitas relasi antara Mahasiswa dan Mata Kuliah adalah...", options: { A: "One-to-One (1:1)", B: "One-to-Many (1:N)", C: "Many-to-Many (M:N)", D: "Unary" }, answer: "C" },
-            { id: 11, text: "Dalam perancangan basis data relasional, cara yang tepat untuk mengimplementasikan relasi Many-to-Many (M:N) ke dalam tabel fisik adalah...", options: { A: "Menggabungkan kedua tabel menjadi satu tabel besar", B: "Membuat tabel penghubung (junction / associative table) baru yang memuat Foreign Key dari kedua entitas utama", C: "Menghapus salah satu entitas", D: "Menambahkan banyak kolom berulang pada salah satu tabel" }, answer: "B" },
-            { id: 12, text: "Dalam model basis data relasional, istilah formal untuk menyebut sebuah baris data di dalam suatu tabel (relasi) adalah...", options: { A: "Attribute", B: "Tuple", C: "Domain", D: "Degree" }, answer: "B" },
-            { id: 13, text: "Jumlah kolom (atribut) yang dimiliki oleh sebuah tabel dalam terminologi model relasional disebut sebagai...", options: { A: "Kardinalitas (Cardinality)", B: "Derajat (Degree)", C: "Kunci kandidat", D: "Indeks" }, answer: "B" },
-            { id: 14, text: "Satu atau gabungan atribut yang terpilih dari daftar Candidate Key untuk secara unik mengidentifikasi setiap baris dalam tabel serta tidak boleh bernilai NULL adalah...", options: { A: "Foreign Key", B: "Primary Key", C: "Alternate Key", D: "Secondary Key" }, answer: "B" },
-            { id: 15, text: "Atribut atau sekumpulan atribut pada suatu tabel yang nilainya merujuk pada Primary Key di tabel lain untuk membangun keterhubungan antar-tabel dinamakan...", options: { A: "Primary Key", B: "Super Key", C: "Foreign Key (Kunci Tamu)", D: "Composite Key" }, answer: "C" },
-            { id: 16, text: "Aturan integritas basis data yang memastikan bahwa setiap nilai Foreign Key pada tabel anak harus cocok dengan nilai Primary Key yang ada pada tabel induknya atau bernilai NULL adalah...", options: { A: "Entity Integrity", B: "Referential Integrity (Integritas Referensial)", C: "Domain Integrity", D: "User-Defined Integrity" }, answer: "B" },
-            { id: 17, text: "Proses pengorganisasian atribut dan tabel dalam basis data relasional untuk meminimalkan redundansi data serta mencegah anomali insert, update, dan delete disebut...", options: { A: "Denormalisasi", B: "Normalisasi", C: "Enkripsi", D: "Fragmentasi" }, answer: "B" },
-            { id: 18, text: "Syarat utama agar sebuah tabel memenuhi Bentuk Normal Pertama (1NF / First Normal Form) adalah...", options: { A: "Tidak memiliki ketergantungan transitif", B: "Setiap sel perpotongan baris dan kolom hanya berisi satu nilai tunggal (atomik) dan tidak ada kelompok atribut berulang", C: "Semua atribut non-kunci bergantung penuh pada Primary Key", D: "Setiap determinan adalah Candidate Key" }, answer: "B" },
-            { id: 19, text: "Sebuah tabel dikatakan berada dalam Bentuk Normal Kedua (2NF) apabila sudah memenuhi 1NF dan...", options: { A: "Tidak ada ketergantungan parsial (partial dependency) atribut non-kunci terhadap sebagian dari Primary Key komposit", B: "Tidak ada ketergantungan transitif antar atribut non-kunci", C: "Hanya memiliki satu kolom Primary Key", D: "Tidak memiliki Foreign Key" }, answer: "A" },
-            { id: 20, text: "Bentuk Normal Ketiga (3NF) tercapai apabila tabel sudah berada dalam 2NF dan berhasil menghilangkan...", options: { A: "Atribut bernilai ganda", B: "Ketergantungan parsial", C: "Ketergantungan transitif (transitive dependency) antar atribut non-kunci", D: "Seluruh Foreign Key" }, answer: "C" },
-            { id: 21, text: "Bentuk normal yang merupakan penyempurnaan lebih ketat dari 3NF, di mana setiap determinan (atribut penentu) di dalam tabel harus merupakan Candidate Key, disebut...", options: { A: "1NF", B: "BCNF (Boyce-Codd Normal Form)", C: "4NF", D: "5NF" }, answer: "B" },
-            { id: 22, text: "Kelompok perintah SQL yang digunakan untuk mendefinisikan, mengubah, dan menghapus struktur objek basis data (seperti CREATE, ALTER, DROP) termasuk kategori...", options: { A: "DML (Data Manipulation Language)", B: "DDL (Data Definition Language)", C: "DCL (Data Control Language)", D: "TCL (Transaction Control Language)" }, answer: "B" },
-            { id: 23, text: "Perintah SQL yang termasuk ke dalam kelompok Data Manipulation Language (DML) untuk memodifikasi data di dalam tabel adalah...", options: { A: "CREATE, ALTER, DROP", B: "SELECT, INSERT, UPDATE, DELETE", C: "GRANT, REVOKE", D: "COMMIT, ROLLBACK" }, answer: "B" },
-            { id: 24, text: "Perbedaan mendasar antara perintah DROP TABLE dan TRUNCATE TABLE dalam SQL adalah...", options: { A: "DROP TABLE hanya menghapus isi baris data dan mempertahankan struktur tabel, sedangkan TRUNCATE menghapus tabel beserta strukturnya", B: "TRUNCATE TABLE menghapus seluruh baris data dengan cepat namun struktur tabel tetap ada, sedangkan DROP TABLE menghapus seluruh data sekaligus definisi struktur tabelnya dari basis data", C: "Keduanya memerlukan klausa WHERE", D: "DROP TABLE hanya berfungsi pada database NoSQL" }, answer: "B" },
-            { id: 25, text: "Pada query SQL SELECT, klausa yang berfungsi menyaring baris data berdasarkan kondisi tertentu sebelum dilakukan pengelompokan (GROUP BY) adalah...", options: { A: "HAVING", B: "WHERE", C: "ORDER BY", D: "LIMIT" }, answer: "B" },
-            { id: 26, text: "Klausa pada perintah SQL yang digunakan untuk menyaring hasil pengelompokan fungsi agregasi (seperti COUNT, SUM, AVG) setelah klausa GROUP BY dijalankan adalah...", options: { A: "WHERE", B: "HAVING", C: "DISTINCT", D: "JOIN" }, answer: "B" },
-            { id: 27, text: "Jenis operasi JOIN dalam SQL yang mengembalikan seluruh baris dari tabel sebelah kiri beserta baris yang cocok dari tabel sebelah kanan, dan mengisi nilai NULL apabila tidak ada kecocokan di tabel kanan adalah...", options: { A: "INNER JOIN", B: "LEFT OUTER JOIN (LEFT JOIN)", C: "RIGHT OUTER JOIN", D: "CROSS JOIN" }, answer: "B" },
-            { id: 28, text: "Kata kunci pada perintah SELECT SQL yang digunakan untuk menghilangkan baris-baris duplikat sehingga hanya menampilkan nilai-nilai yang unik adalah...", options: { A: "UNIQUE", B: "DISTINCT", C: "SINGLE", D: "FILTER" }, answer: "B" },
-            { id: 29, text: "Dalam bahasa formal aljabar relasional, operasi yang berfungsi memilih baris-baris (tuple) tertentu dari suatu relasi yang memenuhi predikat kondisi tertentu disimbolkan dengan...", options: { A: "Proyeksi (π)", B: "Seleksi (σ)", C: "Cartesian Product (×)", D: "Union (∪)" }, answer: "B" },
-            { id: 30, text: "Sedangkan operasi aljabar relasional yang berfungsi mengambil kolom-kolom (atribut) tertentu saja dari sebuah tabel disimbolkan dengan...", options: { A: "Seleksi (σ)", B: "Proyeksi (π)", C: "Difference (−)", D: "Join (⋈)" }, answer: "B" },
-            { id: 31, text: "Tabel virtual di dalam basis data yang isinya didefinisikan berdasarkan hasil query SELECT dari satu atau beberapa tabel dasar tanpa menyimpan data fisik tersendiri disebut...", options: { A: "Index", B: "View", C: "Trigger", D: "Sequence" }, answer: "B" },
-            { id: 32, text: "Struktur data khusus (umumnya menggunakan B-Tree atau Hash) yang dibuat pada satu atau beberapa kolom tabel untuk mempercepat operasi pencarian data (SELECT) adalah...", options: { A: "Constraint", B: "Index", C: "View", D: "Cursor" }, answer: "B" },
-            { id: 33, text: "Blok kode SQL prosedural yang tersimpan di dalam basis data dan secara otomatis dieksekusi oleh DBMS ketika terjadi peristiwa tertentu (seperti INSERT, UPDATE, atau DELETE) pada suatu tabel disebut...", options: { A: "Stored Function", B: "Trigger", C: "View", D: "Synonym" }, answer: "B" },
-            { id: 34, text: "Dalam konsep manajemen transaksi basis data, empat sifat wajib yang menjamin keandalan pemrosesan transaksi dikenal dengan akronim...", options: { A: "CRUD", B: "ACID (Atomicity, Consistency, Isolation, Durability)", C: "BASE", D: "OLAP" }, answer: "B" },
-            { id: 35, text: "Sifat Atomicity pada transaksi basis data memiliki arti bahwa...", options: { A: "Data transaksi dapat dibaca oleh transaksi lain sebelum selesai", B: "Seluruh rangkaian operasi di dalam satu transaksi harus dieksekusi sampai tuntas sepenuhnya atau dibatalkan seluruhnya (all-or-nothing)", C: "Data yang sudah di-commit akan hilang saat listrik padam", D: "Transaksi hanya boleh terdiri dari satu perintah SQL" }, answer: "B" },
-            { id: 36, text: "Perintah Transaction Control Language (TCL) yang digunakan untuk membatalkan seluruh perubahan data yang dilakukan dalam transaksi aktif dan mengembalikannya ke kondisi stabil terakhir adalah...", options: { A: "COMMIT", B: "ROLLBACK", C: "SAVEPOINT", D: "REVOKE" }, answer: "B" },
-            { id: 37, text: "Masalah konkurensi transaksi di mana suatu transaksi membaca data yang belum di-commit oleh transaksi lain yang sedang berjalan (sehingga berisiko membaca data tidak valid jika transaksi pertama di-rollback) disebut...", options: { A: "Lost Update", B: "Dirty Read", C: "Phantom Read", D: "Deadlock" }, answer: "B" },
-            { id: 38, text: "Kondisi kebuntuan dalam pengendalian konkurensi basis data di mana dua atau lebih transaksi saling menunggu pelepasan kunci (lock) sumber daya yang sedang dipegang oleh transaksi lainnya secara melingkar disebut...", options: { A: "Starvation", B: "Deadlock", C: "Checkpoint", D: "Normalization" }, answer: "B" },
-            { id: 39, text: "Perintah Data Control Language (DCL) yang digunakan oleh administrator basis data untuk memberikan hak akses tertentu (seperti SELECT atau INSERT) kepada suatu akun pengguna adalah...", options: { A: "ALLOW", B: "GRANT", C: "PERMIT", D: "REVOKE" }, answer: "B" },
-            { id: 40, text: "Untuk mencabut kembali hak akses yang sebelumnya telah diberikan kepada pengguna basis data, perintah SQL yang dijalankan adalah...", options: { A: "DENY", B: "REMOVE", C: "REVOKE", D: "DROP" }, answer: "C" },
-            { id: 41, text: "Sistem basis data yang dirancang khusus untuk menangani pemrosesan transaksi harian berskala besar secara real-time dengan operasi baca-tulis cepat dan terstruktur dikenal dengan istilah...", options: { A: "OLAP (Online Analytical Processing)", B: "OLTP (Online Transaction Processing)", C: "Data Mining", D: "Data Lake" }, answer: "B" },
-            { id: 42, text: "Sebaliknya, sistem yang dioptimalkan untuk analisis data historis multidimensi berskala besar guna mendukung pengambilan keputusan strategis manajemen disebut...", options: { A: "OLTP", B: "OLAP (Online Analytical Processing)", C: "RDBMS Transaksional", D: "File System" }, answer: "B" },
-            { id: 43, text: "Skema pemodelan dimensional pada Data Warehouse yang terdiri dari satu tabel fakta (Fact Table) di pusat yang dikelilingi langsung oleh beberapa tabel dimensi (Dimension Tables) terdenormalisasi disebut...", options: { A: "Snowflake Schema", B: "Star Schema (Skema Bintang)", C: "Relational Schema 3NF", D: "Network Schema" }, answer: "B" },
-            { id: 44, text: "Basis data non-relasional (NoSQL) seperti MongoDB yang menyimpan data dalam format objek mirip JSON/BSON tergolong ke dalam kategori...", options: { A: "Key-Value Store", B: "Document Store (Document-Oriented Database)", C: "Column-Family Store", D: "Graph Database" }, answer: "B" },
-            { id: 45, text: "Jenis basis data NoSQL yang menyimpan entitas sebagai simpul (node) dan hubungan antar-entitas sebagai sisi (edge), sehingga sangat efisien untuk jejaring sosial dan sistem rekomendasi, adalah...", options: { A: "Key-Value Store", B: "Graph Database (seperti Neo4j)", C: "Relational Database", D: "Time-Series Database" }, answer: "B" },
-            { id: 46, text: "Dalam teori sistem basis data terdistribusi, Teorema CAP menyatakan bahwa sebuah sistem penyimpanan terdistribusi tidak dapat menjamin secara bersamaan ketiga sifat berikut...", options: { A: "Consistency, Availability, dan Partition Tolerance", B: "Concurrency, Atomicity, dan Performance", C: "Confidentiality, Authentication, dan Privacy", D: "Capacity, Accuracy, dan Portability" }, answer: "A" },
-            { id: 47, text: "Teknik pemecahan satu tabel basis data berukuran sangat besar secara horizontal menjadi beberapa bagian lebih kecil yang tersebar di beberapa server berbeda berdasarkan kunci partisi disebut...", options: { A: "Normalization", B: "Sharding", C: "Indexing", D: "Triggering" }, answer: "B" },
-            { id: 48, text: "Proses menyalin dan menyinkronkan data secara otomatis dari server basis data utama (Primary/Master) ke satu atau lebih server cadangan (Replica/Slave) untuk meningkatkan ketersediaan dan performa baca disebut...", options: { A: "Fragmentasi", B: "Replikasi Basis Data (Database Replication)", C: "Normalisasi", D: "Enkripsi" }, answer: "B" },
-            { id: 49, text: "Jenis kerentanan keamanan aplikasi basis data di mana penyerang menyisipkan kode perintah SQL berbahaya melalui input formulir pengguna yang tidak divalidasi dengan benar disebut...", options: { A: "Cross-Site Scripting (XSS)", B: "SQL Injection", C: "DDoS Attack", D: "Man-in-the-Middle" }, answer: "B" },
-            { id: 50, text: "Langkah pencegahan paling efektif di sisi kode program aplikasi untuk melindungi basis data dari serangan SQL Injection adalah...", options: { A: "Menyembunyikan nama tabel di HTML", B: "Menggunakan Prepared Statements (Parameterized Queries)", C: "Menonaktifkan indeks pada semua tabel", D: "Mengganti port default server" }, answer: "B" }
-        ];
+       const soalBasisData = [
+  {
+    id: 1,
+    text: "Dalam konsep dasar sistem informasi, representasi fakta dunia nyata yang mewakili suatu objek seperti pegawai, mahasiswa, barang, atau peristiwa yang direkam dalam bentuk angka, huruf, simbol, teks, gambar, maupun bunyi disebut...",
+    options: {
+      A: "Basis (Gudang)",
+      B: "Data",
+      C: "Metadata",
+      D: "Skema Logik"
+    },
+    answer: "B",
+    explanation: "Berdasarkan modul AK02, 'Basis' berarti markas/gudang tempat berkumpul, sedangkan 'Data' adalah representasi fakta dunia nyata yang mewakili objek dan direkam dalam berbagai bentuk seperti angka, huruf, teks, atau gambar."
+  },
+  {
+    id: 2,
+    text: "Sebuah sistem akademik memisahkan data mahasiswa aktif, data transaksi KRS semester berjalan, serta data alumni yang sudah lulus ke dalam arsip historis agar kinerja sistem utama tetap optimal. Tujuan basis data yang tercermin pada pengelolaan tersebut adalah...",
+    options: {
+      A: "Availability (Ketersediaan)",
+      B: "Shareability (Kebersamaan Pemakaian)",
+      C: "Standardization (Standarisasi)",
+      D: "Completeness (Kelengkapan)"
+    },
+    answer: "A",
+    explanation: "Availability (ketersediaan) memungkinkan basis data memilah data master, transaksi, data history, hingga data kedaluwarsa agar data yang jarang dipakai dapat dipisahkan dari sistem aktif."
+  },
+  {
+    id: 3,
+    text: "Apabila bagian akademik mengubah alamat seorang mahasiswa di basis data pusat dan perubahan tersebut otomatis berlaku pada aplikasi perpustakaan maupun keuangan tanpa perlu input ulang, maka tujuan basis data yang terpenuhi adalah...",
+    options: {
+      A: "Efficiency of Space",
+      B: "Consistency (Keselarasan Data)",
+      C: "Data Independence",
+      D: "Security (Keamanan)"
+    },
+    answer: "B",
+    explanation: "Terpeliharanya keselarasan data (Consistent) memastikan bahwa setiap perubahan nilai data pada satu aplikasi otomatis berlaku secara menyeluruh bagi aplikasi lain yang terhubung."
+  },
+  {
+    id: 4,
+    text: "Urutan tingkatan (hierarki) data dalam sebuah basis data relasional mulai dari unit terkecil hingga unit kumpulan data terbesar adalah...",
+    options: {
+      A: "Field -> Karakter -> Record -> Tabel",
+      B: "Karakter -> Record -> Field -> Tabel",
+      C: "Karakter -> Field -> Record -> Tabel",
+      D: "Record -> Field -> Karakter -> Tabel"
+    },
+    answer: "C",
+    explanation: "Tingkatan data dalam database relasional tersusun secara berurutan dari unit terkecil yaitu Karakter, membentuk Field (kolom), kumpulan field membentuk Record (baris), dan kumpulan record membentuk Tabel."
+  },
+  {
+    id: 5,
+    text: "Pada arsitektur abstraksi data DBMS, lapisan tertinggi yang hanya menampilkan sebagian struktur data sederhana sesuai kebutuhan masing-masing divisi pengguna (misalnya bagian akuntansi hanya melihat data keuangan) disebut...",
+    options: {
+      A: "Level Fisik (Physical Level)",
+      B: "Level Konseptual (Conceptual Level)",
+      C: "Level Pandangan (View Level)",
+      D: "Level Skema Internal (Internal Level)"
+    },
+    answer: "C",
+    explanation: "View Level merupakan lapisan tertinggi dalam abstraksi data yang menyederhanakan tampilan basis data sesuai hak akses dan kebutuhan informasi tiap kelompok pengguna."
+  },
+  {
+    id: 6,
+    text: "Model data yang menggambarkan hubungan antar-entitas secara konseptual tingkat tinggi pada tahap perancangan awal basis data sebelum diimplementasikan menjadi tabel-tabel fisik adalah...",
+    options: {
+      A: "Hierarchical Database Model",
+      B: "Network Database Model",
+      C: "Entity Relationship Model (ERM)",
+      D: "Physical Storage Model"
+    },
+    answer: "C",
+    explanation: "Entity Relationship Model (ERM) merupakan model konseptual tingkat tinggi dalam proses perancangan basis data untuk mendeskripsikan struktur entitas, atribut, dan hubungannya."
+  },
+  {
+    id: 7,
+    text: "Dalam notasi standar diagram ER (ERD), simbol belah ketupat (diamond) dan elips (oval) secara berturut-turut digunakan untuk merepresentasikan...",
+    options: {
+      A: "Entitas dan Relasi",
+      B: "Relasi dan Atribut",
+      C: "Atribut dan Kunci Utama",
+      D: "Entitas Lemah dan Garis Penghubung"
+    },
+    answer: "B",
+    explanation: "Dalam simbol ERD, persegi panjang merepresentasikan Entitas, belah ketupat merepresentasikan Relasi, elips merepresentasikan Atribut, dan garis sebagai penghubung."
+  },
+  {
+    id: 8,
+    text: "Berdasarkan tujuh tahapan pembuatan ERD pada modul Model Data, langkah yang harus dilakukan tepat setelah mengidentifikasi seluruh entitas beserta atribut-atributnya adalah...",
+    options: {
+      A: "Menentukan derajat kardinalitas relasi",
+      B: "Menentukan field kunci (Primary Key) yang bersifat unik pada setiap entitas",
+      C: "Melengkapi atribut deskriptif non-key",
+      D: "Membuat tabel rekapitulasi laporan"
+    },
+    answer: "B",
+    explanation: "Urutan tahapan pembuatan ERD adalah: (1) identifikasi entitas, (2) menentukan atribut, (3) menentukan field kunci unik (Primary Key), (4) mengidentifikasi himpunan relasi dan foreign key, (5) menentukan derajat relasi, dan (6) melengkapi atribut deskriptif."
+  },
+  {
+    id: 9,
+    text: "Pada studi kasus Rumah Sakit di Praktikum 1, satu dokter dapat menangani banyak pasien dan satu pasien dapat ditangani oleh banyak dokter pada waktu berbeda. Cara memodelkan relasi Many-to-Many (N:M) tersebut ke dalam tabel basis data adalah...",
+    options: {
+      A: "Memasukkan seluruh atribut pasien ke dalam tabel dokter",
+      B: "Memasukkan seluruh atribut dokter ke dalam tabel pasien",
+      C: "Membentuk entitas/tabel relasi baru (misalnya Pemeriksaan/Rekam Medis) yang memuat Primary Key kedua tabel sebagai Foreign Key",
+      D: "Menghapus salah satu entitas agar hubungannya menjadi satu ke satu"
+    },
+    answer: "C",
+    explanation: "Relasi N:M menghasilkan tabel baru hasil relasi yang menyimpan kunci utama dari kedua entitas induk sebagai Foreign Key beserta atribut transaksi yang melekat pada hubungan tersebut."
+  },
+  {
+    id: 10,
+    text: "Keberadaan atribut NIM (yang merupakan Primary Key pada tabel mahasiswa) di dalam tabel pinjam perpustakaan berfungsi sebagai penghubung antar-tabel yang disebut...",
+    options: {
+      A: "Super Key",
+      B: "Candidate Key",
+      C: "Foreign Key (Kunci Tamu)",
+      D: "Composite Key"
+    },
+    answer: "C",
+    explanation: "Foreign Key (kunci tamu) adalah field kunci utama dari tabel induk yang ditempatkan pada tabel lain untuk membentuk relasi antar-tabel."
+  },
+  {
+    id: 11,
+    text: "Tujuan utama dilakukannya proses normalisasi dalam perancangan logis (logical design) basis data relasional adalah...",
+    options: {
+      A: "Memperbanyak duplikasi data agar pencarian tidak memerlukan JOIN",
+      B: "Mengelompokkan atribut agar membentuk struktur relasi yang baik tanpa redundansi berlebih dan bebas anomali",
+      C: "Menggabungkan seluruh tabel transaksi menjadi satu berkas datar",
+      D: "Menghapus seluruh Foreign Key agar tabel berdiri independen"
+    },
+    answer: "B",
+    explanation: "Normalisasi adalah teknik pengelompokan atribut relasi untuk meminimalkan redundansi data serta mencegah terjadinya anomali operasi basis data."
+  },
+  {
+    id: 12,
+    text: "Pada tabel yang belum dinormalisasi, ketika satu baris data transaksi mahasiswa dihapus dan mengakibatkan informasi data master jurusan tempat mahasiswa tersebut bernaung ikut hilang seluruhnya, kondisi ini disebut...",
+    options: {
+      A: "Update Anomaly (Anomali Peremajaan)",
+      B: "Insertion Anomaly (Anomali Penyisipan)",
+      C: "Delete Anomaly (Anomali Penghapusan)",
+      D: "Redundancy Anomaly"
+    },
+    answer: "C",
+    explanation: "Delete Anomaly terjadi ketika penghapusan satu record/tuple dalam tabel menyebabkan hilangnya informasi penting lain yang sebenarnya masih dibutuhkan."
+  },
+  {
+    id: 13,
+    text: "Syarat mutlak agar sebuah tabel Un-Normalized Form (UNF) dapat berubah menjadi Bentuk Normal Pertama (1NF) adalah...",
+    options: {
+      A: "Menghilangkan seluruh ketergantungan transitif",
+      B: "Memecah atribut bernilai jamak sehingga setiap field bernilai atomik (tunggal) dan tidak ada perulangan grup (repeating group)",
+      C: "Memastikan setiap determinan merupakan Candidate Key",
+      D: "Menghilangkan ketergantungan multivalue antar-kolom"
+    },
+    answer: "B",
+    explanation: "Bentuk Normal Pertama (1NF) mensyaratkan penghapusan perulangan grup dan memastikan setiap sel/field hanya menyimpan satu nilai atomik yang lengkap."
+  },
+  {
+    id: 14,
+    text: "Sebuah tabel Detail_Faktur memiliki kunci komposit (no_fak, kode_brg), namun kolom nama_brg dan harga hanya bergantung pada kode_brg saja. Jenis ketergantungan yang harus dihilangkan untuk mencapai Bentuk Normal Kedua (2NF) adalah...",
+    options: {
+      A: "Ketergantungan Transitif (Transitive Dependency)",
+      B: "Ketergantungan Sebagian (Partial Dependency)",
+      C: "Ketergantungan Bernilai Banyak (Multivalued Dependency)",
+      D: "Ketergantungan Gabungan (Join Dependency)"
+    },
+    answer: "B",
+    explanation: "Pada 2NF, setiap atribut non-kunci harus bergantung fungsional secara penuh pada seluruh Primary Key, sehingga ketergantungan sebagian (hanya pada bagian tertentu dari kunci komposit) harus dipisahkan ke tabel tersendiri."
+  },
+  {
+    id: 15,
+    text: "Dalam studi kasus normalisasi Faktur Pembelian (AK05), tabel Faktur(no_fak, tgl, jatuh_tempo, kode_supp, nama_supp, total_faktur) belum memenuhi 3NF karena nama_supp bergantung pada kode_supp. Solusi agar struktur mencapai 3NF adalah...",
+    options: {
+      A: "Menghapus kolom kode_supp dari tabel Faktur",
+      B: "Memisahkan atribut kode_supp dan nama_supp menjadi tabel Supplier tersendiri dan menyisakan kode_supp sebagai Foreign Key di tabel Faktur",
+      C: "Menggabungkan tabel Faktur dengan tabel Barang",
+      D: "Menjadikan nama_supp sebagai Primary Key tabel Faktur"
+    },
+    answer: "B",
+    explanation: "Untuk menghilangkan ketergantungan transitif (no_fak -> kode_supp -> nama_supp), atribut supplier dipisah ke tabel Supplier dengan kode_supp sebagai Primary Key, sementara tabel Faktur hanya menyimpan kode_supp."
+  },
+  {
+    id: 16,
+    text: "Tahapan normalisasi yang bertujuan menghilangkan anomali akibat ketergantungan multivalue (Multivalued Dependency) pada suatu relasi berada pada tingkat...",
+    options: {
+      A: "Bentuk Normal Kedua (2NF)",
+      B: "Bentuk Normal Ketiga (3NF)",
+      C: "Bentuk Normal Boyce-Codd (BCNF)",
+      D: "Bentuk Normal Keempat (4NF)"
+    },
+    answer: "D",
+    explanation: "Berdasarkan bagan tahapan normalisasi pada modul AK05, BCNF menghilangkan anomali hasil ketergantungan fungsional, 4NF menghilangkan ketergantungan multivalue, dan 5NF menghilangkan anomali yang tersisa."
+  },
+  {
+    id: 17,
+    text: "Mengapa pada sistem basis data relasional tingkat redundansi data tidak mungkin dihilangkan hingga nol persen (0%)?",
+    options: {
+      A: "Karena DBMS selalu menggandakan setiap tabel secara otomatis",
+      B: "Karena atribut kunci primer (Primary Key) harus diulang sebagai Foreign Key di tabel lain untuk membentuk relasi antar-tabel",
+      C: "Karena aturan 3NF mewajibkan duplikasi kolom nama di semua tabel",
+      D: "Karena media penyimpanan modern tidak mendukung pengindeksan"
+    },
+    answer: "B",
+    explanation: "Pada basis data relasional, pengulangan atribut kunci (Primary Key yang menjadi Foreign Key di tabel berelasi) mutlak diperlukan agar tabel-tabel dapat saling terhubung."
+  },
+  {
+    id: 18,
+    text: "Proses mengembalikan struktur tabel yang sudah normal menjadi tidak normal secara terkendali dengan tujuan mengurangi kompleksitas kueri JOIN dan meningkatkan performa akses data disebut...",
+    options: {
+      A: "Enkapsulasi Data",
+      B: "De-Normalisasi",
+      C: "Fragmentasi Vertikal",
+      D: "Serialisasi Transaksi"
+    },
+    answer: "B",
+    explanation: "De-Normalisasi adalah proses pengembalian tabel yang tadinya normal menjadi tidak normal dengan mengendalikan redundansi guna meningkatkan performa basis data."
+  },
+  {
+    id: 19,
+    text: "Berikut ini yang merupakan tiga bentuk penerapan De-Normalisasi untuk meningkatkan performa pengolahan data pada basis data adalah...",
+    options: {
+      A: "Atribut Turunan, Atribut yang Berlebihan, dan Tabel Rekapitulasi",
+      B: "Partisi Horizontal, Partisi Vertikal, dan Replikasi Snapshot",
+      C: "Primary Key, Candidate Key, dan Alternate Key",
+      D: "Locking, Timestamp, dan Rollback"
+    },
+    answer: "A",
+    explanation: "Modul AK06 menyebutkan tiga bentuk de-normalisasi yang umum diwujudkan, yaitu Atribut Turunan, Atribut yang Berlebihan, dan Tabel Rekapitulasi."
+  },
+  {
+    id: 20,
+    text: "Kelompok perintah SQL yang digunakan untuk mendefinisikan, mengubah, dan menghapus struktur objek basis data seperti CREATE DATABASE, ALTER TABLE, dan DROP TABLE termasuk kategori...",
+    options: {
+      A: "Data Manipulation Language (DML)",
+      B: "Data Definition Language (DDL)",
+      C: "Data Control Language (DCL)",
+      D: "Transaction Control Language (TCL)"
+    },
+    answer: "B",
+    explanation: "DDL (Data Definition Language) mencakup perintah untuk membangun dan memodifikasi struktur skema basis data seperti CREATE, ALTER, dan DROP."
+  },
+  {
+    id: 21,
+    text: "Administrator basis data ingin menambahkan kolom email bertipe VARCHAR(100) yang tidak boleh kosong ke dalam tabel anggota yang sudah ada. Perintah SQL DDL yang tepat adalah...",
+    options: {
+      A: "UPDATE TABLE anggota ADD email VARCHAR(100) NOT NULL;",
+      B: "ALTER TABLE anggota ADD email VARCHAR(100) NOT NULL;",
+      C: "INSERT INTO anggota COLUMN email VARCHAR(100) NOT NULL;",
+      D: "MODIFY TABLE anggota INSERT email VARCHAR(100) NOT NULL;"
+    },
+    answer: "B",
+    explanation: "Perintah ALTER TABLE ... ADD digunakan untuk menambahkan kolom baru beserta tipe data dan batasan (constraint) ke struktur tabel yang telah dibuat."
+  },
+  {
+    id: 22,
+    text: "Pada saat mendefinisikan Foreign Key di MySQL/MariaDB seperti dalam modul AK15 dan Praktikum 2, opsi ON DELETE CASCADE ON UPDATE CASCADE memiliki arti bahwa...",
+    options: {
+      A: "Penghapusan atau pembaruan nilai Primary Key pada tabel induk ditolak jika masih ada data di tabel anak",
+      B: "Setiap penghapusan atau perubahan nilai Primary Key pada tabel induk secara otomatis ikut menghapus atau memperbarui data terkait pada tabel anak",
+      C: "Nilai Foreign Key di tabel anak otomatis diubah menjadi NULL saat induk dihapus",
+      D: "Tabel induk tidak dapat diubah strukturnya selama terhubung dengan tabel anak"
+    },
+    answer: "B",
+    explanation: "Aturan CASCADE meneruskan aksi DELETE maupun UPDATE dari baris tabel induk ke seluruh baris anak yang mereferensikannya melalui Foreign Key."
+  },
+  {
+    id: 23,
+    text: "Perintah SQL DML yang digunakan untuk menyisipkan satu atau beberapa baris data baru ke dalam tabel bagian(id_bagian, nama_bagian) adalah...",
+    options: {
+      A: "ADD INTO bagian VALUES ('B001', 'Keuangan');",
+      B: "INSERT INTO bagian (id_bagian, nama_bagian) VALUES ('B001', 'Keuangan');",
+      C: "SELECT INTO bagian VALUES ('B001', 'Keuangan');",
+      D: "CREATE RECORD bagian ('B001', 'Keuangan');"
+    },
+    answer: "B",
+    explanation: "Perintah INSERT INTO nama_tabel (daftar_kolom) VALUES (nilai_data) merupakan sintaks standar SQL DML untuk menambahkan record baru ke tabel."
+  },
+  {
+    id: 24,
+    text: "Dalam Praktikum 2 SQL, untuk mencari seluruh data buku yang judulnya mengandung kata 'Data' di posisi mana pun, klausa kondisi WHERE yang tepat adalah...",
+    options: {
+      A: "WHERE judul_buku = '%Data%'",
+      B: "WHERE judul_buku LIKE '%Data%'",
+      C: "WHERE judul_buku BETWEEN 'Data'",
+      D: "WHERE judul_buku IN ('_Data_')"
+    },
+    answer: "B",
+    explanation: "Operator LIKE dipasangkan dengan wildcard persen (%) untuk mencocokkan nol atau lebih karakter sebelum dan sesudah kata 'Data'."
+  },
+  {
+    id: 25,
+    text: "Fungsi statistika/agregasi dalam SQL yang digunakan untuk menghitung nilai rata-rata gaji pegawai pada tabel gaji adalah...",
+    options: {
+      A: "SUM(gaji)",
+      B: "COUNT(gaji)",
+      C: "AVG(gaji)",
+      D: "MAX(gaji)"
+    },
+    answer: "C",
+    explanation: "AVG() menghitung nilai rata-rata kolom numerik, SUM() menjumlahkan total nilai, COUNT() menghitung jumlah baris, dan MAX() mencari nilai tertinggi."
+  },
+  {
+    id: 26,
+    text: "Seorang pengembang ingin menampilkan nama anggota beserta judul buku yang dipinjamnya dari tabel anggota, pinjam, dan buku menggunakan penggabungan relasi yang eksplisit. Klausa SQL yang tepat adalah...",
+    options: {
+      A: "SELECT anggota.nama, buku.judul_buku FROM pinjam INNER JOIN anggota ON pinjam.id_anggota = anggota.id_anggota INNER JOIN buku ON pinjam.id_buku = buku.id_buku;",
+      B: "SELECT anggota.nama, buku.judul_buku FROM anggota, buku GROUP BY id_pinjam;",
+      C: "JOIN anggota AND buku INTO pinjam SELECT nama, judul_buku;",
+      D: "SELECT nama, judul_buku FROM pinjam MERGE anggota, buku;"
+    },
+    answer: "A",
+    explanation: "INNER JOIN ... ON menggabungkan baris dari tabel transaksi (pinjam) dengan tabel induk (anggota dan buku) berdasarkan kesamaan nilai Primary Key dan Foreign Key."
+  },
+  {
+    id: 27,
+    text: "Pada Praktikum 2 bagian fungsi manipulasi string SQL, perintah SELECT CONCAT(nim, ' - ', nama) AS identitas FROM anggota; akan menghasilkan keluaran berupa...",
+    options: {
+      A: "Penghapusan spasi di awal dan akhir kolom nim dan nama",
+      B: "Penggabungan nilai kolom nim, tanda hubung, dan kolom nama dalam satu kolom alias bernama identitas",
+      C: "Pemotongan karakter pertama dari kolom nim dan nama",
+      D: "Pengubahan seluruh huruf pada kolom nama menjadi huruf kapital"
+    },
+    answer: "B",
+    explanation: "Fungsi CONCAT() menggabungkan dua atau lebih ekspresi string menjadi satu string utuh, sedangkan kata kunci AS memberikan nama alias pada kolom hasil kueri."
+  },
+  {
+    id: 28,
+    text: "Kesalahan fatal yang terjadi apabila administrator menjalankan perintah DELETE FROM pegawai; tanpa menyertakan klausa WHERE adalah...",
+    options: {
+      A: "DBMS menolak perintah karena sintaks tidak lengkap",
+      B: "Seluruh baris data (record) di dalam tabel pegawai akan terhapus semua meskipun struktur tabelnya tetap ada",
+      C: "Tabel pegawai beserta struktur kolomnya terhapus permanen dari basis data",
+      D: "Hanya baris pertama pada tabel pegawai yang terhapus"
+    },
+    answer: "B",
+    explanation: "Menjalankan DELETE FROM nama_tabel tanpa klausa WHERE akan menghapus seluruh record di dalam tabel tersebut, sementara definisi struktur tabel tetap dipertahankan (berbeda dengan DROP TABLE yang menghapus tabel beserta strukturnya)."
+  },
+  {
+    id: 29,
+    text: "Dalam manajemen transaksi basis data, properti ACID yang menjamin bahwa setelah sebuah transaksi berhasil dieksekusi dan di-COMMIT, perubahan datanya akan tersimpan secara permanen meskipun terjadi kegagalan daya atau sistem crash adalah...",
+    options: {
+      A: "Atomicity",
+      B: "Consistency",
+      C: "Isolation",
+      D: "Durability"
+    },
+    answer: "D",
+    explanation: "Durability menjamin ketahanan permanen hasil transaksi yang telah di-commit ke dalam media penyimpanan non-volatil sehingga tidak hilang walau sistem mengalami gangguan."
+  },
+  {
+    id: 30,
+    text: "Pada siklus transisi status transaksi (AK09), ketika sebuah transaksi mengalami kegagalan di tengah proses sehingga tidak dapat dilanjutkan dan DBMS mengembalikan seluruh nilai data ke keadaan awal sebelum transaksi dimulai, status transaksi tersebut berada pada fase...",
+    options: {
+      A: "Active",
+      B: "Partially Committed",
+      C: "Aborted",
+      D: "Committed"
+    },
+    answer: "C",
+    explanation: "Aborted adalah kondisi di mana transaksi dianggap batal/belum dikerjakan dan diikuti oleh proses pengembalian data (rollback) ke kondisi awal oleh DBMS."
+  },
+  {
+    id: 31,
+    text: "Dalam mekanisme Concurrency Control untuk menjaga konsistensi data saat banyak pengguna mengakses basis data secara bersamaan, dua teknik/metode utama yang digunakan DBMS adalah...",
+    options: {
+      A: "Indexing dan Hashing",
+      B: "Locking (Penguncian) dan Timestamp",
+      C: "Mirroring dan Clustering",
+      D: "Partitioning dan Replication"
+    },
+    answer: "B",
+    explanation: "Modul AK09 menjelaskan bahwa Concurrency Control (meliputi Schedule dan Serializability) menerapkan dua teknik utama yaitu Penguncian (Locking) dan Timestamp."
+  },
+  {
+    id: 32,
+    text: "Situasi kebuntuan ketika Transaksi A memegang kunci atas Tabel X sambil menunggu kunci Tabel Y, sementara Transaksi B memegang kunci atas Tabel Y sambil menunggu kunci Tabel X disebut...",
+    options: {
+      A: "Dirty Read",
+      B: "Lost Update",
+      C: "Deadlock",
+      D: "Phantom Read"
+    },
+    answer: "C",
+    explanation: "Deadlock merupakan kebuntuan yang terjadi ketika dua atau lebih transaksi saling menunggu pelepasan kunci (lock) yang sedang dipegang oleh transaksi lainnya."
+  },
+  {
+    id: 33,
+    text: "Sesuai panduan Praktikum 3-2, apabila kita membuat tabel di MySQL/MariaDB yang akan digunakan untuk pemrosesan transaksi (START TRANSACTION, COMMIT, ROLLBACK) dan relasi Foreign Key, tipe Storage Engine yang wajib dipilih adalah...",
+    options: {
+      A: "MyISAM",
+      B: "InnoDB",
+      C: "MEMORY",
+      D: "CSV"
+    },
+    answer: "B",
+    explanation: "Storage engine InnoDB di MySQL/MariaDB mendukung penuh transaksi berbasis ACID (COMMIT/ROLLBACK) serta integritas referensial Foreign Key, sedangkan MyISAM tidak mendukungnya."
+  },
+  {
+    id: 34,
+    text: "Dalam pemrograman SQL tingkat lanjut pada Praktikum 3-2, objek basis data yang secara otomatis mengeksekusi sekumpulan perintah SQL ketika terjadi peristiwa INSERT, UPDATE, atau DELETE pada suatu tabel disebut...",
+    options: {
+      A: "View",
+      B: "Trigger",
+      C: "Savepoint",
+      D: "Cursor"
+    },
+    answer: "B",
+    explanation: "Trigger adalah blok kode prosedural di dalam basis data yang dipicu secara otomatis oleh DBMS saat terjadi event manipulasi data (BEFORE/AFTER INSERT, UPDATE, atau DELETE) pada tabel terkait."
+  },
+  {
+    id: 35,
+    text: "Berikut ini yang merupakan salah satu alasan utama organisasi menerapkan arsitektur Basis Data Terdistribusi dibandingkan basis data terpusat adalah...",
+    options: {
+      A: "Menghilangkan kebutuhan jaringan komunikasi data antar-kantor",
+      B: "Mendukung unit bisnis yang tersebar secara geografis serta meningkatkan keandalan dan pemulihan data (Database Recovery)",
+      C: "Membatasi akses data hanya untuk satu pengguna dalam satu waktu",
+      D: "Menghapus kebutuhan sinkronisasi data antar-cabang"
+    },
+    answer: "B",
+    explanation: "Enam alasan penerapan basis data terdistribusi (AK10) adalah unit bisnis terdistribusi, berbagi data, biaya dan keandalan komunikasi data, aplikasi multi-vendor, database recovery, dan sinkronisasi data."
+  },
+  {
+    id: 36,
+    text: "Sebuah rumah sakit membagi tabel Pasien ke dua server berbeda: server pertama menyimpan kolom identitas umum (id_pasien, nama, alamat) untuk bagian administrasi, sedangkan server kedua menyimpan kolom medis (id_pasien, diagnosa, resep) untuk dokter. Opsi distribusi data yang digunakan adalah...",
+    options: {
+      A: "Partisi Horizontal (Horizontal Partitioning)",
+      B: "Partisi Vertikal (Vertical Partitioning)",
+      C: "Replikasi Penuh (Full Replication)",
+      D: "Basis Data Monolitik"
+    },
+    answer: "B",
+    explanation: "Partisi Vertikal memecah satu tabel menjadi beberapa fragmen berdasarkan kelompok kolom/atribut yang berbeda (dengan menyertakan Primary Key di setiap fragmen) ke lokasi berbeda."
+  },
+  {
+    id: 37,
+    text: "Berdasarkan tabel perbandingan strategi basis data terdistribusi pada modul AK10, strategi yang memiliki tingkat konsistensi data paling tinggi (EXCELLENT) tetapi sangat bergantung pada satu server pusat dan menimbulkan beban lalu lintas jaringan tinggi ke satu titik adalah...",
+    options: {
+      A: "Centralized",
+      B: "Synchronized replication",
+      C: "Integrated partitions",
+      D: "Decentralized with independent partitions"
+    },
+    answer: "A",
+    explanation: "Strategi Centralized memiliki konsistensi data EXCELLENT karena semua pengguna mengakses satu sumber data tunggal, namun memiliki reliability POOR dan communication overhead VERY HIGH ke satu situs pusat."
+  },
+  {
+    id: 38,
+    text: "Pada Praktikum 3-1 saat menyiapkan lingkungan simulasi basis data terdistribusi menggunakan Oracle VM VirtualBox, jenis adaptor jaringan yang dikonfigurasi agar sistem operasi Host (Windows) dan Guest (Ubuntu) dapat berkomunikasi langsung secara lokal adalah...",
+    options: {
+      A: "NAT Network",
+      B: "Host-Only Adapter",
+      C: "Internal Network tanpa IP",
+      D: "Generic Driver"
+    },
+    answer: "B",
+    explanation: "Host-Only Adapter menciptakan antarmuka jaringan virtual yang menghubungkan mesin Host (Windows) dan mesin virtual Guest (Ubuntu) dalam satu segmen IP lokal sehingga dapat diuji dengan ping dan dihubungkan untuk replikasi database."
+  },
+  {
+    id: 39,
+    text: "Pada konfigurasi replikasi basis data Master-Slave antara MySQL di Windows (Master) dan MySQL di Ubuntu (Slave) pada Praktikum 3-2, parameter penting yang wajib diaktifkan pada file konfigurasi Master (my.ini) agar setiap perubahan data tercatat untuk dikirim ke Slave adalah...",
+    options: {
+      A: "skip-networking dan read_only=1",
+      B: "log-bin (binary logging) dan nilai server-id yang unik",
+      C: "default-storage-engine=MyISAM",
+      D: "disable-foreign-key-checks"
+    },
+    answer: "B",
+    explanation: "Server Master memerlukan aktivasi binary log (log-bin) untuk mencatat setiap event perubahan data serta server-id unik (misalnya server-id=1) yang berbeda dengan server-id milik Slave (misalnya server-id=2)."
+  },
+  {
+    id: 40,
+    text: "Setelah menjalankan perintah CHANGE MASTER TO dan START SLAVE pada server Ubuntu di Praktikum 3-2, dua indikator status yang harus bernilai 'Yes' saat menjalankan SHOW SLAVE STATUS\\G agar replikasi dinyatakan berjalan normal adalah...",
+    options: {
+      A: "Master_SSL_Allowed dan Auto_Position",
+      B: "Slave_IO_Running dan Slave_SQL_Running",
+      C: "Read_Only dan Super_Read_Only",
+      D: "Binlog_Do_DB dan Replicate_Ignore_DB"
+    },
+    answer: "B",
+    explanation: "Slave_IO_Running: Yes menandakan thread I/O berhasil membaca binary log dari Master, dan Slave_SQL_Running: Yes menandakan thread SQL berhasil mengeksekusi ulang log tersebut di Slave."
+  },
+  {
+    id: 41,
+    text: "Komponen fungsi DBMS yang bertugas menyimpan metadata mengenai definisi struktur tabel, tipe data, batasan integritas, serta hak akses pengguna di dalam basis data disebut...",
+    options: {
+      A: "Buffer System",
+      B: "Kamus Data (Data Dictionary)",
+      C: "Query Optimizer",
+      D: "Report Generator"
+    },
+    answer: "B",
+    explanation: "Kamus Data (Data Dictionary) adalah fungsi DBMS yang menyimpan deskripsi struktur data (metadata) seperti nama tabel, kolom, tipe data, dan relasi."
+  },
+  {
+    id: 42,
+    text: "Aplikasi DBMS open-source yang lahir sebagai versi pengembangan terpisah (fork) dari MySQL setelah MySQL diakuisisi oleh Oracle Corporation adalah...",
+    options: {
+      A: "PostgreSQL",
+      B: "MariaDB",
+      C: "Microsoft SQL Server",
+      D: "SQLite"
+    },
+    answer: "B",
+    explanation: "Sesuai materi AK13, MariaDB dikembangkan secara terpisah oleh komunitas/MariaDB Foundation sebagai alternatif open-source setelah MySQL diakuisisi oleh Oracle."
+  },
+  {
+    id: 43,
+    text: "Pada Microsoft SQL Server (AK13), fitur yang berfungsi menduplikasi basis data ke server/lokasi lain sebagai cadangan ketersediaan tinggi dan fitur pengelompokan server/data dalam basis data secara berturut-turut disebut...",
+    options: {
+      A: "Replication dan Sharding",
+      B: "Mirroring dan Clustering",
+      C: "Snapshot dan Partitioning",
+      D: "Backup dan Recovery"
+    },
+    answer: "B",
+    explanation: "Modul AK13 menjelaskan dua fitur utama Microsoft SQL Server yaitu Mirroring (kemampuan duplikasi basis data ke tempat lain) dan Clustering (proses pengelompokan data/node dalam basis data)."
+  },
+  {
+    id: 44,
+    text: "Aplikasi DBMS yang pertama kali dikembangkan pada tahun 1977 oleh Larry Ellison, Bob Miner, dan Ed Oates melalui Software Development Laboratories (SDL) serta memisahkan proses antara client dan server untuk skala bisnis besar adalah...",
+    options: {
+      A: "PostgreSQL",
+      B: "Oracle Database",
+      C: "MariaDB",
+      D: "Microsoft Access"
+    },
+    answer: "B",
+    explanation: "Oracle dikembangkan pertama kali pada tahun 1977 oleh Larry Ellison, Bob Miner, dan Ed Oates di SDL yang kemudian berubah nama menjadi Oracle Corporation pada tahun 1983."
+  },
+  {
+    id: 45,
+    text: "Dalam urutan 11 langkah akses record oleh program aplikasi pada DBMS (AK14), area memori sementara yang menerima transfer data dari media penyimpanan oleh sistem operasi sebelum dicocokkan kembali dengan subschema dan schema disebut...",
+    options: {
+      A: "Work Area Program",
+      B: "Buffer System",
+      C: "Data Dictionary Cache",
+      D: "Swap Partition"
+    },
+    answer: "B",
+    explanation: "Sistem operasi membaca record dari media penyimpan lalu mentransfernya ke Buffer System untuk divalidasi dengan subschema dan schema sebelum dikirim ke area kerja program aplikasi."
+  },
+  {
+    id: 46,
+    text: "Berikut ini yang BUKAN merupakan tiga kondisi persyaratan kapan sebuah sistem memerlukan penggunaan perangkat lunak DBMS menurut modul AK14 adalah...",
+    options: {
+      A: "Aplikasi memerlukan proses komputasi yang sangat panjang dan berat selama memproses data",
+      B: "Data didistribusikan ke berbagai jenis komputer yang berbeda",
+      C: "Aplikasi memerlukan waktu respons yang sangat terbatas dalam batasan yang sangat ketat",
+      D: "Data hanya berupa catatan teks statis satu pengguna yang tidak pernah dicari atau diperbarui"
+    },
+    answer: "D",
+    explanation: "Modul AK14 menyebutkan tiga kondisi sistem memerlukan DBMS: komputasi panjang dan berat, distribusi data di komputer berbeda, serta kebutuhan waktu respons yang sangat ketat."
+  },
+  {
+    id: 47,
+    text: "Pada tahapan pengembangan aplikasi sistem basis data versi 5 tahapan (AK14), dua fase yang melengkapi siklus 3 tahapan (analisis, desain/perancangan, implementasi) adalah...",
+    options: {
+      A: "Perencanaan di awal dan Penggunaan/Reviu/Evaluasi di akhir",
+      B: "Pengkodean di awal dan Kompilasi di akhir",
+      C: "Instalasi OS di awal dan Migrasi Server di akhir",
+      D: "Normalisasi di awal dan De-normalisasi di akhir"
+    },
+    answer: "A",
+    explanation: "Versi 3 tahapan terdiri dari analisis, desain/perancangan, dan implementasi; sedangkan versi 5 tahapan menambahkan tahap Perencanaan di awal serta Penggunaan/Reviu/Evaluasi di akhir."
+  },
+  {
+    id: 48,
+    text: "Dalam studi kasus membangun aplikasi Perpustakaan menggunakan MySQL dan Microsoft Access 365 (AK15), perangkat lunak prasyarat yang harus dipasang terlebih dahulu sebelum menginstal MySQL Connector/ODBC agar driver berjalan tanpa error adalah...",
+    options: {
+      A: "Oracle VM VirtualBox",
+      B: "Microsoft Visual C++ Redistributable (sesuai versi x86 atau x64 sistem operasi)",
+      C: "Java Development Kit (JDK)",
+      D: "FileZilla FTP Server"
+    },
+    answer: "B",
+    explanation: "Modul AK15 menegaskan bahwa Microsoft Visual C++ Redistributable merupakan aplikasi pendukung wajib yang harus diinstal sebelum memasang MySQL ODBC Connector."
+  },
+  {
+    id: 49,
+    text: "Pada pembuatan Query Pinjam di Microsoft Access 365 (AK15) untuk menghitung lama hari peminjaman buku secara otomatis dari selisih tanggal kembali dan tanggal pinjam, penulisan ekspresi field kalkulasi yang tepat adalah...",
+    options: {
+      A: "waktu_pinjam = DATEDIFF(tanggal_pinjam, tanggal_kembali)",
+      B: "waktu_pinjam: pinjam.[tanggal_kembali]-[tanggal_pinjam]",
+      C: "waktu_pinjam: SUM([tanggal_kembali] + [tanggal_pinjam])",
+      D: "SELECT waktu_pinjam FROM [tanggal_kembali]-[tanggal_pinjam]"
+    },
+    answer: "B",
+    explanation: "Sesuai Gambar 8.104 pada modul AK15, penambahan kolom kalkulasi di Query Design Access ditulis dengan format waktu_pinjam: pinjam.[tanggal_kembali]-[tanggal_pinjam]."
+  },
+  {
+    id: 50,
+    text: "Agar aplikasi Perpustakaan di Microsoft Access langsung menampilkan menu utama Switchboard saat dibuka dan menyembunyikan panel daftar tabel/query dari pengguna, pengaturan yang dilakukan pada menu File -> Options -> Current Database adalah...",
+    options: {
+      A: "Mengatur Display Form ke Switchboard dan menghilangkan centang (uncheck) pada Display Navigation Pane",
+      B: "Mengaktifkan Compact on Close dan mencentang Display Navigation Pane",
+      C: "Mengubah format database menjadi Access 2003 dan menghapus semua Form",
+      D: "Menonaktifkan seluruh Macro pada Trust Center"
+    },
+    answer: "A",
+    explanation: "Pada Access Options -> Current Database, memilih Switchboard pada Display Form akan menjadikannya tampilan pembuka otomatis, dan menghilangkan centang Display Navigation Pane menyembunyikan panel navigasi objek."
+  }
+];
 
         function renderDashboard() {
             const list = document.getElementById('subject-list');
