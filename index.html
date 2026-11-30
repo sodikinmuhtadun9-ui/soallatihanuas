@@ -44,8 +44,9 @@
     <nav class="bg-blue-600 text-white shadow-md sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
             <h1 class="text-xl font-bold"><i class="fas fa-graduation-cap mr-2"></i> WEB Latihan UAS Pribadi Sodikin M</h1>
-            <div class="text-sm opacity-90">
-                </nav>
+            <div class="text-sm opacity-90 hidden sm:block">Semester 5 • Sistem Informasi UT</div>
+        </div>
+    </nav>
 
     <main class="max-w-6xl mx-auto px-4 py-8">
 
@@ -59,8 +60,6 @@
                 <!-- Kartu akan di-render dari JS -->
             </div>
         </div>
-
-        <button onclick="window.location.href='sesi2.html'"> SESI 2 </button>
 
         <!-- VIEW 2: AREA KUIS -->
         <div id="quiz-view" class="hidden">
@@ -194,1005 +193,606 @@
     </div>
 
     <script>
-        // Data Mata Kuliah
+        // ==========================================
+        // DAFTAR MATA KULIAH BARU (HARI KE-2 & KE-3)
+        // ==========================================
         const mataKuliah = [
-            { id: 'STSI4207', nama: 'Sistem Informasi Manajemen', kode: 'STSI4207', icon: 'fa-sitemap', colorClass: 'bg-blue-500' },
-            { id: 'STSI4102', nama: 'Algoritma dan Pemrograman', kode: 'STSI4102', icon: 'fa-code', colorClass: 'bg-green-500' },
-            { id: 'STSI4206', nama: 'Proses Bisnis', kode: 'STSI4206', icon: 'fa-chart-line', colorClass: 'bg-purple-500' },
-            { id: 'MKDI4203', nama: 'Kewirausahaan di Era Digital', kode: 'MKDI4203', icon: 'fa-lightbulb', colorClass: 'bg-yellow-500' }
+            {
+                id: 'FSAP4102',
+                nama: 'Teori Organisasi',
+                kode: 'FSAP4102',
+                sesi: 'Senin, 30 Nov • Sesi 4 (13.45 WIB)',
+                icon: 'fa-sitemap',
+                colorClass: 'bg-indigo-600'
+            },
+            {
+                id: 'STSI4303',
+                nama: 'Pemrograman Berbasis Perangkat Bergerak',
+                kode: 'STSI4303 (MSIM4401)',
+                sesi: 'Senin, 30 Nov • Sesi 5 (15.30 WIB)',
+                icon: 'fa-mobile-alt',
+                colorClass: 'bg-blue-600'
+            },
+            {
+                id: 'STSI4302',
+                nama: 'Administrasi Server',
+                kode: 'STSI4302 (MSIM4308)',
+                sesi: 'Selasa, 01 Des • Sesi 1 (08.00 WIB)',
+                icon: 'fa-server',
+                colorClass: 'bg-emerald-600'
+            },
+            {
+                id: 'STSI4105',
+                nama: 'Basis Data',
+                kode: 'STSI4105 (MSIM4206)',
+                sesi: 'Selasa, 01 Des • Sesi 2 (09.45 WIB)',
+                icon: 'fa-database',
+                colorClass: 'bg-amber-500'
+            }
         ];
 
         // State Aplikasi
         let currentSubject = null;
         let currentQuestionIndex = 0;
-        let userAnswers = {}; // Menyimpan jawaban, contoh: { 0: 'A', 1: 'C', 49: 'D' }
+        let userAnswers = {};
         let questionsData = [];
         let timerInterval;
         let timeLeft = 90 * 60; // 90 Menit
 
-        // DATA SOAL SISTEM INFORMASI MANAJEMEN (STSI4207)
-        const soalSIM = [
-            { id: 1, text: "Kumpulan fakta mentah yang belum diolah dan belum memiliki makna bagi penggunanya dinamakan...", options: { A: "Informasi", B: "Data", C: "Pengetahuan ( Knowledge )", D: "Kebijaksanaan ( Wisdom )" }, answer: "B" },
-            { id: 2, text: "Data yang telah diproses, diorganisasikan, dan diolah sedemikian rupa sehingga memiliki makna dan nilai guna bagi penerimanya untuk mengambil keputusan disebut...", options: { A: "Basis Data", B: "Informasi", C: "Arsip", D: "Perangkat Lunak" }, answer: "B" },
-            { id: 3, text: "Suatu sistem yang mengumpulkan, memproses, menyimpan, menganalisis, dan menyebarkan informasi untuk tujuan spesifik di dalam organisasi disebut...", options: { A: "Sistem Operasi", B: "Sistem Basis Data", C: "Sistem Informasi", D: "Sistem Pakar" }, answer: "C" },
-            { id: 4, text: "Kualitas informasi yang baik harus memenuhi beberapa kriteria. Informasi yang tersedia dan sampai kepada penerima tepat pada saat dibutuhkan (tidak kedaluwarsa) memenuhi kriteria...", options: { A: "Akurat", B: "Relevan", C: "Tepat waktu ( Timeliness )", D: "Lengkap" }, answer: "C" },
-            { id: 5, text: "Komponen utama pembentuk Sistem Informasi terdiri dari lima elemen dasar, yaitu...", options: { A: "Hardware, Software, Prosedur, Input, dan Output", B: "Hardware, Software, Data, Jaringan, dan Manusia (Brainware)", C: "CPU, Monitor, Keyboard, Mouse, dan Printer", D: "Database, Internet, E-commerce, Keamanan, dan Audit" }, answer: "B" },
-            { id: 6, text: "Sistem informasi yang berfungsi merekam dan memproses data yang berasal dari aktivitas bisnis rutin sehari-hari (tingkat operasional) seperti penjualan, penerimaan kas, dan penggajian dinamakan...", options: { A: "Decision Support System (DSS)", B: "Executive Information System (EIS)", C: "Transaction Processing System (TPS)", D: "Expert System (ES)" }, answer: "C" },
-            { id: 7, text: "Sistem Informasi Manajemen (MIS) pada umumnya dirancang untuk menyajikan laporan ringkasan berkala dan laporan pengecualian guna mendukung pengambilan keputusan bagi pihak...", options: { A: "Manajemen Tingkat Bawah (Operasional)", B: "Manajemen Tingkat Menengah (Taktis)", C: "Pemegang Saham", D: "Karyawan Pabrik" }, answer: "B" },
-            { id: 8, text: "Sistem informasi yang interaktif dan secara khusus dirancang untuk membantu manajer dalam mengambil keputusan yang bersifat semi-terstruktur maupun tidak terstruktur dengan memanfaatkan model analitis dan basis data adalah...", options: { A: "Transaction Processing System (TPS)", B: "Office Automation System (OAS)", C: "Decision Support System (DSS)", D: "Supply Chain Management (SCM)" }, answer: "C" },
-            { id: 9, text: "Sistem informasi yang dirancang khusus untuk memfasilitasi kebutuhan informasi strategis bagi jajaran manajemen puncak (top management / eksekutif) dalam bentuk dasbor grafik yang mudah dipahami disebut...", options: { A: "Executive Support System (ESS) / Executive Information System (EIS)", B: "Management Information System (MIS)", C: "Transaction Processing System (TPS)", D: "Expert System (ES)" }, answer: "A" },
-            { id: 10, text: "Keputusan manajerial yang berulang-ulang, rutin, dan prosedur penanganannya sudah memiliki standar baku (sehingga sering kali dapat diotomatisasi) dinamakan keputusan...", options: { A: "Terstruktur", B: "Tidak terstruktur", C: "Semi-terstruktur", D: "Strategis" }, answer: "A" },
-            { id: 11, text: "Program komputer yang mengatur sumber daya perangkat keras dan berfungsi sebagai jembatan atau antarmuka antara perangkat keras dan perangkat lunak aplikasi (seperti Windows, Linux, Android) disebut...", options: { A: "Application Software", B: "System Software (Sistem Operasi)", C: "Utility Software", D: "Malware" }, answer: "B" },
-            { id: 12, text: "Model penyediaan komputasi di mana perangkat lunak, ruang penyimpanan, dan kekuatan pemrosesan disediakan melalui internet (sewa pakai tanpa harus memiliki infrastruktur fisik) disebut...", options: { A: "Grid Computing", B: "Green Computing", C: "Cloud Computing (Komputasi Awan)", D: "Client-Server Computing" }, answer: "C" },
-            { id: 13, text: "Kumpulan dari berbagai data yang saling berhubungan secara logis, diorganisasikan, dan disimpan sedemikian rupa agar mudah diakses, dikelola, serta diperbarui dinamakan...", options: { A: "Spreadsheet", B: "File system", C: "Basis Data ( Database )", D: "Data Mining" }, answer: "C" },
-            { id: 14, text: "Perangkat lunak khusus yang digunakan untuk mendefinisikan, membuat, memelihara, dan mengendalikan akses terhadap basis data (seperti MySQL, Oracle, SQL Server) disebut...", options: { A: "DBMS ( Database Management System )", B: "ERP ( Enterprise Resource Planning )", C: "CRM ( Customer Relationship Management )", D: "SDLC ( System Development Life Cycle )" }, answer: "A" },
-            { id: 15, text: "Dalam model basis data relasional, sebuah kolom (atau kumpulan kolom) yang secara unik membedakan dan mengidentifikasi setiap baris ( record ) di dalam sebuah tabel dinamakan...", options: { A: "Foreign Key", B: "Secondary Key", C: "Primary Key (Kunci Primer)", D: "Index Key" }, answer: "C" },
-            { id: 16, text: "Tempat penyimpanan data sentral berukuran raksasa yang menggabungkan data historis dari berbagai sistem operasional organisasi untuk keperluan analisis dan pelaporan tingkat tinggi dinamakan...", options: { A: "Data Mart", B: "Data Warehouse", C: "Data Dictionary", D: "File Server" }, answer: "B" },
-            { id: 17, text: "Proses menemukan pola tersembunyi, tren, dan korelasi dari sekumpulan data besar ( big data ) menggunakan teknik statistik, matematika, dan kecerdasan buatan untuk memprediksi perilaku masa depan disebut...", options: { A: "Data Mining", B: "Data Cleansing", C: "Data Warehousing", D: "Data Entry" }, answer: "A" },
-            { id: 18, text: "Jaringan telekomunikasi komputer yang ruang lingkupnya sangat terbatas, biasanya hanya mencakup satu gedung kantor, kampus, atau ruangan disebut...", options: { A: "WAN ( Wide Area Network )", B: "MAN ( Metropolitan Area Network )", C: "LAN ( Local Area Network )", D: "PAN ( Personal Area Network )" }, answer: "C" },
-            { id: 19, text: "Jaringan internal sebuah perusahaan yang menggunakan teknologi internet dan hanya dapat diakses secara tertutup oleh karyawan perusahaan tersebut untuk berbagi informasi internal dinamakan...", options: { A: "Ekstranet", B: "Intranet", C: "Internet", D: "World Wide Web (WWW)" }, answer: "B" },
-            { id: 20, text: "Jika perusahaan membuka sebagian kecil akses intranet-nya kepada pihak luar secara terbatas dan aman (misalnya kepada pemasok utama atau mitra bisnis tepercaya), jaringan ini disebut...", options: { A: "Ekstranet", B: "Local Area Network (LAN)", C: "Virtual Private Network (VPN) publik", D: "Topologi Star" }, answer: "A" },
-            { id: 21, text: "Seperangkat aturan dan prosedur standar yang mengatur bagaimana data dikirimkan dan diterima oleh berbagai perangkat dalam suatu jaringan komputer dinamakan...", options: { A: "Topologi", B: "Bandwidth", C: "Protokol", D: "Router" }, answer: "C" },
-            { id: 22, text: "Segala bentuk transaksi pertukaran informasi dan bisnis (pembelian, penjualan) yang dilakukan secara elektronik melalui jaringan komputer dan internet dikenal dengan sebutan...", options: { A: "E-Government", B: "E-Commerce", C: "E-Learning", D: "E-Health" }, answer: "B" },
-            { id: 23, text: "Model e-commerce di mana perusahaan menjual barang atau jasa secara langsung kepada konsumen akhir atau individu (contoh: orang membeli sepatu di situs resmi Nike atau Tokopedia) diklasifikasikan sebagai model...", options: { A: "Business to Business (B2B)", B: "Business to Consumer (B2C)", C: "Consumer to Consumer (C2C)", D: "Consumer to Business (C2B)" }, answer: "B" },
-            { id: 24, text: "Model e-commerce di mana transaksi penjualan barang dan jasa terjadi antar sesama individu/konsumen (seperti di situs OLX atau Kaskus FJB) disebut...", options: { A: "Business to Business (B2B)", B: "Business to Consumer (B2C)", C: "Consumer to Consumer (C2C)", D: "Business to Government (B2G)" }, answer: "C" },
-            { id: 25, text: "Standar pertukaran dokumen bisnis antar-perusahaan secara elektronik dari satu komputer ke komputer lain dalam format terstruktur yang baku (misalnya pengiriman faktur tagihan digital) disebut...", options: { A: "HTML", B: "TCP/IP", C: "EDI ( Electronic Data Interchange )", D: "FTP ( File Transfer Protocol )" }, answer: "C" },
-            { id: 26, text: "Tahapan-tahapan yang harus dilalui dalam membangun sebuah sistem informasi, mulai dari perencanaan hingga pemeliharaan sistem, secara keseluruhan dikenal dengan kerangka kerja...", options: { A: "Value Chain", B: "SDLC ( System Development Life Cycle )", C: "Supply Chain Management", D: "Enterprise Architecture" }, answer: "B" },
-            { id: 27, text: "Tahap paling awal dalam SDLC di mana analis sistem melakukan wawancara, observasi, dan identifikasi untuk mengetahui apa saja yang sebenarnya dibutuhkan oleh pengguna dan masalah apa yang harus diselesaikan, dinamakan tahap...", options: { A: "Analisis Sistem (Analisis Kebutuhan)", B: "Desain Sistem", C: "Implementasi Sistem", D: "Pemeliharaan Sistem ( Maintenance )" }, answer: "A" },
-            { id: 28, text: "Kajian kelayakan yang bertujuan menilai apakah sistem informasi yang diusulkan akan memberikan manfaat yang lebih besar dibandingkan dengan biaya pembuatannya disebut studi kelayakan...", options: { A: "Teknis", B: "Operasional", C: "Ekonomi", D: "Hukum" }, answer: "C" },
-            { id: 29, text: "Metode pengembangan sistem yang melibatkan pembuatan model atau versi awal yang belum sempurna secara cepat agar pengguna dapat mencobanya, memberikan masukan, lalu memperbaikinya berulang kali hingga sesuai, dinamakan metode...", options: { A: "Waterfall", B: "Prototyping", C: "Outsourcing", D: "End-User Development" }, answer: "B" },
-            { id: 30, text: "Strategi implementasi atau konversi sistem baru di mana sistem lama dihentikan secara total pada satu waktu dan sistem baru langsung digunakan sepenuhnya pada saat itu juga, dinamakan strategi konversi...", options: { A: "Paralel ( Parallel )", B: "Langsung ( Direct Cutover )", C: "Bertahap ( Phased )", D: "Percontohan ( Pilot )" }, answer: "B" },
-            { id: 31, text: "Pendekatan konversi sistem di mana sistem lama dan sistem baru dijalankan secara bersamaan dalam periode waktu tertentu untuk memastikan sistem baru benar-benar bebas error disebut strategi...", options: { A: "Paralel ( Parallel conversion )", B: "Bertahap ( Phased conversion )", C: "Pilot ( Pilot conversion )", D: "Langsung ( Direct cutover)" }, answer: "A" },
-            { id: 32, text: "Sistem informasi terpadu yang dirancang untuk mengintegrasikan seluruh proses bisnis inti (produksi, SDM, keuangan, penjualan) ke dalam satu sistem peranti lunak dan satu basis data pusat yang sama dinamakan sistem...", options: { A: "CRM ( Customer Relationship Management )", B: "SCM ( Supply Chain Management )", C: "ERP ( Enterprise Resource Planning )", D: "KMS ( Knowledge Management System )" }, answer: "C" },
-            { id: 33, text: "Alasan utama mengapa banyak perusahaan mengadopsi sistem ERP meskipun biayanya sangat mahal adalah...", options: { A: "Agar perusahaan tidak perlu lagi memiliki pegawai", B: "Untuk memisahkan data antar departemen agar kerahasiaan absolut terjaga", C: "Menghilangkan silo (sekat) informasi antar departemen dan memastikan ketersediaan data secara real-time dan terpadu", D: "Supaya pegawai dapat bermain game dengan lancar" }, answer: "C" },
-            { id: 34, text: "Sistem informasi yang berfungsi membantu perusahaan mengelola dan mengoptimalkan aliran barang, informasi, dan keuangan dari pemasok bahan baku hingga produk sampai ke tangan pelanggan akhir disebut...", options: { A: "Supply Chain Management (SCM)", B: "Customer Relationship Management (CRM)", C: "Human Resource Information System (HRIS)", D: "Executive Support System (ESS)" }, answer: "A" },
-            { id: 35, text: "Sistem perangkat lunak yang khusus berfokus pada perekaman interaksi dengan pelanggan, analisis perilaku pelanggan, otomatisasi pemasaran, dan peningkatan layanan agar pelanggan menjadi loyal adalah...", options: { A: "ERP", B: "SCM", C: "CRM ( Customer Relationship Management )", D: "TPS" }, answer: "C" },
-            { id: 36, text: "Rombakan fundamental dan desain ulang secara radikal atas proses-proses bisnis yang sudah ada untuk mencapai perbaikan yang dramatis dalam hal biaya, kualitas, layanan, dan kecepatan disebut...", options: { A: "Total Quality Management (TQM)", B: "Business Process Reengineering (BPR)", C: "Continuous Improvement", D: "System Maintenance" }, answer: "B" },
-            { id: 37, text: "Program jahat yang menyusup ke dalam komputer tanpa izin pengguna dengan tujuan merusak data, mencuri informasi, atau melumpuhkan sistem komputer secara umum disebut...", options: { A: "Firewall", B: "Malware ( Malicious Software)", C: "Cookies", D: "Cache" }, answer: "B" },
-            { id: 38, text: "Teknik penipuan siber yang dilakukan dengan cara mengirimkan email palsu yang seolah-olah berasal dari instansi resmi (seperti bank) untuk mengelabui korban agar menyerahkan password dan data sensitif dinamakan...", options: { A: "Phishing", B: "Ransomware", C: "Denial of Service (DoS)", D: "Hacking" }, answer: "A" },
-            { id: 39, text: "Perangkat keras atau perangkat lunak yang diletakkan di antara jaringan internal perusahaan dan jaringan internet publik untuk menyaring lalu lintas data dan mencegah akses yang tidak sah disebut...", options: { A: "Router", B: "Switch", C: "Firewall", D: "Modem" }, answer: "C" },
-            { id: 40, text: "Proses mengacak data (teks asli) menggunakan algoritma matematis menjadi kode-kode rahasia ( ciphertext ) sehingga tidak bisa dibaca oleh pihak yang tidak berhak saat data ditransmisikan dinamakan...", options: { A: "Dekripsi", B: "Enkripsi ( Encryption )", C: "Kompresi data", D: "Hashing" }, answer: "B" },
-            { id: 41, text: "Rencana atau prosedur tertulis yang disiapkan perusahaan untuk memastikan bahwa infrastruktur TI dan operasi bisnis dapat segera dipulihkan apabila terjadi bencana besar (gempa bumi, banjir, kebakaran) disebut...", options: { A: "Business Process Reengineering (BPR)", B: "Disaster Recovery Plan (DRP)", C: "Strategic Information System", D: "Feasibility Study" }, answer: "B" },
-            { id: 42, text: "Penggunaan algoritma dan komputasi untuk menciptakan sistem atau mesin yang mampu meniru kecerdasan manusia (seperti belajar, mengenali pola, berbicara, dan mengambil keputusan) disebut bidang kajian...", options: { A: "Database Management", B: "Artificial Intelligence (Kecerdasan Buatan)", C: "Virtual Reality (VR)", D: "Augmented Reality (AR)" }, answer: "B" },
-            { id: 43, text: "Salah satu cabang dari Kecerdasan Buatan ( AI ) yang dirancang secara spesifik untuk memecahkan masalah kompleks dengan cara meniru penalaran dan pengetahuan seorang ahli manusia di bidang tertentu (misalnya dokter untuk mendiagnosis penyakit) dinamakan...", options: { A: "Neutral Network", B: "Fuzzy Logic", C: "Expert System (Sistem Pakar)", D: "Genetic Algorithm" }, answer: "C" },
-            { id: 44, text: "Komponen utama pembentuk sebuah Expert System (Sistem Pakar) yang berisi kumpulan fakta, aturan ( rules ), dan pengetahuan yang diinput oleh ahli/pakar manusia dinamakan...", options: { A: "Inference Engine (Mesin Inferensi)", B: "Knowledge Base (Basis Pengetahuan)", C: "User Interface", D: "Hardware" }, answer: "B" },
-            { id: 45, text: "Proses menciptakan, menangkap, menyimpan, membagikan, dan menerapkan pengetahuan dan pengalaman (baik tacit maupun explicit) yang ada di dalam pikiran karyawan agar menjadi aset intelektual perusahaan disebut...", options: { A: "Knowledge Management (Manajemen Pengetahuan)", B: "Data Warehousing", C: "Transaction Processing", D: "Information Gathering" }, answer: "A" },
-            { id: 46, text: "Pengetahuan tersembunyi yang berada di dalam pikiran individu, sangat personal, berdasarkan pengalaman empiris, dan sulit untuk diungkapkan secara tertulis (seperti insting memahat kayu atau seni negosiasi) disebut pengetahuan...", options: { A: "Explicit", B: "Tacit (Tasit)", C: "Public", D: "Structured" }, answer: "B" },
-            { id: 47, text: "Richard Mason (1986) merumuskan empat isu etika utama dalam sistem informasi yang dikenal dengan akronim PAPA. Kepanjangan dari PAPA adalah...", options: { A: "Privacy, Accuracy, Property, Accessibility", B: "Policy, Accuracy, Priority, Accountability", C: "Privacy, Authenticity, Property, Agility", D: "Piracy, Accuracy, Privacy, Accountability" }, answer: "A" },
-            { id: 48, text: "Isu etika PAPA yang menyoroti tentang hak siapa yang memiliki data dan sistem informasi (termasuk hak kekayaan intelektual, paten, dan hak cipta peranti lunak) adalah dimensi...", options: { A: "Privacy (Privasi)", B: "Accuracy (Akurasi)", C: "Property (Kepemilikan)", D: "Accessibility (Aksesibilitas)" }, answer: "C" },
-            { id: 49, text: "Tindakan mengambil atau menyalin perangkat lunak ( software ) berlisensi tanpa membayar secara sah kepada penciptanya (pembajakan peranti lunak) merupakan pelanggaran etika dan hukum yang sangat terkait dengan dimensi...", options: { A: "Privasi", B: "Akurasi", C: "Kepemilikan ( Property )", D: "Aksesibilitas" }, answer: "C" },
-            { id: 50, text: "Suatu sistem informasi dikatakan memberikan Keunggulan Kompetitif Strategis ( Strategic Competitive Advantage ) bagi perusahaan apabila sistem tersebut mampu...", options: { A: "Meningkatkan pengeluaran kertas kantor", B: "Membuat produk perusahaan menjadi lebih mahal dari pesaing", C: "Menciptakan penghalang masuk ( barrier to entry ), mengunci pelanggan, dan mengubah struktur industri sehingga perusahaan memimpin di pasar", D: "Menghambat proses komunikasi antar direktur" }, answer: "C" }
+        // =========================================================================
+        // 1. DATA SOAL TEORI ORGANISASI (FSAP4102) - 50 SOAL
+        // =========================================================================
+        const soalTeoriOrganisasi = [
+            { id: 1, text: "Kesatuan sosial yang dikoordinasikan secara sadar, memiliki batasan yang relatif dapat diidentifikasi, dan bekerja atas dasar yang relatif terus-menerus untuk mencapai suatu tujuan bersama dinamakan...", options: { A: "Kelompok informal", B: "Organisasi", C: "Komunitas adat", D: "Kerumunan massa" }, answer: "B" },
+            { id: 2, text: "Perbedaan utama antara Teori Organisasi dan Perilaku Organisasi terletak pada tingkat analisisnya. Teori Organisasi memusatkan perhatian pada analisis tingkat...", options: { A: "Individu dan motivasi personal", B: "Dinamika kelompok kecil semata", C: "Makro, yaitu organisasi secara keseluruhan sebagai suatu entitas", D: "Psikologi kepribadian karyawan" }, answer: "C" },
+            { id: 3, text: "Pelopor aliran Manajemen Ilmiah (Scientific Management) yang melakukan studi gerak dan waktu (time and motion study) untuk meningkatkan efisiensi kerja pabrik adalah...", options: { A: "Max Weber", B: "Frederick Winslow Taylor", C: "Elton Mayo", D: "Henry Mintzberg" }, answer: "B" },
+            { id: 4, text: "Tokoh teori organisasi klasik yang merumuskan 14 prinsip administrasi serta membagi fungsi manajemen menjadi perencanaan, pengorganisasian, pengarahan, pengkoordinasian, dan pengendalian adalah...", options: { A: "Henri Fayol", B: "Chester Barnard", C: "Douglas McGregor", D: "Herbert Simon" }, answer: "A" },
+            { id: 5, text: "Menurut Max Weber, bentuk organisasi yang paling rasional dan efisien untuk organisasi berskala besar dengan ciri pembagian kerja jelas, hierarki wewenang, aturan tertulis, serta impersonalitas adalah...", options: { A: "Adhokrasi", B: "Birokrasi ideal", C: "Organisasi matriks", D: "Organisasi jaringan" }, answer: "B" },
+            { id: 6, text: "Eksperimen Hawthorne yang dipimpin oleh Elton Mayo menjadi tonggak lahirnya aliran Neoklasik (Hubungan Manusiawi) karena menemukan bahwa produktivitas pekerja sangat dipengaruhi oleh...", options: { A: "Intensitas cahaya lampu semata", B: "Faktor sosial, perhatian manajemen, dan norma kelompok kerja", C: "Ancaman pemotongan upah", D: "Penggantian mesin pabrik secara total" }, answer: "B" },
+            { id: 7, text: "Pandangan teori organisasi modern yang memandang organisasi sebagai suatu kesatuan yang saling berinteraksi secara dinamis dengan lingkungannya untuk memperoleh masukan (input), memprosesnya, dan menghasilkan keluaran (output) disebut pendekatan...", options: { A: "Sistem tertutup", B: "Sistem terbuka (Open System)", C: "Determinisme mekanis", D: "Birokrasi murni" }, answer: "B" },
+            { id: 8, text: "Pendekatan kontingensi (Contingency Approach) dalam teori organisasi menyatakan bahwa...", options: { A: "Hanya ada satu struktur organisasi terbaik untuk semua kondisi", B: "Desain dan struktur organisasi yang paling efektif bergantung pada situasi lingkungan, teknologi, dan ukuran organisasi", C: "Lingkungan eksternal tidak pernah memengaruhi organisasi", D: "Setiap organisasi harus berbentuk birokrasi kaku" }, answer: "B" },
+            { id: 9, text: "Tingkat diferensiasi yang ada di dalam sebuah organisasi—yang terbagi atas diferensiasi horizontal, vertikal, dan spasial—merupakan dimensi struktur organisasi yang disebut...", options: { A: "Formalisasi", B: "Kompleksitas", C: "Sentralisasi", D: "Standardisasi" }, answer: "B" },
+            { id: 10, text: "Diferensiasi spasial dalam struktur organisasi merujuk pada...", options: { A: "Banyaknya tingkatan hierarki dari puncak ke bawah", B: "Tingkat penyebaran lokasi geografis fasilitas dan personel organisasi", C: "Banyaknya jenis spesialisasi pekerjaan dalam satu gedung", D: "Ketatnya peraturan tertulis perusahaan" }, answer: "B" },
+            { id: 11, text: "Derajat sejauh mana pekerjaan-pekerjaan di dalam organisasi dibakukan melalui aturan tertulis, prosedur operasional standar (SOP), dan deskripsi jabatan yang ketat disebut...", options: { A: "Sentralisasi", B: "Formalisasi", C: "Desentralisasi", D: "Rentang kendali" }, answer: "B" },
+            { id: 12, text: "Apabila seluruh hak pengambilan keputusan strategis maupun operasional dipusatkan pada satu titik di jajaran manajemen puncak, maka organisasi tersebut memiliki tingkat...", options: { A: "Sentralisasi tinggi", B: "Desentralisasi tinggi", C: "Formalisasi rendah", D: "Kompleksitas rendah" }, answer: "A" },
+            { id: 13, text: "Jumlah bawahan langsung yang dapat diawasi dan dipimpin secara efektif dan efisien oleh seorang manajer dinamakan...", options: { A: "Rantai komando (Chain of command)", B: "Rentang kendali (Span of control)", C: "Kesatuan perintah (Unity of command)", D: "Delegasi wewenang" }, answer: "B" },
+            { id: 14, text: "Organisasi yang memiliki rentang kendali (span of control) yang lebar cenderung menghasilkan bentuk struktur organisasi yang...", options: { A: "Tinggi (Tall) dengan banyak tingkatan hierarki", B: "Datar (Flat) dengan sedikit tingkatan hierarki", C: "Tertutup dan terisolasi", D: "Tanpa pimpinan" }, answer: "B" },
+            { id: 15, text: "Prinsip manajemen klasik yang menegaskan bahwa setiap bawahan hanya boleh menerima perintah dari dan bertanggung jawab kepada satu orang atasan langsung adalah...", options: { A: "Kesatuan arah (Unity of direction)", B: "Kesatuan perintah (Unity of command)", C: "Pembagian kerja (Division of labor)", D: "Sentralisasi" }, answer: "B" },
+            { id: 16, text: "Tom Burns dan G.M. Stalker membedakan dua tipe desain organisasi berdasarkan kondisi lingkungannya. Struktur yang kaku, hierarkis, terstandardisasi, dan cocok untuk lingkungan yang stabil disebut struktur...", options: { A: "Organik", B: "Mekanistik", C: "Matriks", D: "Virtual" }, answer: "B" },
+            { id: 17, text: "Sebaliknya, menurut Burns dan Stalker, struktur organisasi yang luwes, adaptif, komunikasi lateral, dan cocok menghadapi lingkungan yang dinamis serta penuh ketidakpastian adalah struktur...", options: { A: "Mekanistik", B: "Birokrasi mesin", C: "Organik", D: "Fungsional kaku" }, answer: "C" },
+            { id: 18, text: "Desain struktur organisasi yang menggabungkan departementalisasi fungsional dan departementalisasi produk/proyek secara bersamaan—sehingga karyawan memiliki dua jalur komando (dual authority)—adalah struktur...", options: { A: "Sederhana", B: "Fungsional murni", C: "Matriks", D: "Divisional" }, answer: "C" },
+            { id: 19, text: "Kelemahan utama yang paling sering muncul pada struktur organisasi matriks adalah...", options: { A: "Kurangnya koordinasi antar fungsi", B: "Potensi kebingungan dan konflik peran akibat adanya dualisme perintah (dua atasan)", C: "Tidak dapat menangani proyek kompleks", D: "Terlalu lambat merespons perubahan pasar" }, answer: "B" },
+            { id: 20, text: "Henry Mintzberg membagi organisasi menjadi lima bagian dasar. Bagian yang terdiri dari para pekerja pelaksana yang menjalankan tugas pokok produksi barang atau jasa secara langsung disebut...", options: { A: "Strategic Apex", B: "Middle Line", C: "Operating Core", D: "Technostructure" }, answer: "C" },
+            { id: 21, text: "Dalam konfigurasi struktur organisasi Mintzberg, tipe struktur yang mengandalkan para spesialis terlatih dengan otonomi tinggi (seperti universitas dan rumah sakit) disebut...", options: { A: "Simple Structure", B: "Machine Bureaucracy", C: "Professional Bureaucracy", D: "Divisionalized Form" }, answer: "C" },
+            { id: 22, text: "Segala elemen, kekuatan, dan lembaga di luar batas-batas organisasi yang berpotensi memengaruhi kinerja dan kelangsungan hidup organisasi disebut...", options: { A: "Budaya internal", B: "Lingkungan organisasi", C: "Struktur formal", D: "Teknologi inti" }, answer: "B" },
+            { id: 23, text: "Bagian dari lingkungan eksternal yang secara langsung berinteraksi dan berdampak segera terhadap pencapaian tujuan organisasi (seperti pelanggan, pemasok, pesaing, dan serikat pekerja) disebut...", options: { A: "Lingkungan umum (General environment)", B: "Lingkungan khusus / tugas (Task environment)", C: "Lingkungan internal", D: "Iklim organisasi" }, answer: "B" },
+            { id: 24, text: "Kondisi ketidakpastian lingkungan (environmental uncertainty) akan mencapai titik tertinggi apabila lingkungan organisasi berada dalam keadaan...", options: { A: "Sederhana dan stabil", B: "Kompleks dan stabil", C: "Sederhana dan dinamis", D: "Kompleks dan dinamis (berubah cepat)" }, answer: "D" },
+            { id: 25, text: "Peran unit atau personel organisasi yang bertugas menghubungkan dan mengoordinasikan organisasi dengan elemen-elemen kunci di lingkungan eksternal (misalnya bagian humas atau riset pasar) disebut...", options: { A: "Boundary spanning (Perentangan batas)", B: "Buffering (Penyangga internal)", C: "Downsizing", D: "Centralizing" }, answer: "A" },
+            { id: 26, text: "Menurut perspektif ketergantungan sumber daya (Resource Dependence Theory), organisasi berupaya mengurangi ketergantungannya pada lingkungan dengan cara...", options: { A: "Menutup seluruh komunikasi dengan pihak luar", B: "Membangun aliansi strategis, merger, akuisisi, atau kontrak jangka panjang dengan pemasok penting", C: "Menghapus bagian pemasaran", D: "Mengurangi kualitas produk secara sengaja" }, answer: "B" },
+            { id: 27, text: "Dalam kajian hubungan teknologi dan struktur organisasi, Joan Woodward mengelompokkan teknologi manufaktur ke dalam tiga kategori utama, yaitu...", options: { A: "Kecil, menengah, dan raksasa", B: "Produksi unit/batch kecil, produksi massal, dan produksi proses berkelanjutan", C: "Manual, semi-otomatis, dan digital", D: "Lokal, nasional, dan global" }, answer: "B" },
+            { id: 28, text: "James D. Thompson mengklasifikasikan teknologi organisasi berdasarkan tingkat saling ketergantungan antar tugas menjadi tiga jenis, yaitu teknologi...", options: { A: "Rutin, rekayasa, dan non-rutin", B: "Perantara (mediating), rangkaian panjang (long-linked), dan intensif (intensive)", C: "Unit, massal, dan proses", D: "Sederhana, sedang, dan canggih" }, answer: "B" },
+            { id: 29, text: "Teknologi perbankan dan perusahaan jasa telekomunikasi yang berfungsi mempertemukan dua pihak yang saling membutuhkan transaksi dikategorikan oleh James Thompson sebagai teknologi...", options: { A: "Long-linked technology", B: "Mediating technology", C: "Intensive technology", D: "Batch technology" }, answer: "B" },
+            { id: 30, text: "Charles Perrow menganalisis teknologi berdasarkan dua dimensi utama pengetahuan, yaitu...", options: { A: "Biaya dan keuntungan", B: "Variabilitas tugas (task variability) dan keteranalisisan masalah (problem analyzability)", C: "Jumlah pegawai dan luas gedung", D: "Kecepatan mesin dan daya listrik" }, answer: "B" },
+            { id: 31, text: "Ketika ukuran (size) sebuah organisasi semakin membesar dari kecil menjadi korporasi raksasa, kecenderungan perubahan struktur yang umumnya terjadi adalah...", options: { A: "Penurunan tingkat formalisasi dan spesialisasi", B: "Peningkatan spesialisasi pekerjaan, formalisasi aturan, dan desentralisasi keputusan", C: "Penghapusan seluruh tingkatan manajer menengah", D: "Kembali menjadi struktur informal tanpa aturan" }, answer: "B" },
+            { id: 32, text: "Dalam siklus hidup organisasi (Organizational Life Cycle), tahap di mana organisasi baru berdiri, berfokus pada penciptaan produk dan bertahan hidup dengan struktur yang masih sangat informal adalah tahap...", options: { A: "Kewirausahaan (Entrepreneurial stage)", B: "Kolektivitas (Collectivity stage)", C: "Formalisasi (Formalization stage)", D: "Elaborasi (Elaboration stage)" }, answer: "A" },
+            { id: 33, text: "Pada tahap formalisasi dalam siklus hidup organisasi, krisis yang sering dihadapi organisasi ketika aturan dan prosedur menjadi terlalu kaku hingga menghambat inovasi disebut krisis...", options: { A: "Kepemimpinan", B: "Otonomi", C: "Birokrasi (Red tape)", D: "Kekurangan modal awal" }, answer: "C" },
+            { id: 34, text: "Pendekatan pengukuran efektivitas organisasi yang menilai keberhasilan organisasi berdasarkan sejauh mana organisasi mampu mencapai target keluarannya (output) disebut pendekatan...", options: { A: "Sumber daya sistem (System resource approach)", B: "Pencapaian tujuan (Goal attainment approach)", C: "Proses internal (Internal process approach)", D: "Konstituensi strategis" }, answer: "B" },
+            { id: 35, text: "Sedangkan pendekatan efektivitas yang menilai organisasi dari kelancaran aliran informasi internal, keharmonisan kerja sama, dan tidak adanya ketegangan internal disebut pendekatan...", options: { A: "Proses internal (Internal process approach)", B: "Pencapaian tujuan", C: "Ekologi populasi", D: "Birokrasi rasional" }, answer: "A" },
+            { id: 36, text: "Sistem nilai, keyakinan, norma, dan asumsi dasar bersama yang dianut oleh anggota organisasi dan membedakan satu organisasi dengan organisasi lainnya disebut...", options: { A: "Struktur organisasi", B: "Budaya organisasi", C: "Peraturan pemerintah", D: "Deskripsi pekerjaan" }, answer: "B" },
+            { id: 37, text: "Menurut Edgar Schein, tingkat budaya organisasi yang paling mudah dilihat dan diamati secara fisik (seperti seragam, tata ruang kantor, slogan, dan upacara perusahaan) berada pada lapisan...", options: { A: "Asumsi dasar (Basic underlying assumptions)", B: "Nilai-nilai yang dianut (Espoused values)", C: "Artefak (Artifacts)", D: "Ideologi tersembunyi" }, answer: "C" },
+            { id: 38, text: "Proses di mana karyawan baru mempelajari nilai-nilai, norma, dan perilaku yang diharapkan agar dapat beradaptasi dengan budaya organisasi disebut...", options: { A: "Downsizing", B: "Sosialisasi organisasi", C: "Outsourcing", D: "Restrukturisasi" }, answer: "B" },
+            { id: 39, text: "Kapasitas atau kemampuan seseorang atau suatu unit untuk memengaruhi perilaku pihak lain agar melakukan sesuatu yang tidak akan dilakukannya tanpa pengaruh tersebut dinamakan...", options: { A: "Otoritas formal semata", B: "Kekuasaan (Power)", C: "Spesialisasi", D: "Formalisasi" }, answer: "B" },
+            { id: 40, text: "Perbedaan mendasar antara kekuasaan (power) dan otoritas (authority) dalam organisasi adalah...", options: { A: "Otoritas bersumber dari posisi jabatan formal yang sah dan mengalir ke bawah, sedangkan kekuasaan dapat dimiliki siapa saja dari berbagai sumber", B: "Kekuasaan hanya dimiliki oleh direktur utama", C: "Otoritas tidak pernah sah secara hukum", D: "Keduanya memiliki arti yang persis sama" }, answer: "A" },
+            { id: 41, text: "Menurut French dan Raven, dasar kekuasaan yang berasal dari penguasaan pengetahuan, keahlian khusus, atau keterampilan teknis yang langka disebut...", options: { A: "Legitimate power", B: "Coercive power", C: "Expert power (Kekuasaan keahlian)", D: "Reward power" }, answer: "C" },
+            { id: 42, text: "Suatu unit atau departemen di dalam organisasi akan memperoleh kekuasaan horizontal yang besar apabila unit tersebut mampu...", options: { A: "Menghindari semua tugas sulit", B: "Mengatasi ketidakpastian strategis (strategic contingencies) dan tidak mudah digantikan oleh unit lain", C: "Bekerja secara terpisah tanpa koordinasi", D: "Mengurangi jumlah anggotanya" }, answer: "B" },
+            { id: 43, text: "Perilaku tidak resmi di dalam organisasi yang dirancang untuk memperoleh, mengembangkan, dan menggunakan kekuasaan guna memengaruhi hasil keputusan yang menguntungkan pihak tertentu disebut...", options: { A: "Politik organisasi", B: "Audit keuangan", C: "Standardisasi kerja", D: "Evaluasi kinerja" }, answer: "A" },
+            { id: 44, text: "Dalam pandangan modern (interaksionis) terhadap konflik organisasi, keberadaan konflik pada tingkat yang optimal dipandang sebagai hal yang...", options: { A: "Selalu merusak dan harus diberantas total", B: "Fungsional dan konstruktif karena dapat memicu kreativitas, inovasi, dan mencegah apatisme organisasi", C: "Hanya terjadi pada perusahaan yang bangkrut", D: "Tidak memengaruhi pengambilan keputusan" }, answer: "B" },
+            { id: 45, text: "Strategi penyelesaian konflik antar-kelompok di mana kedua belah pihak berupaya bekerja sama secara terbuka untuk mencari solusi yang sepenuhnya memuaskan kepentingan bersama (win-win solution) disebut...", options: { A: "Menghindar (Avoiding)", B: "Memaksa (Forcing / Competing)", C: "Kolaborasi (Collaborating / Integrating)", D: "Mengalah (Accommodating)" }, answer: "C" },
+            { id: 46, text: "Proses pengambilan keputusan organisasi di mana pengambil keputusan tidak mencari alternatif terbaik yang sempurna secara matematis, melainkan memilih alternatif pertama yang dianggap 'cukup memuaskan' (satisficing) karena keterbatasan informasi dan waktu, dikemukakan oleh Herbert Simon sebagai konsep...", options: { A: "Rasionalitas sempurna (Perfect rationality)", B: "Rasionalitas terbatas (Bounded rationality)", C: "Model keranjang sampah (Garbage can model)", D: "Intuisi mistis" }, answer: "B" },
+            { id: 47, text: "Model pengambilan keputusan yang menggambarkan organisasi sebagai 'anarki terorganisasi' di mana masalah, solusi, partisipan, dan peluang pilihan bertemu secara acak disebut...", options: { A: "Model rasional klasik", B: "Model birokratis", C: "Model keranjang sampah (Garbage Can Model)", D: "Model inkremental" }, answer: "C" },
+            { id: 48, text: "Menurut Kurt Lewin, tiga tahapan perubahan terencana dalam organisasi yang berhasil harus melewati urutan...", options: { A: "Moving – Refreezing – Unfreezing", B: "Unfreezing – Changing (Moving) – Refreezing", C: "Refreezing – Unfreezing – Changing", D: "Planning – Controlling – Directing" }, answer: "B" },
+            { id: 49, text: "Penerapan ilmu perilaku secara sistematis untuk meningkatkan efektivitas organisasi melalui intervensi terencana pada proses dan budaya organisasi (seperti team building dan survey feedback) dikenal sebagai...", options: { A: "Pengembangan Organisasi (Organization Development / OD)", B: "Downsizing", C: "Likuidasi", D: "Outsourcing" }, answer: "A" },
+            { id: 50, text: "Organisasi yang terus-menerus memfasilitasi pembelajaran seluruh anggotanya serta secara sadar mentransformasi dirinya agar mampu beradaptasi dengan perubahan lingkungan disebut...", options: { A: "Organisasi mekanistik", B: "Organisasi pembelajar (Learning Organization)", C: "Birokrasi tertutup", D: "Organisasi statis" }, answer: "B" }
         ];
-        
-const soalAlgoritma = [
-{
-    id: 1,
-    text: "Urutan langkah-langkah yang logis, sistematis, dan terstruktur yang disusun untuk menyelesaikan suatu masalah tertentu dinamakan...",
-    options: {
-        A: "Proses",
-        B: "Algoritma",
-        C: "Flowchart",
-        D: "Sintaksis"
-    },
-    answer: "B"
-},
-{
-    id: 2,
-    text: "Menurut ilmuwan komputer Donald Knuth, sebuah algoritma harus selalu memiliki kondisi akhir atau berhenti setelah memproses sejumlah langkah. Sifat ini dikenal dengan istilah...",
-    options: {
-        A: "Definiteness",
-        B: "Effectiveness",
-        C: "Finiteness",
-        D: "Output"
-    },
-    answer: "C"
-},
-{
-    id: 3,
-    text: "Representasi grafis atau diagram visual yang menggunakan simbol-simbol standar untuk menggambarkan alur logika dari sebuah algoritma atau program disebut...",
-    options: {
-        A: "Pseudocode",
-        B: "Source Code",
-        C: "Data Flow Diagram",
-        D: "Flowchart"
-    },
-    answer: "D"
-},
-{
-    id: 4,
-    text: "Pada pembuatan flowchart, simbol yang berbentuk belah ketupat (diamond) berfungsi untuk menyatakan langkah...",
-    options: {
-        A: "Proses atau perhitungan",
-        B: "Percabangan atau pengambilan keputusan (Decision)",
-        C: "Awal atau akhir algoritma",
-        D: "Input atau Output data"
-    },
-    answer: "B"
-},
-{
-    id: 5,
-    text: "Sedangkan simbol flowchart yang berbentuk jajar genjang digunakan untuk menunjukkan proses...",
-    options: {
-        A: "Input dan Output",
-        B: "Penyimpanan data",
-        C: "Konektor halaman",
-        D: "Looping (Perulangan)"
-    },
-    answer: "A"
-},
-{
-    id: 6,
-    text: "Teks deskriptif yang ditulis menyerupai kode bahasa pemrograman tingkat tinggi tetapi lebih mudah dipahami oleh manusia dinamakan...",
-    options: {
-        A: "Object Code",
-        B: "Machine Code",
-        C: "Pseudocode",
-        D: "Flowchart"
-    },
-    answer: "C"
-},
-{
-    id: 7,
-    text: "Tipe data dasar yang digunakan untuk menyimpan nilai bilangan bulat (tanpa pecahan) dalam pemrograman adalah...",
-    options: {
-        A: "Float",
-        B: "Integer",
-        C: "String",
-        D: "Boolean"
-    },
-    answer: "B"
-},
-{
-    id: 8,
-    text: "Tipe data yang hanya dapat bernilai Benar (True) atau Salah (False) adalah tipe data...",
-    options: {
-        A: "Character",
-        B: "Double",
-        C: "Boolean",
-        D: "Array"
-    },
-    answer: "C"
-},
-{
-    id: 9,
-    text: "Aturan penamaan sebuah variabel (identifier) dalam sebagian besar bahasa pemrograman adalah, kecuali...",
-    options: {
-        A: "Tidak boleh diawali dengan angka",
-        B: "Boleh mengandung huruf dan angka",
-        C: "Tidak boleh mengandung spasi (karakter kosong)",
-        D: "Boleh menggunakan kata kunci bawaan (reserved words seperti if, for)"
-    },
-    answer: "D"
-},
-{
-    id: 10,
-    text: "Tempat penyimpanan sementara di dalam memori komputer yang nilainya dapat berubah-ubah selama program dijalankan dinamakan...",
-    options: {
-        A: "Konstanta",
-        B: "Variabel",
-        C: "Fungsi",
-        D: "Prosedur"
-    },
-    answer: "B"
-},
-{
-    id: 11,
-    text: "Nilai yang tetap dan tidak berubah selama program dijalankan disebut...",
-    options: {
-        A: "Variabel",
-        B: "Parameter",
-        C: "Konstanta",
-        D: "Operator"
-    },
-    answer: "C"
-},
-{
-    id: 12,
-    text: "Operator yang digunakan untuk memberikan nilai ke dalam sebuah variabel adalah...",
-    options: {
-        A: "==",
-        B: "=",
-        C: "!=",
-        D: "+"
-    },
-    answer: "B"
-},
-{
-    id: 13,
-    text: "Operator perbandingan yang digunakan untuk memeriksa apakah dua nilai sama adalah...",
-    options: {
-        A: "=",
-        B: "!=",
-        C: "==",
-        D: ">="
-    },
-    answer: "C"
-},
-{
-    id: 14,
-    text: "Struktur kontrol yang digunakan untuk menjalankan perintah berdasarkan suatu kondisi tertentu adalah...",
-    options: {
-        A: "Sequence",
-        B: "Selection",
-        C: "Iteration",
-        D: "Array"
-    },
-    answer: "B"
-},
-{
-    id: 15,
-    text: "Pernyataan yang umum digunakan untuk percabangan dalam pemrograman adalah...",
-    options: {
-        A: "for",
-        B: "while",
-        C: "if-else",
-        D: "break"
-    },
-    answer: "C"
-},
-{
-    id: 16,
-    text: "Struktur perulangan yang digunakan ketika jumlah pengulangan sudah diketahui sebelumnya adalah...",
-    options: {
-        A: "if",
-        B: "switch",
-        C: "for",
-        D: "goto"
-    },
-    answer: "C"
-},
-{
-    id: 17,
-    text: "Struktur perulangan yang akan terus berjalan selama kondisi bernilai benar adalah...",
-    options: {
-        A: "while",
-        B: "if",
-        C: "case",
-        D: "function"
-    },
-    answer: "A"
-},
-{
-    id: 18,
-    text: "Kumpulan elemen data yang bertipe sama dan disimpan menggunakan satu nama variabel disebut...",
-    options: {
-        A: "Record",
-        B: "Pointer",
-        C: "Array",
-        D: "Class"
-    },
-    answer: "C"
-},
-{
-    id: 19,
-    text: "Indeks array pada sebagian besar bahasa pemrograman dimulai dari...",
-    options: {
-        A: "0",
-        B: "1",
-        C: "-1",
-        D: "2"
-    },
-    answer: "A"
-},
-{
-    id: 20,
-    text: "Subprogram yang dapat menerima parameter dan mengembalikan nilai disebut...",
-    options: {
-        A: "Prosedur",
-        B: "Variabel",
-        C: "Array",
-        D: "Fungsi"
-    },
-    answer: "D"
-},
-{
-    id: 21,
-    text: "Sedangkan perintah yang digunakan untuk melewati/melompati iterasi yang sedang berjalan dan langsung melanjutkan ke iterasi berikutnya dinamakan perintah...",
-    options: {
-        A: "CONTINUE",
-        B: "BREAK",
-        C: "EXIT",
-        D: "STOP"
-    },
-    answer: "A"
-},
-{
-    id: 22,
-    text: "Kumpulan variabel yang memiliki tipe data yang sama dan menggunakan nama yang sama, serta dibedakan berdasarkan indeksnya, dinamakan...",
-    options: {
-        A: "Record",
-        B: "Pointer",
-        C: "Array (Larik)",
-        D: "String"
-    },
-    answer: "C"
-},
-{
-    id: 23,
-    text: "Dalam sebagian besar bahasa pemrograman (seperti C, C++, dan Java), indeks awal untuk mengakses elemen pertama dari sebuah array selalu dimulai dari angka...",
-    options: {
-        A: "1",
-        B: "0",
-        C: "-1",
-        D: "2"
-    },
-    answer: "B"
-},
-{
-    id: 24,
-    text: "Jika dideklarasikan sebuah array bilangan bulat int Nilai[5];, maka indeks batas maksimal yang sah untuk memanggil elemen terakhir dari array tersebut adalah...",
-    options: {
-        A: "5",
-        B: "6",
-        C: "4",
-        D: "0"
-    },
-    answer: "C"
-},
-{
-    id: 25,
-    text: "Sebuah array dua dimensi sering kali divisualisasikan dalam bentuk matematis berupa...",
-    options: {
-        A: "Matriks (memiliki baris dan kolom)",
-        B: "Garis lurus",
-        C: "Kubus",
-        D: "Lingkaran"
-    },
-    answer: "A"
-},
-{
-    id: 26,
-    text: "Blok kode program terpisah yang dirancang untuk menjalankan tugas spesifik dan dapat dipanggil berulang kali dari bagian program utama disebut pemrograman...",
-    options: {
-        A: "Linier",
-        B: "Spageti",
-        C: "Modular (Fungsi / Prosedur)",
-        D: "Berorientasi Objek murni"
-    },
-    answer: "C"
-},
-{
-    id: 27,
-    text: "Sub-program atau modul yang mengembalikan (return) sebuah nilai akhir ke program pemanggilnya disebut...",
-    options: {
-        A: "Prosedur",
-        B: "Fungsi (Function)",
-        C: "Konstanta",
-        D: "Parameter"
-    },
-    answer: "B"
-},
-{
-    id: 28,
-    text: "Sedangkan sub-program yang hanya menjalankan sekumpulan perintah tanpa mengembalikan nilai (dalam bahasa C sering disebut void) secara konseptual disebut...",
-    options: {
-        A: "Fungsi",
-        B: "Tipe Data",
-        C: "Prosedur (Procedure)",
-        D: "Algoritma Utama"
-    },
-    answer: "C"
-},
-{
-    id: 29,
-    text: "Variabel yang dideklarasikan di dalam tanda kurung saat mendefinisikan sebuah fungsi dan bertugas menerima nilai yang dikirim dari pemanggil dinamakan...",
-    options: {
-        A: "Parameter Formal",
-        B: "Parameter Aktual",
-        C: "Variabel Global",
-        D: "Konstanta"
-    },
-    answer: "A"
-},
-{
-    id: 30,
-    text: "Metode pengiriman parameter dari pemanggil ke fungsi di mana yang dikirim hanyalah salinan nilainya saja (sehingga jika nilai diubah di dalam fungsi, nilai variabel asli di luar fungsi tidak ikut berubah) disebut...",
-    options: {
-        A: "Pass by Value",
-        B: "Pass by Reference",
-        C: "Pass by Address",
-        D: "Pass by Name"
-    },
-    answer: "A"
-},
-{
-    id: 31,
-    text: "Sebaliknya, metode pengiriman parameter dengan mengirimkan alamat memori variabel (biasanya menggunakan pointer), sehingga perubahan nilai di dalam fungsi akan memengaruhi nilai variabel aslinya, disebut...",
-    options: {
-        A: "Pass by Value",
-        B: "Pass by Reference",
-        C: "Pass by Local",
-        D: "Pass by Default"
-    },
-    answer: "B"
-},
-{
-    id: 32,
-    text: "Ruang lingkup (scope) sebuah variabel yang dideklarasikan di luar semua fungsi sehingga dapat diakses dan diubah oleh seluruh fungsi dalam program tersebut dinamakan variabel...",
-    options: {
-        A: "Lokal",
-        B: "Statis",
-        C: "Global",
-        D: "Dinamis"
-    },
-    answer: "C"
-},
-{
-    id: 33,
-    text: "Variabel yang dideklarasikan di dalam suatu blok fungsi atau blok perulangan dan hanya dikenali di dalam blok tersebut dinamakan variabel...",
-    options: {
-        A: "Global",
-        B: "Konstan",
-        C: "Lokal",
-        D: "Referensi"
-    },
-    answer: "C"
-},
-{
-    id: 34,
-    text: "Sebuah teknik di mana suatu fungsi memanggil dirinya sendiri secara terus-menerus hingga mencapai kondisi tertentu dinamakan konsep...",
-    options: {
-        A: "Iterasi",
-        B: "Rekursi (Recursive)",
-        C: "Enkapsulasi",
-        D: "Polimorfisme"
-    },
-    answer: "B"
-},
-{
-    id: 35,
-    text: "Syarat mutlak yang harus dimiliki oleh sebuah fungsi rekursif agar tidak terjadi perulangan panggilan yang tak terhingga (infinite loop / stack overflow) adalah adanya...",
-    options: {
-        A: "Tipe data Array",
-        B: "Basis Rekursi (Kondisi Berhenti / Base Case)",
-        C: "Variabel Global",
-        D: "Looping FOR"
-    },
-    answer: "B"
-},
-{
-    id: 36,
-    text: "Proses menyusun kembali sekumpulan data yang acak menjadi data yang terurut berdasarkan aturan tertentu (dari kecil ke besar atau sebaliknya) disebut proses...",
-    options: {
-        A: "Searching",
-        B: "Sorting (Pengurutan)",
-        C: "Merging",
-        D: "Filtering"
-    },
-    answer: "B"
-},
-{
-    id: 37,
-    text: "Algoritma pengurutan yang bekerja dengan cara membandingkan elemen yang bersebelahan dan menukarnya jika urutannya salah, dan terus diulang hingga tidak ada lagi elemen yang ditukar, dinamakan...",
-    options: {
-        A: "Selection Sort",
-        B: "Insertion Sort",
-        C: "Bubble Sort (Pengurutan Gelembung)",
-        D: "Quick Sort"
-    },
-    answer: "C"
-},
-{
-    id: 38,
-    text: "Algoritma pengurutan yang bekerja dengan mencari nilai terkecil dari array, kemudian menukarkannya dengan elemen pada posisi pertama, lalu mencari nilai terkecil kedua dan ditukar ke posisi kedua, dan seterusnya, dinamakan...",
-    options: {
-        A: "Selection Sort",
-        B: "Bubble Sort",
-        C: "Merge Sort",
-        D: "Insertion Sort"
-    },
-    answer: "A"
-},
-{
-    id: 39,
-    text: "Pengurutan data dari nilai yang paling besar menuju ke nilai yang paling kecil (Z ke A, atau 9 ke 1) disebut pengurutan secara...",
-    options: {
-        A: "Ascending",
-        B: "Descending",
-        C: "Randomize",
-        D: "Sequential"
-    },
-    answer: "B"
-},
-{
-    id: 40,
-    text: "Proses mencari keberadaan atau letak suatu data tertentu dari sekumpulan data dinamakan...",
-    options: {
-        A: "Sorting",
-        B: "Parsing",
-        C: "Searching (Pencarian)",
-        D: "Tracing"
-    },
-    answer: "C"
-},
-{
-    id: 41,
-    text: "Algoritma pencarian yang menelusuri data satu per satu secara berurutan mulai dari elemen pertama hingga data ditemukan atau hingga elemen terakhir dicapai, disebut algoritma...",
-    options: {
-        A: "Binary Search",
-        B: "Hash Search",
-        C: "Sequential Search (Pencarian Linier)",
-        D: "Interpolation Search"
-    },
-    answer: "C"
-},
-{
-    id: 42,
-    text: "Algoritma pencarian yang jauh lebih cepat karena selalu membagi dua area pencarian pada setiap langkahnya dinamakan Binary Search. Syarat mutlak agar data dapat dicari dengan Binary Search adalah...",
-    options: {
-        A: "Data harus berupa bilangan bulat",
-        B: "Data harus berjumlah genap",
-        C: "Data harus sudah dalam keadaan terurut (Sorted)",
-        D: "Data harus tersimpan di dalam Harddisk"
-    },
-    answer: "C"
-},
-{
-    id: 43,
-    text: "Kumpulan karakter yang membentuk suatu kata atau kalimat (misalnya Hello World) di dalam pemrograman disimpan dalam tipe data...",
-    options: {
-        A: "Integer",
-        B: "String",
-        C: "Boolean",
-        D: "Float"
-    },
-    answer: "B"
-},
-{
-    id: 44,
-    text: "Operasi penggabungan dua atau lebih variabel String menjadi satu String baru disebut dengan operasi...",
-    options: {
-        A: "Comparison",
-        B: "Concatenation",
-        C: "Substring",
-        D: "Parsing"
-    },
-    answer: "B"
-},
-{
-    id: 45,
-    text: "Tipe data bentukan (terstruktur) yang mampu menyimpan berbagai variabel dengan tipe data yang berbeda-beda dalam satu kesatuan nama blok dinamakan...",
-    options: {
-        A: "Array",
-        B: "String",
-        C: "Record / Struct",
-        D: "Float"
-    },
-    answer: "C"
-},
-{
-    id: 46,
-    text: "Kesalahan penulisan aturan tata bahasa program (misalnya lupa memberikan tanda titik koma pada akhir baris atau salah mengetikkan kata kunci) sehingga program tidak bisa di-compile, disebut jenis kesalahan...",
-    options: {
-        A: "Logical Error",
-        B: "Runtime Error",
-        C: "Syntax Error",
-        D: "Fatal Error"
-    },
-    answer: "C"
-},
-{
-    id: 47,
-    text: "Kesalahan di mana program berhasil dijalankan tanpa ada pemberitahuan error, namun menghasilkan output atau perhitungan yang salah dan tidak sesuai harapan disebut jenis kesalahan...",
-    options: {
-        A: "Syntax Error",
-        B: "Logical Error (Kesalahan Logika)",
-        C: "Runtime Error",
-        D: "Compile Error"
-    },
-    answer: "B"
-},
-{
-    id: 48,
-    text: "Kesalahan yang menyebabkan program tiba-tiba berhenti atau crash pada saat sedang berjalan (dieksekusi), misalnya karena pembagian dengan angka nol (0) atau memori penuh, dinamakan...",
-    options: {
-        A: "Syntax Error",
-        B: "Warning Error",
-        C: "Runtime Error",
-        D: "Logical Error"
-    },
-    answer: "C"
-},
-{
-    id: 49,
-    text: "Program sistem penerjemah yang membaca, menerjemahkan, sekaligus langsung mengeksekusi kode sumber program baris per baris disebut...",
-    options: {
-        A: "Compiler",
-        B: "Interpreter",
-        C: "Linker",
-        D: "Assembler"
-    },
-    answer: "B"
-},
-{
-    id: 50,
-    text: "Sebuah kriteria untuk mengukur tingkat efisiensi suatu algoritma berdasarkan berapa lama waktu yang dibutuhkan untuk menyelesaikan eksekusi (biasanya dinotasikan dalam Big-O) dikenal dengan sebutan analisis...",
-    options: {
-        A: "Kompleksitas Waktu (Time Complexity)",
-        B: "Kompleksitas Ruang (Space Complexity)",
-        C: "Debugging",
-        D: "Pemeliharaan (Maintenance)"
-    },
-    answer: "A"
-}
-];
-const soalProsesBisnis = [
-    {
-        id: 1,
-        text: "Kumpulan aktivitas atau pekerjaan terstruktur yang saling berelasi, yang mengubah sekumpulan input menjadi output yang memberikan nilai tambah (value) bagi pelanggan, dinamakan...",
-        options: { A: "Fungsi Bisnis", B: "Proses Bisnis", C: "Struktur Organisasi", D: "Analisis Sistem" },
-        answer: "B"
-    },
-    {
-        id: 2,
-        text: "Salah satu karakteristik utama dari sebuah proses bisnis yang membedakannya dengan fungsi bisnis tradisional adalah sifatnya yang melintasi berbagai departemen di dalam organisasi. Sifat ini dikenal dengan istilah...",
-        options: { A: "Cross-functional (Lintas Fungsi)", B: "Hierarchical (Hierarkis)", C: "Functional silo (Silo fungsional)", D: "Top-down" },
-        answer: "A"
-    },
-    {
-        id: 3,
-        text: "Dalam arsitektur proses bisnis, proses yang secara langsung berhubungan dengan penciptaan nilai tambah bagi pelanggan eksternal dan merupakan bisnis utama perusahaan (seperti produksi dan penjualan) diklasifikasikan sebagai...",
-        options: { A: "Proses Manajemen", B: "Proses Inti", C: "Proses Pendukung", D: "Proses Outsourcing" },
-        answer: "B"
-    },
-    {
-        id: 4,
-        text: "Di bawah ini yang merupakan contoh dari Proses Pendukung (Support Process) dalam sebuah perusahaan manufaktur adalah...",
-        options: { A: "Perakitan barang di pabrik", B: "Pengiriman barang ke pelanggan", C: "Pengelolaan sumber daya manusia (rekrutmen dan penggajian)", D: "Penjualan barang oleh tim marketing" },
-        answer: "C"
-    },
-    {
-        id: 5,
-        text: "Sebuah proses standar dalam bisnis yang dimulai dari pelanggan melakukan pemesanan, perusahaan memproses pesanan, mengirimkan barang, hingga menerima pembayaran dari pelanggan dikenal dengan istilah siklus...",
-        options: { A: "Procure-to-Pay", B: "Order-to-Cash", C: "Issue-to-Resolution", D: "Plan-to-Produce" },
-        answer: "B"
-    },
-    {
-        id: 6,
-        text: "Fenomena di mana setiap departemen dalam suatu perusahaan hanya fokus pada target dan tugas internal departemennya sendiri tanpa mempedulikan aliran kerja antar departemen, sering kali menyebabkan inefisiensi. Fenomena ini disebut...",
-        options: { A: "Cross-functional integration", B: "Silo Effect (Efek Silo)", C: "Enterprise Resource Planning", D: "Business Process Reengineering" },
-        answer: "B"
-    },
-    {
-        id: 7,
-        text: "Pendekatan manajemen yang berfokus pada identifikasi, penemuan, analisis, desain ulang, implementasi, dan pemantauan proses bisnis untuk meningkatkan kinerja perusahaan secara berkelanjutan disebut...",
-        options: { A: "Customer Relationship Management (CRM)", B: "Business Process Management (BPM)", C: "Software Development Life Cycle (SDLC)", D: "Supply Chain Management (SCM)" },
-        answer: "B"
-    },
-    {
-        id: 8,
-        text: "Seseorang atau pihak yang memiliki tanggung jawab penuh atas kinerja sebuah proses bisnis dari awal hingga akhir (end-to-end), serta berwenang mengusulkan perbaikan pada proses tersebut dinamakan...",
-        options: { A: "Process Owner (Pemilik Proses)", B: "Process Analyst", C: "System Developer", D: "Chief Executive Officer (CEO)" },
-        answer: "A"
-    },
-    {
-        id: 9,
-        text: "Tahap pertama dalam siklus hidup Manajemen Proses Bisnis (BPM Lifecycle) di mana organisasi memetakan seluruh proses bisnis yang ada dan memprioritaskan proses mana yang perlu dikelola atau diperbaiki dinamakan tahap...",
-        options: { A: "Process Discovery", B: "Process Identification", C: "Process Analysis", D: "Process Implementation" },
-        answer: "B"
-    },
-    {
-        id: 10,
-        text: "Tahap dalam BPM Lifecycle di mana tim analis melakukan pemodelan dan mendokumentasikan keadaan proses bisnis yang sedang berjalan saat ini (As-Is Model) dinamakan tahap...",
-        options: { A: "Process Identification", B: "Process Redesign", C: "Process Discovery", D: "Process Monitoring" },
-        answer: "C"
-    },
-    {
-        id: 11,
-        text: "Standar notasi grafis internasional yang paling luas digunakan saat ini untuk memodelkan aliran kerja (workflow) dalam proses bisnis adalah...",
-        options: { A: "UML", B: "DFD", C: "BPMN", D: "ERD" },
-        answer: "C"
-    },
-    {
-        id: 12,
-        text: "Dalam notasi BPMN, elemen yang digunakan untuk merepresentasikan sebuah pekerjaan, tindakan, atau tugas tunggal yang dilakukan di dalam proses bisnis disebut...",
-        options: { A: "Event", B: "Activity / Task", C: "Gateway", D: "Data Object" },
-        answer: "B"
-    },
-    {
-        id: 13,
-        text: "Simbol grafis dalam BPMN yang direpresentasikan dengan bentuk lingkaran dan berfungsi untuk menunjukkan sesuatu yang terjadi (trigger) selama siklus proses (seperti permulaan atau akhir proses) adalah...",
-        options: { A: "Gateway", B: "Activity", C: "Event", D: "Sequence Flow" },
-        answer: "C"
-    },
-    {
-        id: 14,
-        text: "Dalam BPMN, elemen yang berfungsi mengontrol percabangan atau penggabungan arah aliran (flow) proses (digambarkan dengan simbol belah ketupat/diamond) disebut...",
-        options: { A: "Event", B: "Gateway", C: "Pool", D: "Annotation" },
-        answer: "B"
-    },
-    {
-        id: 15,
-        text: "Suatu gateway dalam BPMN di mana aliran proses akan terpecah, namun hanya boleh memilih salah satu jalur alternatif yang memenuhi syarat (misal: jika pesanan disetujui lewat jalur A, jika ditolak lewat jalur B) disebut...",
-        options: { A: "Parallel Gateway (AND)", B: "Exclusive Gateway (XOR)", C: "Inclusive Gateway (OR)", D: "Complex Gateway" },
-        answer: "B"
-    },
-    {
-        id: 16,
-        text: "Sebaliknya, jika suatu gateway digunakan untuk memecah aliran proses sehingga beberapa jalur aktivitas dapat dieksekusi secara bersamaan (paralel), gateway yang digunakan adalah...",
-        options: { A: "Exclusive Gateway (XOR)", B: "Parallel Gateway (AND)", C: "Event-Based Gateway", D: "Inclusive Gateway (OR)" },
-        answer: "B"
-    },
-    {
-        id: 17,
-        text: "Elemen pemodelan dalam BPMN yang digunakan untuk mengelompokkan aktivitas berdasarkan partisipan, peran (role), atau departemen yang bertanggung jawab mengeksekusi aktivitas tersebut dinamakan...",
-        options: { A: "Swimlanes (Pools dan Lanes)", B: "Artifacts", C: "Message Flows", D: "Data Stores" },
-        answer: "A"
-    },
-    {
-        id: 18,
-        text: "Garis penghubung dalam BPMN yang digambarkan dengan anak panah lurus tidak terputus untuk menunjukkan urutan pelaksanaan aktivitas dalam satu proses (satu Pool) disebut...",
-        options: { A: "Message Flow", B: "Association", C: "Sequence Flow", D: "Data Flow" },
-        answer: "C"
-    },
-    {
-        id: 19,
-        text: "Garis putus-putus dengan mata panah terbuka dalam BPMN yang digunakan untuk menunjukkan pertukaran pesan atau komunikasi antara dua entitas (partisipan) yang berada di Pool yang berbeda dinamakan...",
-        options: { A: "Sequence Flow", B: "Message Flow", C: "Association", D: "Dependency" },
-        answer: "B"
-    },
-    {
-        id: 20,
-        text: "Salah satu tujuan utama dari pemodelan proses bisnis (As-Is) adalah untuk...",
-        options: { A: "Memperumit pekerjaan karyawan", B: "Menciptakan aplikasi basis data secara otomatis", C: "Memahami secara visual dan transparan bagaimana pekerjaan sebenarnya dilakukan agar dapat diidentifikasi kelemahannya", D: "Menghitung besaran pajak perusahaan" },
-        answer: "C"
-    },
-    {
-        id: 21,
-        text: "Pada tahap Process Analysis, kegiatan memisahkan langkah-langkah dalam proses menjadi aktivitas yang memberikan nilai tambah (Value-Adding), memberikan nilai tambah bisnis (Business Value-Adding), dan aktivitas yang tidak bernilai tambah (Non-Value-Adding) disebut analisis...",
-        options: { A: "Kuantitatif", B: "Value-Added Analysis", C: "Analisis Pareto", D: "Analisis Root-Cause" },
-        answer: "B"
-    },
-    {
-        id: 22,
-        text: "Pekerjaan yang jika dihilangkan tidak akan memengaruhi kualitas produk di mata pelanggan maupun kelancaran operasional perusahaan secara hukum (merupakan pemborosan/waste murni), dikategorikan sebagai aktivitas...",
-        options: { A: "Value-Adding (VA)", B: "Business Value-Adding (BVA)", C: "Non-Value-Adding (NVA)", D: "Core Process" },
-        answer: "C"
-    },
-    {
-        id: 23,
-        text: "Diagram kualitatif yang berbentuk seperti tulang ikan, yang digunakan untuk mengidentifikasi dan mengkategorikan akar penyebab (root causes) dari suatu masalah disebut...",
-        options: { A: "Pareto Chart", B: "Fishbone Diagram (Diagram Ishikawa)", C: "Scatter Plot", D: "Gantt Chart" },
-        answer: "B"
-    },
-    {
-        id: 24,
-        text: "Analisis masalah yang didasarkan pada prinsip 80/20, yang menyatakan bahwa 80% dari masalah yang terjadi biasanya disebabkan oleh 20% penyebab utama, disebut analisis...",
-        options: { A: "SWOT", B: "Ishikawa", C: "Pareto", D: "Root-Cause" },
-        answer: "C"
-    },
-    {
-        id: 25,
-        text: "Waktu total yang dibutuhkan untuk menyelesaikan seluruh rangkaian satu siklus proses bisnis dari awal hingga akhir (termasuk waktu tunggu dan waktu pemrosesan) disebut...",
-        options: { A: "Processing Time", B: "Waiting Time", C: "Cycle Time", D: "Idle Time" },
-        answer: "C"
-    },
-    {
-        id: 26,
-        text: "Titik penumpukan pekerjaan di mana kapasitas sebuah tahap (aktivitas) lebih kecil daripada beban kerja yang masuk kepadanya, sehingga memperlambat keseluruhan proses, disebut...",
-        options: { A: "Deadlock", B: "Bottleneck", C: "Throughput", D: "Capacity" },
-        answer: "B"
-    },
-    {
-        id: 27,
-        text: "Pendekatan perbaikan proses bisnis yang diusulkan oleh Michael Hammer, yang menekankan pada perubahan proses secara radikal, fundamental, dan dramatis dengan memanfaatkan Teknologi Informasi dinamakan...",
-        options: { A: "Continuous Improvement", B: "Kaizen", C: "Total Quality Management (TQM)", D: "Business Process Reengineering (BPR)" },
-        answer: "D"
-    },
-    {
-        id: 28,
-        text: "Sebaliknya, pendekatan perbaikan proses yang berasal dari Jepang yang menekankan pada peningkatan kualitas secara bertahap, berkesinambungan, dan melibatkan partisipasi seluruh level karyawan setiap hari dinamakan...",
-        options: { A: "Reengineering", B: "Kaizen", C: "Disruptive Innovation", D: "Automation" },
-        answer: "B"
-    },
-    {
-        id: 29,
-        text: "Konsep perbaikan proses (Lean Management) sangat berfokus pada penghapusan segala bentuk aktivitas yang tidak memberikan nilai tambah atau pemborosan. Dalam bahasa Jepang, pemborosan ini diistilahkan sebagai...",
-        options: { A: "Poka-yoke", B: "Kanban", C: "Muda", D: "Heijunka" },
-        answer: "C"
-    },
-    {
-        id: 30,
-        text: "Metodologi peningkatan kualitas proses yang sangat berfokus pada pengurangan variasi dan meminimalkan tingkat kecacatan produk hingga mendekati nol adalah...",
-        options: { A: "Lean", B: "Six Sigma", C: "Balanced Scorecard", D: "Agile" },
-        answer: "B"
-    },
-    {
-        id: 31,
-        text: "Model desain usulan proses bisnis baru yang telah diperbaiki (setelah mengeliminasi kekurangan dari model saat ini) dinamakan model...",
-        options: { A: "As-Is", B: "To-Be", C: "Entity Relationship", D: "Use Case" },
-        answer: "B"
-    },
-    {
-        id: 32,
-        text: "Penggunaan perangkat lunak atau teknologi untuk mengeksekusi sebagian atau seluruh aktivitas di dalam proses bisnis secara mandiri tanpa campur tangan manusia dinamakan...",
-        options: { A: "Process Automation", B: "Process Redesign", C: "Process Discovery", D: "Manual Labor" },
-        answer: "A"
-    },
-    {
-        id: 33,
-        text: "Integrasi proses bisnis berskala besar lintas departemen dalam sebuah perusahaan modern saat ini umumnya dimediasi dan didukung secara teknologi oleh Sistem Perencanaan Sumber Daya Perusahaan yang disebut...",
-        options: { A: "CRM", B: "SCM", C: "ERP", D: "DSS" },
-        answer: "C"
-    },
-    {
-        id: 34,
-        text: "Keuntungan utama penerapan sistem ERP terhadap proses bisnis suatu perusahaan adalah...",
-        options: { A: "Memperkuat batas-batas silo antar departemen", B: "Menyediakan database tunggal dan terpusat yang memperlancar aliran data secara real-time", C: "Mengurangi jumlah perangkat keras", D: "Menghapus hierarki pimpinan" },
-        answer: "B"
-    },
-    {
-        id: 35,
-        text: "Proses Procure-to-Pay (Pengadaan hingga Pembayaran) biasanya dimulai dengan...",
-        options: { A: "Menerima tagihan dari pemasok", B: "Membayar tagihan", C: "Menerima barang di gudang", D: "Munculnya permintaan pembelian barang dari departemen internal (Purchase Requisition)" },
-        answer: "D"
-    },
-    {
-        id: 36,
-        text: "Dokumen resmi yang diterbitkan oleh perusahaan dan dikirimkan kepada pihak pemasok (supplier) sebagai bentuk komitmen untuk membeli barang/jasa disebut...",
-        options: { A: "Purchase Order (PO)", B: "Purchase Requisition (PR)", C: "Sales Order (SO)", D: "Invoice" },
-        answer: "A"
-    },
-    {
-        id: 37,
-        text: "Dalam siklus Order-to-Cash, aktivitas setelah perusahaan berhasil memproses pesanan dan mempacking barang untuk pelanggan adalah...",
-        options: { A: "Mencari bahan baku", B: "Mengirimkan barang (Delivery)", C: "Menagih pembayaran (Billing/Invoicing)", D: "Merakit produk" },
-        answer: "B"
-    },
-    {
-        id: 38,
-        text: "Proses bisnis yang bertujuan untuk merencanakan, melaksanakan, dan mengontrol aliran material, informasi, serta keuangan secara efisien mulai dari supplier bahan baku hingga ke konsumen akhir dikelola melalui sistem...",
-        options: { A: "Supply Chain Management (SCM)", B: "Customer Relationship Management (CRM)", C: "Human Resource Information System (HRIS)", D: "Business Intelligence (BI)" },
-        answer: "A"
-    },
-    {
-        id: 39,
-        text: "Ukuran kuantitatif yang digunakan oleh perusahaan untuk mengevaluasi tingkat keberhasilan atau kinerja dari sebuah proses bisnis dalam mencapai sasaran strategisnya dinamakan...",
-        options: { A: "Return on Investment (ROI)", B: "Key Performance Indicator (KPI)", C: "Service Level Agreement (SLA)", D: "Cost Benefit Analysis" },
-        answer: "B"
-    },
-    {
-        id: 40,
-        text: "Otomatisasi proses bisnis yang sebelumnya berbasis dokumen kertas menjadi alur kerja dokumen elektronik persetujuan (digital approval) akan secara drastis memperbaiki metrik proses pada bagian...",
-        options: { A: "Cycle time", B: "Biaya bahan baku mesin", C: "Pajak pendapatan perusahaan", D: "Struktur organisasi eksekutif" },
-        answer: "A"
-    },
-    {
-        id: 41,
-        text: "Dalam pemodelan BPMN, artefak tambahan yang dapat ditempelkan pada suatu aktivitas atau objek untuk memberikan penjelasan berupa teks bebas bagi pembaca model disebut...",
-        options: { A: "Text Annotation", B: "Message Flow", C: "Intermediate Event", D: "DataObject" },
-        answer: "A"
-    },
-    {
-        id: 42,
-        text: "Aktivitas mengevaluasi tingkat kepatuhan (compliance) jalannya proses bisnis aktual dibandingkan dengan model proses bisnis standar (SOP) dinamakan tahap...",
-        options: { A: "Process Design", B: "Process Discovery", C: "Process Monitoring and Controlling", D: "Process Identification" },
-        answer: "C"
-    },
-    {
-        id: 43,
-        text: "Sistem perangkat lunak khusus yang dirancang secara spesifik untuk membangun, memodelkan, mengelola, menjalankan, dan memantau aliran proses bisnis dalam perusahaan dinamakan...",
-        options: { A: "DBMS", B: "BPMS", C: "IDE", D: "OS" },
-        answer: "B"
-    },
-    {
-        id: 44,
-        text: "Dalam teknik perbaikan proses bisnis, prinsip Eliminasi (Eliminate) dalam kerangka kerja penyederhanaan proses bertujuan untuk...",
-        options: { A: "Mengotomatisasi seluruh mesin", B: "Membuang langkah-langkah kerja atau aktivitas (Non-Value-Adding) yang tidak perlu", C: "Memindahkan lokasi pabrik", D: "Menggabungkan dua departemen" },
-        answer: "B"
-    },
-    {
-        id: 45,
-        text: "Proses manajemen keluhan pelanggan dalam sebuah perusahaan jasa telekomunikasi termasuk dalam klasifikasi proses bisnis...",
-        options: { A: "Outsourcing", B: "Support Process", C: "Core Process", D: "Management Process" },
-        answer: "C"
-    },
-    {
-        id: 46,
-        text: "Suatu aktivitas dalam BPMN dapat memiliki penanda berupa tanda plus (+) di bagian tengah bawah kotaknya. Tanda ini menunjukkan bahwa aktivitas tersebut adalah sebuah...",
-        options: { A: "Collapsed Sub-process", B: "End Event", C: "Gateway kompleks", D: "Pekerjaan manual" },
-        answer: "A"
-    },
-    {
-        id: 47,
-        text: "Simbol Timer Event (lambang jam) di dalam BPMN digunakan untuk menggambarkan jalannya proses yang dipicu atau dibatasi oleh...",
-        options: { A: "Keputusan manajer", B: "Kesalahan sistem", C: "Waktu tertentu", D: "Ketersediaan dana" },
-        answer: "C"
-    },
-    {
-        id: 48,
-        text: "Mengurangi terjadinya pengulangan kerja (rework) yang disebabkan oleh kesalahan input data manual merupakan salah satu fokus perbaikan proses guna meningkatkan metrik...",
-        options: { A: "Kapasitas server", B: "Kualitas (Quality)", C: "Jumlah karyawan", D: "Estetika produk" },
-        answer: "B"
-    },
-    {
-        id: 49,
-        text: "Integrasi antara Sistem Informasi Manajemen (seperti CRM) dengan Proses Bisnis (seperti Order-to-Cash) sangat krusial karena Sistem Informasi berfungsi sebagai...",
-        options: { A: "Penghambat jalannya bisnis", B: "Alat (enabler) yang memungkinkan proses bisnis dieksekusi lebih cepat, akurat, dan dapat dilacak", C: "Pengganti semua tenaga manusia", D: "Pelindung fisik dari bencana" },
-        answer: "B"
-    },
-    {
-        id: 50,
-        text: "Secara esensial, tujuan akhir mahasiswa program studi Sistem Informasi mempelajari mata kuliah Proses Bisnis adalah agar kelak mampu...",
-        options: { A: "Menghafal teori ekonomi makro", B: "Menjadi pengembang perangkat keras", C: "Memahami logika aliran kerja, memodelkan BPMN, serta mengusulkan desain perbaikan proses yang selaras dengan TI", D: "Meniadakan aturan birokrasi" },
-        answer: "C"
-    }
-];
-    const soalWirausaha = [
-    { id: 1, text: "Kewirausahaan di era digital tidak hanya tentang membuka toko online, melainkan tentang pola pikir (mindset). Inti dari Digital Entrepreneurship adalah...", options: { A: "Mengubah semua proses manual menjadi menggunakan robot.", B: "Pemanfaatan teknologi digital untuk menciptakan nilai tambah, inovasi, dan efisiensi dalam model bisnis.", C: "Menghapus peran manusia dalam bisnis.", D: "Menjual perangkat keras komputer." }, answer: "B" },
-    { id: 2, text: "Revolusi Industri 4.0 dan menuju 5.0 menjadi latar belakang kewirausahaan digital. Karakteristik utama dari era ini yang harus diantisipasi wirausaha adalah...", options: { A: "Stabilitas pasar yang konstan.", B: "Disrupsi teknologi, konektivitas (IoT), dan Big Data.", C: "Penurunan penggunaan internet.", D: "Kembalinya sistem barter." }, answer: "B" },
-    { id: 3, text: "Dalam BMP, dijelaskan bahwa wirausaha harus memiliki Growth Mindset. Ciri khas seorang wirausaha digital yang memiliki Growth Mindset adalah...", options: { A: "Percaya bahwa bakat adalah bawaan lahir dan tidak bisa diubah.", B: "Menghindari tantangan karena takut gagal.", C: "Melihat kegagalan sebagai kesempatan untuk belajar dan berkembang (pivot).", D: "Merasa terancam dengan kesuksesan orang lain." }, answer: "C" },
-    { id: 4, text: "Perbedaan mendasar antara Pedagang biasa dengan Wirausaha (Entrepreneur) terletak pada aspek...", options: { A: "Jumlah modal yang dimiliki.", B: "Lokasi jualan.", C: "Kemampuan menciptakan inovasi dan nilai baru (Value Creation).", D: "Jam kerja." }, answer: "C" },
-    { id: 5, text: "Kreativitas dalam konteks kewirausahaan digital adalah...", options: { A: "Kemampuan mengimplementasikan ide menjadi produk nyata.", B: "Kemampuan memikirkan ide-ide baru dan orisinal (Thinking new things).", C: "Kemampuan meminjam uang di bank.", D: "Kemampuan meniru produk pesaing persis sama." }, answer: "B" },
-    { id: 6, text: "Inovasi dalam konteks kewirausahaan digital adalah...", options: { A: "Melamunkan ide-ide abstrak.", B: "Kemampuan melakukan atau mengimplementasikan ide-ide baru tersebut menjadi solusi yang bernilai ekonomis (Doing new things).", C: "Menggambar desain logo.", D: "Menulis puisi." }, answer: "B" },
-    { id: 7, text: "Model bisnis Freemium yang sering digunakan oleh startup digital (seperti Spotify atau Zoom) bekerja dengan cara...", options: { A: "Memberikan semua layanan secara gratis selamanya tanpa pendapatan.", B: "Memberikan layanan dasar secara gratis, namun mengenakan biaya untuk fitur premium/lanjutan.", C: "Mewajibkan pembayaran di muka sebelum mencoba produk.", D: "Menjual data pengguna secara ilegal." }, answer: "B" },
-    { id: 8, text: "Apa yang dimaksud dengan Digital Disruption (Disrupsi Digital) dalam dunia bisnis...", options: { A: "Gangguan sinyal internet saat berbisnis.", B: "Fenomena di mana teknologi digital mengubah secara fundamental cara bisnis beroperasi, seringkali menggantikan model bisnis lama.", C: "Kerusakan komputer di kantor.", D: "Serangan virus pada website." }, answer: "B" },
-    { id: 9, text: "Dalam merancang model bisnis (BMC), blok Value Propositions menjelaskan tentang...", options: { A: "Siapa target pasar kita.", B: "Bagaimana cara kita mendapatkan uang.", C: "Nilai atau manfaat unik apa yang kita tawarkan untuk memecahkan masalah pelanggan.", D: "Siapa mitra kerja kita." }, answer: "C" },
-    { id: 10, text: "Jika seorang mahasiswa menjual produk orang lain tanpa menyetok barang, dan pengiriman dilakukan langsung oleh suplier ke pembeli atas nama mahasiswa tersebut, model bisnis ini disebut...", options: { A: "Reseller.", B: "Dropship.", C: "Manufacturer.", D: "Franchisor." }, answer: "B" },
-    { id: 11, text: "Tahap pertama dalam Design Thinking untuk menciptakan inovasi adalah...", options: { A: "Prototype.", B: "Empathize (Berempati memahami kebutuhan pengguna).", C: "Define.", D: "Test." }, answer: "B" },
-    { id: 12, text: "Dalam pemasaran digital, istilah SEO (Search Engine Optimization) merujuk pada...", options: { A: "Membayar iklan agar muncul di halaman pertama Google.", B: "Mengoptimalkan website/konten agar muncul di peringkat atas pencarian organik mesin pencari.", C: "Mengirim email spam.", D: "Membuat video viral." }, answer: "B" },
-    { id: 13, text: "Konsep Long Tail Effect dalam bisnis digital menjelaskan bahwa...", options: { A: "Bisnis hanya untung jika menjual produk populer.", B: "Penjualan akumulatif dari produk niche dalam jumlah banyak bisa menyaingi produk hits.", C: "Ekor hewan panjang.", D: "Proses pengiriman yang lama." }, answer: "B" },
-    { id: 14, text: "Salah satu tantangan etika terbesar dalam kewirausahaan di era digital adalah...", options: { A: "Harga barang terlalu murah.", B: "Perlindungan privasi dan keamanan data pengguna (Data Privacy).", C: "Internet terlalu cepat.", D: "Terlalu banyak pilihan warna." }, answer: "B" },
-    { id: 15, text: "Crowdfunding (Urun Dana) adalah alternatif pendanaan di era digital di mana...", options: { A: "Pengusaha meminjam uang dari satu bank.", B: "Pengusaha mengumpulkan dana kecil dari banyak orang melalui platform internet.", C: "Pemerintah memberi hibah penuh.", D: "Pengusaha menjual aset pribadi." }, answer: "B" },
-    { id: 16, text: "Tahap membuat produk dengan fitur minimal namun cukup untuk menguji hipotesis pasar disebut...", options: { A: "Final Product.", B: "MVP (Minimum Viable Product).", C: "Prototype Alpha.", D: "Mockup." }, answer: "B" },
-    { id: 17, text: "Strategi pemasaran yang mengandalkan pembuatan konten relevan dan bermanfaat untuk menarik audiens disebut...", options: { A: "Telemarketing.", B: "Content Marketing.", C: "Direct Selling.", D: "Billboard Advertising." }, answer: "B" },
-    { id: 18, text: "Peluang usaha yang muncul dari tren Gig Economy adalah...", options: { A: "Menjadi karyawan tetap seumur hidup.", B: "Menjadi pekerja lepas (Freelancer) atau mitra platform.", C: "Membuka pabrik manufaktur.", D: "Menjadi PNS." }, answer: "B" },
-    { id: 19, text: "User Experience (UX) dalam produk digital berfokus pada...", options: { A: "Keindahan visual semata.", B: "Pengalaman, kemudahan, dan kepuasan pengguna saat berinteraksi dengan produk.", C: "Kode pemrograman.", D: "Harga aplikasi." }, answer: "B" },
-    { id: 20, text: "Faktor eksternal dalam analisis SWOT adalah...", options: { A: "Strength & Weakness.", B: "Opportunity & Threat.", C: "Strength & Opportunity.", D: "Weakness & Threat." }, answer: "B" },
-    { id: 21, text: "Dalam e-commerce, transaksi antara perusahaan dengan perusahaan lain (misal: produsen ke grosir) disebut...", options: { A: "B2C", B: "C2C", C: "B2B", D: "G2C" }, answer: "C" },
-    { id: 22, text: "Platform yang mempertemukan banyak penjual dan pembeli disebut model bisnis...", options: { A: "Toko Online Pribadi.", B: "Marketplace.", C: "Social Media.", D: "Blog." }, answer: "B" },
-    { id: 23, text: "KPI digital untuk mengukur seberapa banyak pengunjung website yang akhirnya melakukan pembelian disebut...", options: { A: "Traffic.", B: "Bounce Rate.", C: "Conversion Rate.", D: "Impression." }, answer: "C" },
-    { id: 24, text: "Pemanfaatan Artificial Intelligence (AI) dalam kewirausahaan digital dapat berupa...", options: { A: "Mengganti karyawan dengan robot fisik.", B: "Chatbot untuk layanan pelanggan otomatis.", C: "Menghapus data pelanggan.", D: "Mempersulit login." }, answer: "B" },
-    { id: 25, text: "Social Entrepreneurship di era digital bertujuan untuk...", options: { A: "Keuntungan pribadi.", B: "Memecahkan masalah sosial/lingkungan dengan pendekatan bisnis.", C: "Meminta sumbangan.", D: "Menghindari pajak." }, answer: "B" },
-    { id: 26, text: "Perusahaan startup dengan valuasi lebih dari 1 Miliar USD disebut...", options: { A: "Kuda.", B: "Unicorn.", C: "Startup baru.", D: "Bangkrut." }, answer: "B" },
-    { id: 27, text: "Hak eksklusif bagi pencipta kode program komputer atau konten kreatif disebut...", options: { A: "Paten.", B: "Hak Cipta (Copyright).", C: "Merek Dagang.", D: "Rahasia Dagang." }, answer: "B" },
-    { id: 28, text: "Strategi yang mengintegrasikan berbagai saluran (offline dan online) disebut...", options: { A: "Offline only.", B: "Online only.", C: "Omnichannel.", D: "Close all sales." }, answer: "C" },
-    { id: 29, text: "Big Data memberikan keuntungan bagi wirausaha berupa...", options: { A: "Memenuhi memori.", B: "Menganalisis perilaku konsumen untuk keputusan akurat.", C: "Membuat komputer lambat.", D: "Menambah biaya listrik." }, answer: "B" },
-    { id: 30, text: "Penipuan dengan menyamar sebagai institusi resmi untuk mencuri data disebut...", options: { A: "Hacking.", B: "Phishing.", C: "Spamming.", D: "Blogging." }, answer: "B" },
-    { id: 31, text: "Payment Gateway memudahkan wirausaha dalam hal...", options: { A: "Pinjam uang.", B: "Menerima berbagai metode pembayaran online secara aman.", C: "Cetak uang.", D: "Hindari audit." }, answer: "B" },
-    { id: 32, text: "Proses meningkatkan kapasitas bisnis untuk tumbuh besar secara eksponensial disebut...", options: { A: "Start-up.", B: "Scaling Up.", C: "Closing.", D: "Downsizing." }, answer: "B" },
-    { id: 33, text: "Model Affiliate Marketing adalah...", options: { A: "Produk sendiri.", B: "Mempromosikan produk orang lain dan dapat komisi.", C: "Saham.", D: "Karyawan tetap." }, answer: "B" },
-    { id: 34, text: "Karakteristik Adaptabilitas penting bagi wirausaha karena...", options: { A: "Tren pasar berubah cepat.", B: "Meniru orang lain.", C: "Tidak perlu rencana.", D: "Disukai karyawan." }, answer: "A" },
-    { id: 35, text: "Dalam BMC, cara menjalin hubungan dan mempertahankan pelanggan disebut...", options: { A: "Logistik.", B: "Customer Relationships.", C: "Biaya.", D: "Mitra." }, answer: "B" },
-    { id: 36, text: "Strategi untuk menciptakan pasar baru yang belum terjamah pesaing adalah...", options: { A: "Red Ocean.", B: "Blue Ocean Strategy.", C: "Low Price Strategy.", D: "Acquisition." }, answer: "B" },
-    { id: 37, text: "Media sosial seperti Instagram sangat efektif untuk bisnis kategori...", options: { A: "B2B alat berat.", B: "Fashion, kuliner, dan gaya hidup.", C: "Bahan kimia.", D: "Surat tanah." }, answer: "B" },
-    { id: 38, text: "Membangun bisnis dengan modal sendiri yang minim disebut...", options: { A: "Bootstrap.", B: "Investor.", C: "Pinjaman.", D: "Bantuan." }, answer: "A" },
-    { id: 39, text: "Influencer Marketing memanfaatkan...", options: { A: "Iklan koran.", B: "Tokoh berpengaruh di media sosial.", C: "Spam email.", D: "Brosur." }, answer: "B" },
-    { id: 40, text: "Salah satu indikator ekonomi dari kewirausahaan digital adalah...", options: { A: "Pengangguran.", B: "Terbukanya lapangan kerja baru.", C: "Menurunnya daya beli.", D: "Pasar tradisional hilang." }, answer: "B" },
-    { id: 41, text: "Alat untuk melihat performa website kompetitor adalah...", options: { A: "MS Word.", B: "SimilarWeb atau Google Trends.", C: "Kalkulator.", D: "Photoshop." }, answer: "B" },
-    { id: 42, text: "Model menyewakan kamar atau barang yang kurang terpakai disebut...", options: { A: "Buying.", B: "Sharing Economy.", C: "Stok barang.", D: "Hotel." }, answer: "B" },
-    { id: 43, text: "Profil pelanggan ideal secara fiksi namun berbasis data disebut...", options: { A: "Daftar nama.", B: "Customer Persona.", C: "Syarat bank.", D: "Hiasan." }, answer: "B" },
-    { id: 44, text: "Contoh biaya variabel (Variable Cost) adalah...", options: { A: "Sewa domain.", B: "Gaji tetap.", C: "Biaya pengemasan/packing.", D: "Laptop." }, answer: "C" },
-    { id: 45, text: "Pivot dalam startup dilakukan ketika...", options: { A: "Bisnis untung.", B: "Produk tidak sesuai pasar/ganti strategi.", C: "Bosan.", D: "Liburan." }, answer: "B" },
-    { id: 46, text: "Undang-Undang di Indonesia yang mengatur transaksi digital adalah...", options: { A: "UU Agraria.", B: "UU ITE.", C: "UU Perkawinan.", D: "UU Lalu Lintas." }, answer: "B" },
-    { id: 47, text: "Keuntungan Cloud Computing bagi pemula adalah...", options: { A: "Beli server.", B: "Fleksibilitas biaya tanpa investasi infrastruktur besar.", C: "Data tidak aman.", D: "Ruang ber-AC." }, answer: "B" },
-    { id: 48, text: "Viral Loop bertujuan agar...", options: { A: "Pengguna mengajak pengguna baru secara otomatis.", B: "Virus.", C: "Penjualan berhenti.", D: "Mengurangi pengguna." }, answer: "A" },
-    { id: 49, text: "Pitch Deck kepada investor harus memuat...", options: { A: "Curhat.", B: "Masalah, Solusi, Model Bisnis, dan Tim.", C: "Novel.", D: "Video liburan." }, answer: "B" },
-    { id: 50, text: "Tujuan akhir mata kuliah Kewirausahaan Era Digital adalah...", options: { A: "Menjadi karyawan.", B: "Takut risiko.", C: "Mampu berpikir kreatif/inovatif untuk menciptakan nilai.", D: "Menghafal." }, answer: "C" }
 
-];
+        // =========================================================================
+        // 2. DATA SOAL PEMROGRAMAN BERBASIS PERANGKAT BERGERAK (STSI4303) - 50 SOAL
+        //    (Disusun langsung dari Modul 1 - Modul 9 MSIM4401)
+        // =========================================================================
+        const soalPPB = [
+            { id: 1, text: "Salah satu alasan utama Ionic digunakan untuk mengembangkan aplikasi mobile lintas platform (hybrid) adalah...", options: { A: "Hanya dapat berjalan di sistem operasi Windows Phone", B: "Memungkinkan pembangunan aplikasi menggunakan teknologi web standar (HTML, CSS, JS/TS) dengan tampilan menyerupai aplikasi native", C: "Tidak memerlukan browser atau WebView sama sekali saat dijalankan", D: "Hanya mendukung bahasa pemrograman Java dan Kotlin" }, answer: "B" },
+            { id: 2, text: "Untuk menginstal Ionic CLI secara global pada komputer menggunakan Node Package Manager, perintah yang dijalankan di terminal adalah...", options: { A: "npm install @ionic/cli", B: "npm install -g @ionic/cli", C: "ionic install -g cli", D: "npm run ionic-cli" }, answer: "B" },
+            { id: 3, text: "Template starter bawaan Ionic yang menyediakan proyek paling minimal dengan hanya satu halaman kosong untuk mulai membangun aplikasi dari nol adalah...", options: { A: "tabs", B: "sidemenu", C: "blank", D: "list" }, answer: "C" },
+            { id: 4, text: "Dalam struktur proyek Ionic berbasis Vue.js, direktori tempat menyimpan seluruh kode sumber aplikasi seperti komponen, halaman (views), router, dan layanan (services) adalah...", options: { A: "node_modules/", B: "public/", C: "src/", D: "dist/" }, answer: "C" },
+            { id: 5, text: "Pada TypeScript, tipe data yang digunakan untuk menyatakan bahwa suatu fungsi tidak pernah mengembalikan nilai (misalnya karena selalu melempar exception atau infinite loop) adalah...", options: { A: "void", B: "null", C: "never", D: "undefined" }, answer: "C" },
+            { id: 6, text: "Dalam TypeScript, tipe data khusus berupa array dengan jumlah elemen tetap dan tipe data pada setiap posisinya sudah ditentukan secara spesifik disebut...", options: { A: "Enum", B: "Tuple", C: "Union", D: "Interface" }, answer: "B" },
+            { id: 7, text: "Access modifier pada class TypeScript yang membatasi akses properti atau method agar hanya dapat diakses di dalam class itu sendiri dan class turunannya (subclass) adalah...", options: { A: "public", B: "private", C: "protected", D: "readonly" }, answer: "C" },
+            { id: 8, text: "Fitur pada TypeScript yang memungkinkan pembuatan komponen, fungsi, atau class yang dapat bekerja secara fleksibel dengan berbagai tipe data dengan tetap menjaga keamanan tipe (type safety) menggunakan parameter tipe seperti <T> adalah...", options: { A: "Namespace", B: "Generics", C: "Decorator", D: "Mixin" }, answer: "B" },
+            { id: 9, text: "Sintaks dasar Vue.js yang digunakan untuk menampilkan nilai variabel atau ekspresi JavaScript secara reaktif ke dalam teks template HTML adalah...", options: { A: "v-model", B: "Mustache syntax {{ }}", C: "v-show", D: "@click" }, answer: "B" },
+            { id: 10, text: "Perbedaan utama antara direktif v-if dan v-show pada Vue.js dalam merender elemen HTML adalah...", options: { A: "v-if selalu merender elemen ke DOM dan hanya mengubah CSS display, sedangkan v-show menghapus elemen dari DOM", B: "v-if benar-benar menambah atau menghapus elemen dari DOM, sedangkan v-show tetap merender elemen di DOM dan hanya mengatur properti CSS display", C: "v-show tidak dapat menerima ekspresi boolean", D: "Keduanya tidak memiliki perbedaan perilaku" }, answer: "B" },
+            { id: 11, text: "Properti pada Vue.js yang berfungsi menghitung nilai turunan berdasarkan data reaktif dan hasilnya akan di-cache sehingga hanya dihitung ulang ketika dependensi datanya berubah adalah...", options: { A: "methods", B: "computed", C: "watch", D: "props" }, answer: "B" },
+            { id: 12, text: "Mekanisme komunikasi antar-komponen di Vue.js di mana komponen anak (child) mengirimkan pemberitahuan event beserta data ke komponen induk (parent) dilakukan menggunakan...", options: { A: "props", B: "$emit", C: "computed", D: "slot" }, answer: "B" },
+            { id: 13, text: "Dalam struktur standar halaman Ionic Vue, komponen root pembungkus utama untuk setiap halaman yang dikelola oleh router adalah...", options: { A: "<ion-app>", B: "<ion-page>", C: "<ion-card>", D: "<ion-grid>" }, answer: "B" },
+            { id: 14, text: "Sistem tata letak grid pada Ionic membagi lebar layar menjadi maksimal berapa kolom secara default?", options: { A: "6 kolom", B: "8 kolom", C: "12 kolom", D: "16 kolom" }, answer: "C" },
+            { id: 15, text: "Untuk mengubah jumlah total kolom default pada sistem grid Ionic melalui CSS custom properties, variabel CSS yang diatur adalah...", options: { A: "--ion-grid-width", B: "--ion-grid-columns", C: "--ion-col-size", D: "--ion-row-columns" }, answer: "B" },
+            { id: 16, text: "Komponen Ionic yang berfungsi menampilkan notifikasi pesan singkat sementara di bagian atas, tengah, atau bawah layar tanpa mengganggu interaksi pengguna adalah...", options: { A: "Alert", B: "Modal", C: "Toast (toastController)", D: "Action Sheet" }, answer: "C" },
+            { id: 17, text: "Pada navigasi menggunakan komponen <ion-tabs>, elemen yang wajib disertakan di dalamnya untuk merender tampilan halaman dari tab yang sedang aktif adalah...", options: { A: "<ion-tab-bar>", B: "<ion-router-outlet>", C: "<ion-menu>", D: "<ion-nav>" }, answer: "B" },
+            { id: 18, text: "Agar komponen <ion-menu> dapat terhubung dengan area konten utama aplikasi, atribut yang harus dicocokkan antara <ion-menu> dan id pada <ion-router-outlet> atau <ion-page> adalah...", options: { A: "menu-id", B: "content-id", C: "target-id", D: "side-id" }, answer: "B" },
+            { id: 19, text: "Untuk menutup jendela dialog Modal yang sedang terbuka dan sekaligus mengirimkan data kembali ke komponen pemanggilnya di Ionic Vue, digunakan method...", options: { A: "modalController.close()", B: "modalController.dismiss()", C: "modalController.hide()", D: "modalController.destroy()" }, answer: "B" },
+            { id: 20, text: "Komponen gambar khusus di Ionic Vue yang mendukung lazy loading otomatis saat gambar mendekati area pandang layar (viewport) adalah...", options: { A: "<img>", B: "<ion-img>", C: "<ion-avatar>", D: "<ion-thumbnail>" }, answer: "B" },
+            { id: 21, text: "Untuk memberikan efek transparansi tembus pandang pada bilah judul atas halaman di Ionic saat konten digulir ke bawah, atribut yang ditambahkan pada tag <ion-header> adalah...", options: { A: "transparent=\"true\"", B: "translucent=\"true\"", C: "opacity=\"0.5\"", D: "floating=\"true\"" }, answer: "B" },
+            { id: 22, text: "Perbedaan utama antara createWebHistory dan createWebHashHistory pada konfigurasi Vue Router adalah...", options: { A: "createWebHistory menyertakan tanda pagar (#) pada URL, sedangkan createWebHashHistory tidak", B: "createWebHashHistory menggunakan karakter pagar (#) sebelum path rute sehingga tidak memerlukan konfigurasi khusus di sisi server", C: "createWebHistory hanya berjalan di aplikasi desktop", D: "createWebHashHistory tidak mendukung tombol kembali browser" }, answer: "B" },
+            { id: 23, text: "Atribut pada komponen <ion-back-button> yang menentukan rute tujuan cadangan apabila riwayat navigasi (history stack) kosong saat tombol kembali ditekan adalah...", options: { A: "fallback-url", B: "default-href", C: "redirect-to", D: "back-link" }, answer: "B" },
+            { id: 24, text: "Operator JavaScript/TypeScript (?) yang digunakan pada template atau ekspresi seperti user?.alamat?.kota untuk mencegah error saat mengakses properti dari objek yang bernilai null atau undefined adalah...", options: { A: "Nullish coalescing", B: "Optional chaining", C: "Ternary operator", D: "Spread operator" }, answer: "B" },
+            { id: 25, text: "Perintah Android Debug Bridge (ADB) yang digunakan untuk memeriksa daftar perangkat Android fisik maupun emulator yang terhubung ke komputer adalah...", options: { A: "adb list", B: "adb devices", C: "adb status", D: "adb connect-list" }, answer: "B" },
+            { id: 26, text: "Untuk memasang file paket aplikasi Android (.apk) secara langsung dari komputer ke perangkat atau emulator melalui command line, perintah yang digunakan adalah...", options: { A: "adb push namafile.apk", B: "adb install namafile.apk", C: "adb deploy namafile.apk", D: "gradle install namafile.apk" }, answer: "B" },
+            { id: 27, text: "Alat resmi pada Android SDK yang digunakan untuk menandatangani file APK (signing) sebelum aplikasi dapat diinstal atau dipublikasikan ke Google Play Store adalah...", options: { A: "adb", B: "apksigner", C: "avdmanager", D: "logcat" }, answer: "B" },
+            { id: 28, text: "File konfigurasi utama dalam proyek Android native yang mendefinisikan nama paket aplikasi, komponen aktivitas, serta daftar izin akses (permissions) seperti kamera dan internet adalah...", options: { A: "strings.xml", B: "build.gradle", C: "AndroidManifest.xml", D: "capacitor.config.json" }, answer: "C" },
+            { id: 29, text: "Alat pada Android Studio yang berfungsi untuk membuat, mengonfigurasi, dan mengelola perangkat virtual Android (emulator) beserta spesifikasi versi OS-nya adalah...", options: { A: "SDK Manager", B: "AVD Manager", C: "Gradle Daemon", D: "Layout Inspector" }, answer: "B" },
+            { id: 30, text: "Untuk memantau pesan log sistem, output console.log, maupun pesan error runtime dari aplikasi Android yang berjalan melalui command line, digunakan perintah...", options: { A: "adb logcat", B: "adb debug", C: "ionic logs", D: "gradle trace" }, answer: "A" },
+            { id: 31, text: "Dalam penggunaan basis data SQLite lokal pada aplikasi Ionic/Android, method yang digunakan untuk menjalankan perintah query SQL (seperti CREATE TABLE, INSERT, UPDATE, SELECT) adalah...", options: { A: "runQuery()", B: "executeSql()", C: "openDatabase()", D: "querySql()" }, answer: "B" },
+            { id: 32, text: "Properti pada objek hasil eksekusi perintah SQLite (seperti INSERT, UPDATE, atau DELETE) yang menunjukkan jumlah baris data yang terpengaruh oleh perintah tersebut adalah...", options: { A: "rows.length", B: "rowsAffected", C: "affectedCount", D: "insertId" }, answer: "B" },
+            { id: 33, text: "Untuk membaca nilai kolom tertentu dari hasil query SELECT pada SQLite jika variabel hasilnya adalah rsSelect pada indeks baris ke-i, sintaks yang tepat adalah...", options: { A: "rsSelect.rows.item(i).namaKolom", B: "rsSelect.row(i).namaKolom", C: "rsSelect.items[i].namaKolom", D: "rsSelect.getColumn(i, 'namaKolom')" }, answer: "A" },
+            { id: 34, text: "Apa yang akan terjadi apabila perintah SQL UPDATE dijalankan pada tabel SQLite tanpa menyertakan klausa WHERE?", options: { A: "Terjadi syntax error dan perintah dibatalkan", B: "Perintah diabaikan tanpa mengubah data apa pun", C: "Seluruh baris data di dalam tabel tersebut akan ikut ter-update", D: "Hanya baris pertama yang ter-update" }, answer: "C" },
+            { id: 35, text: "Perintah Heroku CLI yang digunakan untuk menjalankan dan menguji aplikasi backend Node.js/Express secara lokal di komputer pengembang adalah...", options: { A: "heroku run start", B: "heroku local web", C: "heroku test local", D: "heroku serve" }, answer: "B" },
+            { id: 36, text: "Pada framework Express.js, method yang digunakan untuk mendefinisikan rute endpoint yang menangani permintaan HTTP bertipe GET adalah...", options: { A: "app.fetch()", B: "app.get()", C: "app.request('GET')", D: "app.read()" }, answer: "B" },
+            { id: 37, text: "Untuk membaca nilai parameter dinamis pada URL rute Express.js (misalnya rute '/users/:id'), objek yang digunakan untuk menampung parameter tersebut adalah...", options: { A: "req.query", B: "req.params", C: "req.body", D: "req.headers" }, answer: "B" },
+            { id: 38, text: "File di dalam proyek Ionic yang berfungsi menyimpan definisi variabel warna tema utama aplikasi (seperti --ion-color-primary, contrast, shade, dan tint) adalah...", options: { A: "src/App.vue", B: "src/theme/variables.css", C: "public/index.html", D: "package.json" }, answer: "B" },
+            { id: 39, text: "Untuk menggambar grafik atau bentuk 2D pada elemen HTML5 <canvas> melalui JavaScript, langkah yang dilakukan setelah mengambil elemen dengan getElementById adalah memanggil method...", options: { A: "getCanvas()", B: "getContext('2d')", C: "draw2D()", D: "createContext()" }, answer: "B" },
+            { id: 40, text: "Lifecycle hook khusus milik Ionic Vue yang dijalankan setiap kali halaman akan memasuki tampilan layar dan menjadi aktif (cocok untuk memuat ulang data terbaru) adalah...", options: { A: "onMounted", B: "ionViewWillEnter", C: "onUnmounted", D: "beforeCreate" }, answer: "B" },
+            { id: 41, text: "Dalam pengaturan Splash Screen pada konfigurasi Capacitor, properti yang menentukan berapa lama layar pembuka (splash screen) ditampilkan dalam satuan milidetik adalah...", options: { A: "splashDuration", B: "launchShowDuration", C: "showDelay", D: "autoHideTime" }, answer: "B" },
+            { id: 42, text: "Standar format pertukaran data ringan berbasis teks yang dikembangkan dari notasi objek JavaScript dan distandardisasi oleh ECMA serta IETF adalah...", options: { A: "XML", B: "YAML", C: "JSON", D: "CSV" }, answer: "C" },
+            { id: 43, text: "Penulisan nilai tipe data boolean yang sah sesuai standar sintaks JSON adalah...", options: { A: "{\"aktif\": \"true\"}", B: "{\"aktif\": True}", C: "{\"aktif\": true}", D: "{\"aktif\": TRUE}" }, answer: "C" },
+            { id: 44, text: "Method bawaan JavaScript yang digunakan untuk mengonversi string berformat JSON yang diterima dari server RESTful API menjadi objek JavaScript agar propertinya dapat diakses adalah...", options: { A: "JSON.stringify()", B: "JSON.parse()", C: "JSON.toObject()", D: "JSON.decode()" }, answer: "B" },
+            { id: 45, text: "Fungsi dari pemanggilan JSON.stringify(objekData, null, 2) dalam JavaScript adalah...", options: { A: "Mengubah string JSON menjadi objek dengan 2 properti", B: "Mengonversi objek JavaScript menjadi string JSON yang diformat rapi dengan indentasi 2 spasi", C: "Menghapus properti bernilai null pada objek", D: "Memvalidasi skema JSON sebanyak 2 kali" }, answer: "B" },
+            { id: 46, text: "Pada konfigurasi Vue Router di Ionic, teknik pemuatan komponen halaman secara lazy-loading (hanya dimuat saat rute dikunjungi) ditulis menggunakan sintaks...", options: { A: "component: NamaKomponen", B: "component: () => import('@/views/NamaHalaman.vue')", C: "component: require('NamaHalaman.vue')", D: "load: '@/views/NamaHalaman.vue'" }, answer: "B" },
+            { id: 47, text: "Dalam pengelolaan state terpusat menggunakan Vuex, fungsi khusus yang bertanggung jawab mengubah nilai state secara sinkron di dalam store disebut...", options: { A: "Getters", B: "Mutations", C: "Actions", D: "Modules" }, answer: "B" },
+            { id: 48, text: "Saat menggunakan plugin Capacitor Camera dengan method getPhoto(), apabila opsi resultType diatur ke CameraResultType.DataUrl, maka hasil foto yang dikembalikan berupa...", options: { A: "Path file lokal di penyimpanan perangkat", B: "String gambar terenkode Base64 (Data URL)", C: "Objek Blob biner", D: "URL publik dari internet" }, answer: "B" },
+            { id: 49, text: "Dalam template Vue.js, atribut khusus yang dipasang pada elemen HTML atau komponen agar dapat direferensikan dan diakses langsung pada DOM melalui JavaScript adalah...", options: { A: "key", B: "ref", C: "slot", D: "v-bind" }, answer: "B" },
+            { id: 50, text: "Urutan perintah CLI Capacitor yang tepat untuk menambahkan platform Android ke proyek Ionic untuk pertama kali dan menyalin hasil build web serta konfigurasi plugin ke proyek native Android adalah...", options: { A: "ionic build android kemudian ionic run", B: "ionic cap add android kemudian ionic cap sync", C: "ionic cordova build android kemudian ionic sync", D: "npx cap init kemudian adb install" }, answer: "B" },
+            {
+    id: 51,
+    text: "Saat mengompilasi kode TypeScript yang menggunakan perulangan `for...of`, kompiler `tsc` secara default akan menolak sintaksis tersebut jika tidak diberi flag tambahan karena target bawaannya adalah ES3. Flag yang harus ditambahkan pada perintah `tsc` adalah...",
+    options: {
+      A: "--target es6",
+      B: "--strict false",
+      C: "--allowJs true",
+      D: "--module commonjs"
+    },
+    answer: "A"
+  },
+  {
+    id: 52,
+    text: "Perbedaan mendasar antara deklarasi variabel menggunakan kata kunci `let` dibandingkan `var` dalam bahasa TypeScript terletak pada cakupan ruang lingkupnya, yaitu...",
+    options: {
+      A: "`let` bersifat global meskipun dideklarasikan di dalam fungsi, sedangkan `var` hanya lokal",
+      B: "`let` memiliki cakupan tingkat blok (block scope), sedangkan `var` memiliki cakupan tingkat fungsi atau global",
+      C: "`let` tidak dapat diubah nilainya setelah inisialisasi, sedangkan `var` dapat diubah",
+      D: "`let` hanya dapat menyimpan tipe data primitif, sedangkan `var` dapat menyimpan objek"
+    },
+    answer: "B"
+  },
+  {
+    id: 53,
+    text: "Dalam sistem tipe TypeScript, tipe kembalian fungsi `never` berbeda dengan `void` karena tipe `never` digunakan untuk fungsi yang...",
+    options: {
+      A: "Mengembalikan nilai `undefined` atau `null` secara eksplisit setelah selesai dieksekusi",
+      B: "Bersifat asinkron dan mengembalikan objek `Promise` kosong",
+      C: "Tidak pernah mencapai titik akhir eksekusi secara normal, seperti selalu melempar galat (throw error) atau berjalan dalam perulangan tak terbatas",
+      D: "Menerima parameter bertipe `any` tanpa pemeriksaan tipe data"
+    },
+    answer: "C"
+  },
+  {
+    id: 54,
+    text: "Pada pendefinisian fungsi atau kelas Generic di TypeScript seperti `function cetakData<T extends Person>(obj: T)`, kata kunci `extends` berfungsi untuk...",
+    options: {
+      A: "Membuat salinan kelas baru yang mewarisi seluruh metode milik tipe `T`",
+      B: "Membatasi tipe parameter `T` agar hanya menerima tipe data yang mewarisi atau memiliki struktur properti sesuai antarmuka/kelas `Person`",
+      C: "Mengubah tipe data `Person` menjadi tipe primitif secara otomatis saat runtime",
+      D: "Menonaktifkan pemeriksaan tipe statis pada parameter `obj`"
+    },
+    answer: "B"
+  },
+  {
+    id: 55,
+    text: "Pada pengembangan RESTful API backend menggunakan Express dan TypeScript di Modul Praktikum, paket `concurrently` dan `nodemon` digunakan bersama-sama pada skrip `package.json` untuk...",
+    options: {
+      A: "Menggabungkan seluruh berkas TypeScript menjadi satu berkas bundel `.min.js` untuk produksi",
+      B: "Menjalankan proses kompilasi TypeScript mode pantau (`tsc -w`) dan me-restart server Node.js secara otomatis setiap kali terjadi perubahan kode sumber",
+      C: "Melakukan pengujian beban (stress test) pada endpoint API secara paralel",
+      D: "Mengonversi skema database SQLite menjadi tabel MySQL secara otomatis"
+    },
+    answer: "B"
+  },
+  {
+    id: 56,
+    text: "Pada berkas konfigurasi `tsconfig.json`, fungsi dari pasangan properti `\"rootDir\": \"./src\"` dan `\"outDir\": \"./build\"` adalah...",
+    options: {
+      A: "Menentukan direktori asal berkas sumber `.ts` dan direktori tujuan penyimpanan hasil kompilasi berkas `.js`",
+      B: "Menentukan lokasi penyimpanan paket `node_modules` dan berkas `package-lock.json`",
+      C: "Mengatur rute URL dasar aplikasi web dan direktori aset gambar statis",
+      D: "Membatasi direktori yang diabaikan oleh Git saat melakukan commit"
+    },
+    answer: "A"
+  },
+  {
+    id: 57,
+    text: "Pada elemen formulir `<input>` di Vue, event `@change` berbeda dengan `@input` karena event `@change` baru akan dipicu ketika...",
+    options: {
+      A: "Setiap satu karakter diketikkan atau dihapus oleh pengguna di dalam kolom input",
+      B: "Nilai elemen telah berubah dan elemen tersebut kehilangan fokus (blur), misalnya saat pengguna menekan tombol Tab atau mengklik area luar",
+      C: "Kursor mouse diarahkan (hover) ke atas kolom input tersebut",
+      D: "Komponen Vue pertama kali dimuat ke dalam DOM pada siklus `mounted()`"
+    },
+    answer: "B"
+  },
+  {
+    id: 58,
+    text: "Perhatikan potongan template Vue berikut: `<button @click=\"satu(), dua()\">Klik</button>`. Perilaku eksekusi yang terjadi saat tombol tersebut diklik adalah...",
+    options: {
+      A: "Terjadi galat sintaksis karena Vue hanya mengizinkan satu metode per atribut event",
+      B: "Hanya metode `dua()` yang dijalankan karena menimpa metode pertama",
+      C: "Kedua metode dijalankan secara berurutan dimulai dari `satu()` kemudian diikuti oleh `dua()`",
+      D: "Kedua metode dijalankan secara acak bergantung pada kecepatan CPU"
+    },
+    answer: "C"
+  },
+  {
+    id: 59,
+    text: "Penambahan event modifier `.prevent` pada direktif `@submit.prevent=\"prosesForm\"` di dalam template Vue bertujuan untuk...",
+    options: {
+      A: "Mencegah metode `prosesForm` dijalankan lebih dari satu kali selama sesi aplikasi",
+      B: "Menghentikan perambatan event (event bubbling) ke elemen induk di atasnya",
+      C: "Memanggil `event.preventDefault()` secara otomatis agar halaman peramban tidak melakukan muat ulang (reload) saat formulir dikirim",
+      D: "Menunda eksekusi metode `prosesForm` hingga pengguna menekan tombol Esc"
+    },
+    answer: "C"
+  },
+  {
+    id: 60,
+    text: "Tujuan utama penambahan atribut `scoped` pada tag `<style scoped>` di dalam Single File Component (`.vue`) adalah...",
+    options: {
+      A: "Memaksa aturan CSS di dalamnya berlaku secara global ke seluruh komponen anak",
+      B: "Membatasi cakupan aturan CSS agar hanya diterapkan pada elemen-elemen di dalam komponen tersebut saja tanpa memengaruhi komponen lain",
+      C: "Mengompresi kode CSS secara otomatis saat aplikasi dijalankan dalam mode pengembangan",
+      D: "Mengaktifkan dukungan variabel CSS khusus tema Ionic di dalam komponen"
+    },
+    answer: "B"
+  },
+  {
+    id: 61,
+    text: "Secara bawaan, port server pengembangan lokal yang digunakan saat menjalankan perintah `npm run serve` (Vue CLI), `ionic serve`, dan `ionic serve --lab` secara berturut-turut adalah...",
+    options: {
+      A: "3000, 8000, dan 8080",
+      B: "8080, 8100, dan 8200",
+      C: "8100, 8080, dan 4200",
+      D: "5000, 8100, dan 9000"
+    },
+    answer: "B"
+  },
+  {
+    id: 62,
+    text: "Ketika mengembangkan proyek Ionic berbasis framework Vue, perintah CLI `ionic generate` tidak dapat digunakan untuk membuat halaman atau komponen baru karena...",
+    options: {
+      A: "Fitur `ionic generate` pada Ionic CLI hanya tersedia untuk proyek berbasis Angular",
+      B: "Proyek Vue wajib menggunakan perintah `npm install page` untuk menambah halaman",
+      C: "Ionic-Vue tidak mendukung sistem routing multi-halaman",
+      D: "Perintah `ionic generate` hanya dapat dijalankan setelah aplikasi dikompilasi menjadi APK"
+    },
+    answer: "A"
+  },
+  {
+    id: 63,
+    text: "Dalam struktur hierarki aplikasi Ionic-Vue, aturan yang harus dipatuhi terkait komponen `<ion-app>` dan `<ion-router-outlet>` adalah...",
+    options: {
+      A: "Setiap file halaman di dalam folder `src/views` wajib dibungkus dengan `<ion-app>`",
+      B: "Komponen `<ion-app>` dan `<ion-router-outlet>` masing-masing hanya boleh didefinisikan satu kali pada komponen akar aplikasi",
+      C: "`<ion-router-outlet>` harus diletakkan di luar tag `<ion-app>` agar transisi halaman berjalan",
+      D: "`<ion-app>` hanya digunakan jika aplikasi memakai starter `tabs`"
+    },
+    answer: "B"
+  },
+  {
+    id: 64,
+    text: "Untuk menangani galat (error) yang tidak tertangkap secara terpusat di seluruh komponen pada aplikasi Vue 3 / Ionic-Vue, pengembang dapat mendefinisikan fungsi penangan pada properti...",
+    options: {
+      A: "app.config.errorHandler",
+      B: "router.onErrorCatch",
+      C: "IonicVue.globalCatch",
+      D: "window.vueErrorListener"
+    },
+    answer: "A"
+  },
+  {
+    id: 65,
+    text: "Agar berkas JavaScript biasa (`.js`) dapat diimpor dan ikut dikompilasi dalam proyek Ionic-Vue berbasis TypeScript tanpa terhambat pemeriksaan tipe yang terlalu ketat, pengaturan yang diubah pada `tsconfig.json` adalah...",
+    options: {
+      A: "\"allowJs\": true dan \"strict\": false",
+      B: "\"noEmit\": true dan \"isolatedModules\": true",
+      C: "\"skipLibCheck\": false dan \"checkJs\": true",
+      D: "\"declaration\": true dan \"removeComments\": true"
+    },
+    answer: "A"
+  },
+  {
+    id: 66,
+    text: "Dalam arsitektur aplikasi Ionic-Vue yang terhubung ke layanan RESTful API menggunakan `axios`, praktik pemisahan kode yang diterapkan pada modul praktikum adalah meletakkan kelas pemanggil endpoint HTTP ke dalam direktori...",
+    options: {
+      A: "src/theme",
+      B: "src/services",
+      C: "public/assets",
+      D: "tests/unit"
+    },
+    answer: "B"
+  },
+  {
+    id: 67,
+    text: "Pada komponen `App.vue` yang menggunakan tata letak menu samping, fungsi atribut `content-id=\"main-content\"` pada `<ion-split-pane>` dan `<ion-menu>` adalah...",
+    options: {
+      A: "Mengatur warna latar belakang menu samping sesuai tema sistem operasi",
+      B: "Menghubungkan komponen menu samping dengan komponen `<ion-router-outlet id=\"main-content\">` sebagai area konten utama yang akan ditampilkan",
+      C: "Menyembunyikan tombol menu hamburger secara permanen di perangkat Android",
+      D: "Menentukan ukuran lebar maksimum daftar item di dalam `<ion-list>`"
+    },
+    answer: "B"
+  },
+  {
+    id: 68,
+    text: "Perintah Ionic CLI yang tepat untuk membuat kerangka proyek baru bernama `myCatApp` berbasis Vue dengan tata letak menu samping (sidemenu) adalah...",
+    options: {
+      A: "ionic start myCatApp sidemenu --type=vue",
+      B: "ionic new myCatApp --template=sidemenu --vue",
+      C: "vue create myCatApp --preset=ionic-sidemenu",
+      D: "ionic init myCatApp blank --framework=vue"
+    },
+    answer: "A"
+  },
+  {
+    id: 69,
+    text: "Susunan komponen Ionic yang benar untuk membangun tata letak grid responsif yang menampilkan daftar kartu atau gambar secara berulang menggunakan `v-for` adalah...",
+    options: {
+      A: "`<ion-row>` membungkus `<ion-grid>`, dan `<ion-col>` berada di luar `<ion-grid>`",
+      B: "`<ion-grid>` membungkus `<ion-row>`, dan `<ion-col v-for=\"...\">` berada di dalam `<ion-row>`",
+      C: "`<ion-col>` membungkus `<ion-row>`, dan `<ion-grid>` berada di bagian paling dalam",
+      D: "`<ion-list>` membungkus `<ion-grid>`, tanpa memerlukan `<ion-row>` maupun `<ion-col>`"
+    },
+    answer: "B"
+  },
+  {
+    id: 70,
+    text: "Untuk mengubah warna dasar latar belakang aplikasi (`--ion-background-color`) beserta gradasi warna bertahap (`--ion-color-step-50` hingga `--ion-color-step-950`) secara global di Ionic, kode CSS tersebut ditempatkan pada berkas...",
+    options: {
+      A: "src/router/index.ts",
+      B: "src/theme/variables.css",
+      C: "capacitor.config.json",
+      D: "src/shims-vue.d.ts"
+    },
+    answer: "B"
+  },
+  {
+    id: 71,
+    text: "Untuk menampilkan kotak dialog peringatan atau konfirmasi dengan tombol aksi (seperti 'Ya' dan 'Tidak') secara terprogram di Ionic-Vue, objek pengendali yang diimpor dari `@ionic/vue` adalah...",
+    options: {
+      A: "modalController",
+      B: "alertController",
+      C: "toastController",
+      D: "loadingController"
+    },
+    answer: "B"
+  },
+  {
+    id: 72,
+    text: "Setelah memasang paket `axios` dan `vue-axios`, kedua pustaka tersebut didaftarkan secara global pada berkas `src/main.ts` agar dapat diakses melalui `this.axios` di komponen dengan perintah...",
+    options: {
+      A: "app.use(VueAxios, axios)",
+      B: "app.component('axios', VueAxios)",
+      C: "VueAxios.register(app, axios)",
+      D: "app.provide('http', axios)"
+    },
+    answer: "A"
+  },
+  {
+    id: 73,
+    text: "Jika sebuah rute didefinisikan sebagai `{ path: '/user/:id', component: ViewUser }`, cara yang digunakan di dalam komponen `ViewUser.vue` untuk membaca nilai parameter `id` dari URL adalah...",
+    options: {
+      A: "useRoute().params.id",
+      B: "useRouter().query.id",
+      C: "this.$store.state.id",
+      D: "window.location.hash.id"
+    },
+    answer: "A"
+  },
+  {
+    id: 74,
+    text: "Pada implementasi fitur tarik-untuk-menyegarkan menggunakan `<ion-refresher slot=\"fixed\" @ionRefresh=\"refresh($event)\">`, pernyataan yang harus dipanggil di dalam metode `refresh(ev)` agar indikator animasi muat ulang berhenti berputar adalah...",
+    options: {
+      A: "ev.target.close()",
+      B: "ev.detail.complete()",
+      C: "ev.preventDefault()",
+      D: "this.$forceUpdate()"
+    },
+    answer: "B"
+  },
+  {
+    id: 75,
+    text: "Pada manajemen state terpusat menggunakan Vuex, cara yang benar untuk mengubah nilai state login dari dalam metode komponen Vue adalah dengan memanggil fungsi mutasi melalui...",
+    options: {
+      A: "this.$store.state.ubahKeLogin(payload)",
+      B: "this.$store.commit('ubahKeLogin', payload)",
+      C: "this.$store.push('ubahKeLogin', payload)",
+      D: "this.$router.commit('ubahKeLogin', payload)"
+    },
+    answer: "B"
+  },
+  {
+    id: 76,
+    text: "Dalam proyek Ionic-Vue yang menggunakan Vuex dan TypeScript, berkas `src/shims-vuex.d.ts` wajib dibuat dengan mendeklarasikan `$store: Store` pada modul `@vue/runtime-core` agar...",
+    options: {
+      A: "Data state di dalam Vuex tersimpan secara permanen ke dalam database SQLite",
+      B: "Kompiler TypeScript mengenali properti `this.$store` di dalam komponen Vue tanpa menimbulkan galat tipe",
+      C: "Mutasi Vuex dapat dijalankan secara asinkron tanpa memerlukan *actions*",
+      D: "Aplikasi dapat mengakses plugin kamera Capacitor dari dalam berkas `store/index.ts`"
+    },
+    answer: "B"
+  },
+  {
+    id: 77,
+    text: "Pada akses basis data lokal SQLite menggunakan `@ionic-native/sqlite`, metode pada objek `SQLiteObject` yang digunakan untuk mengeksekusi beberapa perintah SQL sekaligus (seperti `DROP TABLE`, `CREATE TABLE`, dan `INSERT`) dalam satu rangkaian adalah...",
+    options: {
+      A: "db.sqlBatch([...])",
+      B: "db.multiQuery([...])",
+      C: "db.runAllSql([...])",
+      D: "db.prepareBatch([...])"
+    },
+    answer: "A"
+  },
+  {
+    id: 78,
+    text: "Penambahan kode `defineCustomElements(window)` yang diimpor dari `@ionic/pwa-elements/loader` pada berkas `src/main.ts` berfungsi untuk...",
+    options: {
+      A: "Mengaktifkan layanan GPS latar belakang secara otomatis saat aplikasi dibuka",
+      B: "Memuat komponen antarmuka berbasis web untuk plugin Capacitor (seperti modal kamera) agar tetap dapat berjalan saat diuji di peramban",
+      C: "Mengonversi komponen Vue menjadi Web Components standar HTML5 sebelum dibuild ke APK",
+      D: "Mempercepat proses pembacaan tabel SQLite pada perangkat Android"
+    },
+    answer: "B"
+  },
+  {
+    id: 79,
+    text: "Pada Aktivitas 14, setelah `Camera.getPhoto()` mengembalikan `image.dataUrl`, kode sumber mengisi gambar ke tampilan menggunakan `this.$refs.gambar.src = image.dataUrl` alih-alih mengikat `:src` ke satu variabel state tunggal. Alasan teknis di balik pendekatan ini adalah...",
+    options: {
+      A: "Komponen `<img>` standar HTML tidak mendukung atribut binding `:src` di Vue 3",
+      B: "Agar ketika pengguna mengambil foto berikutnya untuk item daftar baru, gambar pada item-item foto sebelumnya tidak ikut berubah tertimpa foto terbaru",
+      C: "Format `CameraResultType.DataUrl` hanya dapat dibaca melalui manipulasi DOM `$refs`",
+      D: "Untuk menghemat penggunaan memori RAM karena `$refs` otomatis menghapus data gambar lama"
+    },
+    answer: "B"
+  },
+  {
+    id: 80,
+    text: "Setelah kode sumber aplikasi Ionic-Vue selesai dan platform Android sudah ditambahkan (`ionic cap add android`), urutan perintah yang benar untuk menyinkronkan kode web dan mengompilasi berkas `app-debug.apk` adalah...",
+    options: {
+      A: "`ionic cap sync`, lalu masuk ke direktori `android` (`cd android`) dan jalankan `gradle assembleDebug`",
+      B: "`gradle assembleDebug` di direktori root, lalu jalankan `ionic cap sync android`",
+      C: "`adb install app-debug.apk`, lalu jalankan `ionic build --prod`",
+      D: "`ionic serve --lab`, lalu jalankan `npm run test:e2e`"
+    },
+    answer: "A"
+  }
+        ];
 
+        // =========================================================================
+        // 3. DATA SOAL ADMINISTRASI SERVER (STSI4302) - 50 SOAL
+        // =========================================================================
+        const soalAdminServer = [
+            { id: 1, text: "Tugas utama seorang administrator server dalam mengelola infrastruktur teknologi informasi organisasi adalah...", options: { A: "Merancang antarmuka pengguna aplikasi mobile", B: "Memastikan ketersediaan, keamanan, keandalan, dan kinerja optimal layanan server secara berkelanjutan", C: "Membuat konten pemasaran media sosial", D: "Menulis dokumen kontrak hukum perusahaan" }, answer: "B" },
+            { id: 2, text: "Sistem operasi server berbasis open-source yang paling luas digunakan pada lingkungan server internet karena stabilitas, keamanan, dan efisiensi sumber dayanya adalah...", options: { A: "Windows ME", B: "Linux (seperti Ubuntu Server, Debian, RHEL)", C: "macOS Home", D: "MS-DOS" }, answer: "B" },
+            { id: 3, text: "Pada struktur sistem berkas (filesystem) standar Linux (FHS), direktori yang berfungsi menyimpan seluruh file konfigurasi sistem dan layanan server (seperti jaringan, SSH, dan web server) adalah...", options: { A: "/bin", B: "/etc", C: "/var", D: "/tmp" }, answer: "B" },
+            { id: 4, text: "Direktori pada sistem Linux yang secara khusus digunakan untuk menyimpan data yang berubah secara dinamis selama sistem berjalan, seperti file log sistem (/var/log) dan spool antrean, adalah...", options: { A: "/usr", B: "/boot", C: "/var", D: "/opt" }, answer: "C" },
+            { id: 5, text: "Perintah pada terminal Linux yang digunakan untuk mengubah hak akses (permissions) suatu file atau direktori adalah...", options: { A: "chown", B: "chmod", C: "chgrp", D: "passwd" }, answer: "B" },
+            { id: 6, text: "Jika sebuah file di Linux diberi hak akses dengan perintah chmod 750 laporan.txt, arti dari angka izin tersebut adalah...", options: { A: "Owner memiliki akses rwx, Group memiliki r-x, dan Others tidak memiliki akses sama sekali (---)", B: "Semua pengguna memiliki akses penuh rwx", C: "Owner hanya bisa membaca, Group bisa menulis", D: "File hanya dapat dieksekusi oleh root" }, answer: "A" },
+            { id: 7, text: "Perintah Linux yang berfungsi mengubah kepemilikan user dan group dari sebuah file atau direktori adalah...", options: { A: "chmod", B: "chown", C: "usermod", D: "ls -la" }, answer: "B" },
+            { id: 8, text: "Pada sistem Linux modern yang menggunakan systemd, perintah untuk memulai (menjalankan) layanan web server Nginx secara langsung adalah...", options: { A: "systemctl enable nginx", B: "systemctl start nginx", C: "systemctl status nginx", D: "service nginx reload-all" }, answer: "B" },
+            { id: 9, text: "Sedangkan perintah systemctl enable nginx bertujuan untuk...", options: { A: "Menghentikan layanan Nginx sementara", B: "Mengatur agar layanan Nginx otomatis berjalan setiap kali server melakukan booting", C: "Menghapus paket Nginx dari sistem", D: "Memeriksa kesalahan sintaks konfigurasi" }, answer: "B" },
+            { id: 10, text: "Protokol jaringan yang bekerja pada port default TCP 22 dan menyediakan saluran komunikasi terenkripsi untuk administrasi jarak jauh (remote login) ke server Linux adalah...", options: { A: "Telnet", B: "FTP", C: "SSH (Secure Shell)", D: "HTTP" }, answer: "C" },
+            { id: 11, text: "Praktik pengamanan (hardening) layanan SSH yang sangat dianjurkan pada server produksi adalah...", options: { A: "Mengizinkan login langsung menggunakan akun root tanpa password", B: "Menonaktifkan login langsung root (PermitRootLogin no) dan menggunakan autentikasi berbasis SSH Key Pair", C: "Mengganti SSH dengan protokol Telnet agar lebih cepat", D: "Membuka akses port 22 untuk seluruh alamat IP publik tanpa pembatasan" }, answer: "B" },
+            { id: 12, text: "Layanan jaringan yang bertugas secara otomatis mengalokasikan alamat IP, subnet mask, default gateway, dan alamat server DNS kepada perangkat klien dalam jaringan adalah...", options: { A: "DNS Server", B: "DHCP Server", C: "Proxy Server", D: "NTP Server" }, answer: "B" },
+            { id: 13, text: "Dalam proses perolehan alamat IP dari DHCP Server oleh klien, urutan empat tahapan pesan yang dikenal dengan istilah DORA adalah...", options: { A: "Discover – Offer – Request – Acknowledge", B: "Direct – Open – Reply – Accept", C: "Detect – Obtain – Route – Assign", D: "Download – Offer – Reset – Acknowledge" }, answer: "A" },
+            { id: 14, text: "Layanan jaringan yang berfungsi menerjemahkan nama domain yang mudah diingat manusia (seperti www.ut.ac.id) menjadi alamat IP numerik yang dipahami perangkat jaringan adalah...", options: { A: "DHCP", B: "DNS (Domain Name System)", C: "SNMP", D: "LDAP" }, answer: "B" },
+            { id: 15, text: "Jenis catatan (resource record) pada zona DNS yang memetakan sebuah nama host atau domain langsung ke alamat IPv4 32-bit adalah...", options: { A: "AAAA Record", B: "A Record", C: "MX Record", D: "PTR Record" }, answer: "B" },
+            { id: 16, text: "Record DNS yang berfungsi menentukan server email mana yang bertanggung jawab menerima surat elektronik untuk suatu nama domain adalah...", options: { A: "CNAME Record", B: "NS Record", C: "MX (Mail Exchanger) Record", D: "TXT Record" }, answer: "C" },
+            { id: 17, text: "Perangkat lunak DNS server open-source yang paling populer digunakan pada sistem operasi Linux/Unix adalah...", options: { A: "Postfix", B: "BIND (Berkeley Internet Name Domain)", C: "Samba", D: "Squid" }, answer: "B" },
+            { id: 18, text: "Port standar yang digunakan oleh layanan HTTP dan HTTPS pada Web Server secara berturut-turut adalah...", options: { A: "Port 21 dan Port 22", B: "Port 80 dan Port 443", C: "Port 25 dan Port 110", D: "Port 53 dan Port 67" }, answer: "B" },
+            { id: 19, text: "Fitur pada web server (seperti Apache dan Nginx) yang memungkinkan satu mesin server fisik dengan satu alamat IP menampung dan melayani banyak nama domain website yang berbeda sekaligus adalah...", options: { A: "Port Forwarding", B: "Virtual Host / Server Block", C: "RAID Mirroring", D: "NAT Masquerade" }, answer: "B" },
+            { id: 20, text: "Peran Reverse Proxy (seperti Nginx di depan server aplikasi backend) dalam arsitektur server modern adalah...", options: { A: "Menyembunyikan identitas klien saat mengakses internet luar", B: "Menerima permintaan dari klien eksternal, meneruskannya ke server backend internal, serta dapat melakukan load balancing dan terminasi SSL", C: "Menggantikan fungsi BIOS pada motherboard server", D: "Menghapus seluruh cache browser pengguna" }, answer: "B" },
+            { id: 21, text: "Sertifikat digital SSL/TLS pada web server berfungsi untuk...", options: { A: "Mempercepat kapasitas harddisk server", B: "Menyediakan enkripsi komunikasi data antara browser klien dan server serta memverifikasi identitas domain", C: "Menggantikan alamat IP dengan MAC Address", D: "Memblokir seluruh trafik HTTP masuk" }, answer: "B" },
+            { id: 22, text: "Dalam sistem layanan surat elektronik (Mail Server), protokol yang digunakan untuk mengirimkan dan meneruskan email antar-server mail adalah...", options: { A: "POP3", B: "IMAP", C: "SMTP (Simple Mail Transfer Protocol)", D: "SNMP" }, answer: "C" },
+            { id: 23, text: "Perbedaan utama antara protokol IMAP dan POP3 saat klien mengambil email dari mail server adalah...", options: { A: "IMAP menyinkronkan folder dan menyimpan salinan email di server sehingga dapat diakses dari banyak perangkat, sedangkan POP3 umumnya mengunduh email ke perangkat lokal dan menghapusnya dari server", B: "POP3 menggunakan enkripsi otomatis sedangkan IMAP tidak", C: "IMAP hanya berfungsi untuk mengirim email keluar", D: "POP3 tidak memerlukan autentikasi username dan password" }, answer: "A" },
+            { id: 24, text: "Layanan perangkat lunak open-source pada Linux yang mengimplementasikan protokol SMB/CIFS sehingga server Linux dapat berbagi file dan printer dengan klien Windows secara mulus adalah...", options: { A: "NFS", B: "Samba", C: "OpenLDAP", D: "Docker" }, answer: "B" },
+            { id: 25, text: "Protokol berbagi berkas jaringan standar yang dirancang khusus untuk lingkungan sistem operasi Unix dan Linux agar direktori jarak jauh dapat di-mount seolah-olah direktori lokal adalah...", options: { A: "FTP", B: "NFS (Network File System)", C: "SMTP", D: "Telnet" }, answer: "B" },
+            { id: 26, text: "Teknologi penyimpanan yang menggabungkan beberapa disk fisik menjadi satu unit logis untuk meningkatkan keandalan data (redundansi) dan/atau kecepatan baca-tulis disebut...", options: { A: "LVM", B: "RAID (Redundant Array of Independent Disks)", C: "SAN", D: "Swap Partition" }, answer: "B" },
+            { id: 27, text: "Konfigurasi RAID yang menduplikasi (mirroring) data secara identik ke dua buah harddisk sehingga jika satu disk rusak sistem tetap berjalan normal tanpa kehilangan data adalah...", options: { A: "RAID 0", B: "RAID 1", C: "RAID 5", D: "JBOD" }, answer: "B" },
+            { id: 28, text: "Kelemahan utama dari konfigurasi RAID 0 (Striping) apabila digunakan pada server produksi adalah...", options: { A: "Kecepatan baca-tulis paling lambat", B: "Tidak memiliki toleransi kesalahan (redundansi) sama sekali sehingga kerusakan satu disk menyebabkan hilangnya seluruh data", C: "Membutuhkan minimal 5 buah harddisk", D: "Kapasitas penyimpanan berkurang 75%" }, answer: "B" },
+            { id: 29, text: "Fitur pengelolaan penyimpanan pada Linux yang memungkinkan administrator mengubah ukuran partisi (volume logis) secara fleksibel dan menambahkan disk baru tanpa harus mempartisi ulang dari awal adalah...", options: { A: "BIOS", B: "LVM (Logical Volume Manager)", C: "GRUB", D: "fstab" }, answer: "B" },
+            { id: 30, text: "File konfigurasi pada sistem Linux yang berisi daftar partisi dan filesystem yang akan di-mount secara otomatis saat sistem booting adalah...", options: { A: "/etc/hosts", B: "/etc/fstab", C: "/etc/resolv.conf", D: "/etc/passwd" }, answer: "B" },
+            { id: 31, text: "Strategi pencadangan data (backup) yang hanya menyalin file-file yang berubah atau baru ditambahkan sejak waktu backup penuh (full backup) terakhir dilakukan disebut...", options: { A: "Full Backup", B: "Differential Backup", C: "Cold Backup", D: "Mirroring" }, answer: "B" },
+            { id: 32, text: "Strategi backup yang hanya menyalin perubahan data sejak backup terakhir jenis apa pun (baik full maupun incremental sebelumnya) sehingga proses backup sangat cepat dan hemat ruang penyimpanan adalah...", options: { A: "Full Backup", B: "Incremental Backup", C: "Snapshot Penuh", D: "Replication" }, answer: "B" },
+            { id: 33, text: "Untuk menjadwalkan eksekusi skrip pemeliharaan atau backup server secara otomatis pada waktu tertentu di sistem Linux, layanan yang digunakan adalah...", options: { A: "systemd-journald", B: "cron (crontab)", C: "netplan", D: "ufw" }, answer: "B" },
+            { id: 34, text: "Pada entri crontab dengan format '0 2 * * * /usr/local/bin/backup.sh', kapan skrip backup.sh akan dijalankan oleh server?", options: { A: "Setiap 2 menit sekali", B: "Setiap hari pada pukul 02.00 dini hari", C: "Setiap tanggal 2 setiap bulan", D: "Setiap hari Senin pukul 00.02" }, answer: "B" },
+            { id: 35, text: "Perintah Linux yang digunakan untuk memantau proses yang sedang berjalan, penggunaan CPU, serta pemakaian memori RAM secara real-time dan interaktif adalah...", options: { A: "df -h", B: "top atau htop", C: "uname -a", D: "ifconfig" }, answer: "B" },
+            { id: 36, text: "Untuk memeriksa sisa kapasitas ruang penyimpanan pada seluruh partisi disk yang terpasang dalam format satuan yang mudah dibaca manusia (GB/MB), perintah yang digunakan adalah...", options: { A: "free -m", B: "df -h", C: "ps aux", D: "netstat -tuln" }, answer: "B" },
+            { id: 37, text: "Perintah pada server Linux modern untuk melihat daftar port jaringan yang sedang dalam status mendengarkan (listening) beserta proses layanan yang menggunakannya adalah...", options: { A: "ss -tulnp", B: "lsblk", C: "dmesg", D: "traceroute" }, answer: "A" },
+            { id: 38, text: "Firewall bawaan pada distribusi Ubuntu Server yang menyediakan antarmuka perintah sederhana untuk mengelola aturan penyaringan paket iptables/nftables adalah...", options: { A: "SELinux", B: "UFW (Uncomplicated Firewall)", C: "AppArmor", D: "Fail2ban" }, answer: "B" },
+            { id: 39, text: "Perangkat lunak keamanan server yang memantau file log autentikasi secara real-time dan secara otomatis memblokir alamat IP yang melakukan percobaan login gagal berulang kali (serangan brute-force) adalah...", options: { A: "Squid", B: "Fail2ban", C: "Rsync", D: "Nagios" }, answer: "B" },
+            { id: 40, text: "Protokol jaringan yang digunakan oleh server untuk menyinkronkan waktu jam sistem secara akurat dengan referensi server waktu standar dunia agar catatan log dan sertifikat keamanan tetap valid adalah...", options: { A: "SNMP", B: "NTP (Network Time Protocol)", C: "ICMP", D: "ARP" }, answer: "B" },
+            { id: 41, text: "Protokol standar yang digunakan oleh sistem monitoring jaringan (seperti Zabbix, Nagios, atau Cacti) untuk mengumpulkan metrik kinerja dan status kesehatan perangkat server dari jarak jauh adalah...", options: { A: "SMTP", B: "SNMP (Simple Network Management Protocol)", C: "DHCP", D: "TFTP" }, answer: "B" },
+            { id: 42, text: "Dalam teknologi virtualisasi server, perangkat lunak lapisan abstraksi yang memungkinkan beberapa mesin virtual (Virtual Machine) dengan sistem operasi berbeda berjalan bersamaan di atas satu server fisik adalah...", options: { A: "Container Engine", B: "Hypervisor", C: "Load Balancer", D: "Reverse Proxy" }, answer: "B" },
+            { id: 43, text: "Perbedaan mendasar antara Virtual Machine (VM) dan Container (seperti Docker) terletak pada arsitekturnya, yaitu...", options: { A: "Container menjalankan sistem operasi tamu (Guest OS) lengkap beserta kernel terpisah untuk setiap aplikasi", B: "Container berbagi kernel sistem operasi host yang sama dan hanya mengisolasi pustaka serta proses aplikasi sehingga jauh lebih ringan dan cepat", C: "VM tidak memerlukan perangkat keras server", D: "Container hanya dapat berjalan di sistem operasi Windows" }, answer: "B" },
+            { id: 44, text: "Teknik pendistribusian beban lalu lintas permintaan klien ke beberapa server backend secara merata agar tidak terjadi kelebihan beban (overload) pada satu server tunggal disebut...", options: { A: "Virtual Hosting", B: "Load Balancing", C: "Port Mirroring", D: "DNS Caching" }, answer: "B" },
+            { id: 45, text: "Algoritma load balancing paling dasar yang membagikan permintaan masuk secara bergiliran dan berurutan ke setiap server dalam daftar pool adalah...", options: { A: "Least Connections", B: "Round Robin", C: "IP Hash", D: "Weighted Response Time" }, answer: "B" },
+            { id: 46, text: "Layanan direktori terpusat berbasis protokol terbuka (seperti OpenLDAP atau Active Directory) di dalam infrastruktur server berfungsi utama untuk...", options: { A: "Menyimpan file video streaming", B: "Mengelola autentikasi terpusat (Single Sign-On), akun pengguna, grup, dan kebijakan akses jaringan", C: "Mengompresi file cadangan", D: "Menerjemahkan alamat IP menjadi domain" }, answer: "B" },
+            { id: 47, text: "Pada sistem Linux, informasi akun pengguna sistem (seperti username, UID, GID, direktori home, dan shell default) disimpan pada berkas...", options: { A: "/etc/shadow", B: "/etc/passwd", C: "/etc/group", D: "/etc/hosts" }, answer: "B" },
+            { id: 48, text: "Sedangkan kata sandi (password) pengguna yang sudah terenkripsi (hashed) beserta informasi kebijakan kedaluwarsa password di Linux disimpan secara aman pada berkas...", options: { A: "/etc/passwd", B: "/etc/shadow", C: "/etc/profile", D: "/etc/sudoers" }, answer: "B" },
+            { id: 49, text: "Dalam perencanaan pemulihan bencana (Disaster Recovery) server, metrik RPO (Recovery Point Objective) mengukur...", options: { A: "Batas waktu maksimal yang dapat ditoleransi untuk memulihkan sistem agar kembali beroperasi", B: "Batas maksimal toleransi kehilangan data yang diukur berdasarkan selisih waktu antara pencadangan terakhir dan saat terjadinya bencana", C: "Jumlah biaya pembelian perangkat server cadangan", D: "Kecepatan koneksi internet kantor pusat" }, answer: "B" },
+            { id: 50, text: "Langkah pertama yang sistematis dan paling tepat ketika administrator server menghadapi insiden layanan web server tiba-tiba tidak dapat diakses oleh pengguna adalah...", options: { A: "Langsung memformat ulang harddisk server", B: "Memeriksa status layanan, konektivitas jaringan/port, serta membaca catatan error log sistem untuk mengidentifikasi akar penyebabnya", C: "Mengganti nama domain perusahaan", D: "Mematikan server tanpa memeriksa log" }, answer: "B" }
+        ];
 
-        // FUNGSI SEMENTARA: Membuat 50 Soal Dummy
-        // Nanti akan diganti dengan data asli dari PDF Anda
-        function generateDummyQuestions(subjectName) {
-            let dummy = [];
-            const jawabanBenarAcak = ['A', 'B', 'C', 'D'];
-            for (let i = 1; i <= 50; i++) {
-                dummy.push({
-                    id: i,
-                    text: `(Ini adalah Soal Contoh) Pertanyaan nomor ${i} untuk ujian ${subjectName}. Pilihlah jawaban yang paling tepat dari pilihan di bawah ini.`,
-                    options: {
-                        A: `Pilihan A untuk soal ${i}. Ini merupakan kalimat pengecoh pertama.`,
-                        B: `Pilihan B untuk soal ${i}. Ini merupakan kalimat pengecoh kedua.`,
-                        C: `Pilihan C untuk soal ${i}. Jawaban mungkin ada di sini.`,
-                        D: `Pilihan D untuk soal ${i}. Atau mungkin ini jawaban yang benar.`
-                    },
-                    answer: jawabanBenarAcak[Math.floor(Math.random() * 4)] // Kunci jawaban acak
-                });
-            }
-            return dummy;
-        }
+        // =========================================================================
+        // 4. DATA SOAL BASIS DATA (STSI4105) - 50 SOAL
+        // =========================================================================
+        const soalBasisData = [
+            { id: 1, text: "Kumpulan data yang saling terhubung secara logis dan terorganisasi sedemikian rupa sehingga dapat diakses, dikelola, serta diperbarui secara efisien untuk memenuhi kebutuhan informasi organisasi dinamakan...", options: { A: "Sistem Operasi", B: "Basis Data (Database)", C: "Perangkat Keras", D: "Jaringan Komputer" }, answer: "B" },
+            { id: 2, text: "Kelemahan utama pendekatan pemrosesan file tradisional (file-based system) sebelum munculnya DBMS adalah terjadinya duplikasi data yang sama di berbagai file terpisah yang disebut...", options: { A: "Integritas data", B: "Redundansi data (Data Redundancy)", C: "Independensi data", D: "Normalisasi" }, answer: "B" },
+            { id: 3, text: "Perangkat lunak sistem yang memungkinkan pengguna mendefinisikan, membuat, memelihara, dan mengendalikan akses ke basis data (seperti PostgreSQL, MySQL, dan Oracle) adalah...", options: { A: "ERP", B: "DBMS (Database Management System)", C: "IDE", D: "Compiler" }, answer: "B" },
+            { id: 4, text: "Dalam arsitektur tiga skema ANSI-SPARC, tingkat skema yang menggambarkan struktur logis seluruh basis data bagi komunitas pengguna (entitas, atribut, relasi, dan batasan) tanpa memedulikan detail penyimpanan fisik adalah...", options: { A: "Skema Internal (Fisik)", B: "Skema Konseptual", C: "Skema Eksternal (View)", D: "Skema Perangkat Keras" }, answer: "B" },
+            { id: 5, text: "Kemampuan untuk mengubah skema fisik penyimpanan data (misalnya menambah indeks atau memindahkan disk) tanpa harus mengubah skema konseptual maupun program aplikasi disebut...", options: { A: "Independensi data logis", B: "Independensi data fisik", C: "Redundansi terkendali", D: "Konkurensi transaksi" }, answer: "B" },
+            { id: 6, text: "Pada pemodelan Entity-Relationship Diagram (ERD), objek atau konsep di dunia nyata yang dapat dibedakan secara unik dan datanya disimpan di dalam basis data disebut...", options: { A: "Atribut", B: "Entitas (Entity)", C: "Kardinalitas", D: "Domain" }, answer: "B" },
+            { id: 7, text: "Dalam notasi standar ERD Chen, simbol yang digunakan untuk merepresentasikan suatu Relasi (Relationship) antar-entitas adalah bentuk...", options: { A: "Persegi panjang", B: "Oval (Elips)", C: "Belah ketupat (Diamond)", D: "Segitiga" }, answer: "C" },
+            { id: 8, text: "Atribut pada entitas yang nilainya tidak disimpan secara fisik di dalam tabel, melainkan dihitung atau diturunkan dari atribut lain (misalnya atribut Umur yang dihitung dari Tanggal_Lahir) adalah...", options: { A: "Atribut komposit", B: "Atribut bernilai banyak (Multivalued)", C: "Atribut turunan (Derived attribute)", D: "Atribut kunci" }, answer: "C" },
+            { id: 9, text: "Entitas yang keberadaannya sangat bergantung pada keberadaan entitas induknya dan tidak memiliki kunci primer sendiri secara utuh dinamakan...", options: { A: "Entitas kuat (Strong entity)", B: "Entitas lemah (Weak entity)", C: "Entitas asosiatif", D: "Supertype" }, answer: "B" },
+            { id: 10, text: "Jika satu mahasiswa dapat mengambil banyak mata kuliah, dan satu mata kuliah dapat diambil oleh banyak mahasiswa, maka derajat kardinalitas relasi antara Mahasiswa dan Mata Kuliah adalah...", options: { A: "One-to-One (1:1)", B: "One-to-Many (1:N)", C: "Many-to-Many (M:N)", D: "Unary" }, answer: "C" },
+            { id: 11, text: "Dalam perancangan basis data relasional, cara yang tepat untuk mengimplementasikan relasi Many-to-Many (M:N) ke dalam tabel fisik adalah...", options: { A: "Menggabungkan kedua tabel menjadi satu tabel besar", B: "Membuat tabel penghubung (junction / associative table) baru yang memuat Foreign Key dari kedua entitas utama", C: "Menghapus salah satu entitas", D: "Menambahkan banyak kolom berulang pada salah satu tabel" }, answer: "B" },
+            { id: 12, text: "Dalam model basis data relasional, istilah formal untuk menyebut sebuah baris data di dalam suatu tabel (relasi) adalah...", options: { A: "Attribute", B: "Tuple", C: "Domain", D: "Degree" }, answer: "B" },
+            { id: 13, text: "Jumlah kolom (atribut) yang dimiliki oleh sebuah tabel dalam terminologi model relasional disebut sebagai...", options: { A: "Kardinalitas (Cardinality)", B: "Derajat (Degree)", C: "Kunci kandidat", D: "Indeks" }, answer: "B" },
+            { id: 14, text: "Satu atau gabungan atribut yang terpilih dari daftar Candidate Key untuk secara unik mengidentifikasi setiap baris dalam tabel serta tidak boleh bernilai NULL adalah...", options: { A: "Foreign Key", B: "Primary Key", C: "Alternate Key", D: "Secondary Key" }, answer: "B" },
+            { id: 15, text: "Atribut atau sekumpulan atribut pada suatu tabel yang nilainya merujuk pada Primary Key di tabel lain untuk membangun keterhubungan antar-tabel dinamakan...", options: { A: "Primary Key", B: "Super Key", C: "Foreign Key (Kunci Tamu)", D: "Composite Key" }, answer: "C" },
+            { id: 16, text: "Aturan integritas basis data yang memastikan bahwa setiap nilai Foreign Key pada tabel anak harus cocok dengan nilai Primary Key yang ada pada tabel induknya atau bernilai NULL adalah...", options: { A: "Entity Integrity", B: "Referential Integrity (Integritas Referensial)", C: "Domain Integrity", D: "User-Defined Integrity" }, answer: "B" },
+            { id: 17, text: "Proses pengorganisasian atribut dan tabel dalam basis data relasional untuk meminimalkan redundansi data serta mencegah anomali insert, update, dan delete disebut...", options: { A: "Denormalisasi", B: "Normalisasi", C: "Enkripsi", D: "Fragmentasi" }, answer: "B" },
+            { id: 18, text: "Syarat utama agar sebuah tabel memenuhi Bentuk Normal Pertama (1NF / First Normal Form) adalah...", options: { A: "Tidak memiliki ketergantungan transitif", B: "Setiap sel perpotongan baris dan kolom hanya berisi satu nilai tunggal (atomik) dan tidak ada kelompok atribut berulang", C: "Semua atribut non-kunci bergantung penuh pada Primary Key", D: "Setiap determinan adalah Candidate Key" }, answer: "B" },
+            { id: 19, text: "Sebuah tabel dikatakan berada dalam Bentuk Normal Kedua (2NF) apabila sudah memenuhi 1NF dan...", options: { A: "Tidak ada ketergantungan parsial (partial dependency) atribut non-kunci terhadap sebagian dari Primary Key komposit", B: "Tidak ada ketergantungan transitif antar atribut non-kunci", C: "Hanya memiliki satu kolom Primary Key", D: "Tidak memiliki Foreign Key" }, answer: "A" },
+            { id: 20, text: "Bentuk Normal Ketiga (3NF) tercapai apabila tabel sudah berada dalam 2NF dan berhasil menghilangkan...", options: { A: "Atribut bernilai ganda", B: "Ketergantungan parsial", C: "Ketergantungan transitif (transitive dependency) antar atribut non-kunci", D: "Seluruh Foreign Key" }, answer: "C" },
+            { id: 21, text: "Bentuk normal yang merupakan penyempurnaan lebih ketat dari 3NF, di mana setiap determinan (atribut penentu) di dalam tabel harus merupakan Candidate Key, disebut...", options: { A: "1NF", B: "BCNF (Boyce-Codd Normal Form)", C: "4NF", D: "5NF" }, answer: "B" },
+            { id: 22, text: "Kelompok perintah SQL yang digunakan untuk mendefinisikan, mengubah, dan menghapus struktur objek basis data (seperti CREATE, ALTER, DROP) termasuk kategori...", options: { A: "DML (Data Manipulation Language)", B: "DDL (Data Definition Language)", C: "DCL (Data Control Language)", D: "TCL (Transaction Control Language)" }, answer: "B" },
+            { id: 23, text: "Perintah SQL yang termasuk ke dalam kelompok Data Manipulation Language (DML) untuk memodifikasi data di dalam tabel adalah...", options: { A: "CREATE, ALTER, DROP", B: "SELECT, INSERT, UPDATE, DELETE", C: "GRANT, REVOKE", D: "COMMIT, ROLLBACK" }, answer: "B" },
+            { id: 24, text: "Perbedaan mendasar antara perintah DROP TABLE dan TRUNCATE TABLE dalam SQL adalah...", options: { A: "DROP TABLE hanya menghapus isi baris data dan mempertahankan struktur tabel, sedangkan TRUNCATE menghapus tabel beserta strukturnya", B: "TRUNCATE TABLE menghapus seluruh baris data dengan cepat namun struktur tabel tetap ada, sedangkan DROP TABLE menghapus seluruh data sekaligus definisi struktur tabelnya dari basis data", C: "Keduanya memerlukan klausa WHERE", D: "DROP TABLE hanya berfungsi pada database NoSQL" }, answer: "B" },
+            { id: 25, text: "Pada query SQL SELECT, klausa yang berfungsi menyaring baris data berdasarkan kondisi tertentu sebelum dilakukan pengelompokan (GROUP BY) adalah...", options: { A: "HAVING", B: "WHERE", C: "ORDER BY", D: "LIMIT" }, answer: "B" },
+            { id: 26, text: "Klausa pada perintah SQL yang digunakan untuk menyaring hasil pengelompokan fungsi agregasi (seperti COUNT, SUM, AVG) setelah klausa GROUP BY dijalankan adalah...", options: { A: "WHERE", B: "HAVING", C: "DISTINCT", D: "JOIN" }, answer: "B" },
+            { id: 27, text: "Jenis operasi JOIN dalam SQL yang mengembalikan seluruh baris dari tabel sebelah kiri beserta baris yang cocok dari tabel sebelah kanan, dan mengisi nilai NULL apabila tidak ada kecocokan di tabel kanan adalah...", options: { A: "INNER JOIN", B: "LEFT OUTER JOIN (LEFT JOIN)", C: "RIGHT OUTER JOIN", D: "CROSS JOIN" }, answer: "B" },
+            { id: 28, text: "Kata kunci pada perintah SELECT SQL yang digunakan untuk menghilangkan baris-baris duplikat sehingga hanya menampilkan nilai-nilai yang unik adalah...", options: { A: "UNIQUE", B: "DISTINCT", C: "SINGLE", D: "FILTER" }, answer: "B" },
+            { id: 29, text: "Dalam bahasa formal aljabar relasional, operasi yang berfungsi memilih baris-baris (tuple) tertentu dari suatu relasi yang memenuhi predikat kondisi tertentu disimbolkan dengan...", options: { A: "Proyeksi (π)", B: "Seleksi (σ)", C: "Cartesian Product (×)", D: "Union (∪)" }, answer: "B" },
+            { id: 30, text: "Sedangkan operasi aljabar relasional yang berfungsi mengambil kolom-kolom (atribut) tertentu saja dari sebuah tabel disimbolkan dengan...", options: { A: "Seleksi (σ)", B: "Proyeksi (π)", C: "Difference (−)", D: "Join (⋈)" }, answer: "B" },
+            { id: 31, text: "Tabel virtual di dalam basis data yang isinya didefinisikan berdasarkan hasil query SELECT dari satu atau beberapa tabel dasar tanpa menyimpan data fisik tersendiri disebut...", options: { A: "Index", B: "View", C: "Trigger", D: "Sequence" }, answer: "B" },
+            { id: 32, text: "Struktur data khusus (umumnya menggunakan B-Tree atau Hash) yang dibuat pada satu atau beberapa kolom tabel untuk mempercepat operasi pencarian data (SELECT) adalah...", options: { A: "Constraint", B: "Index", C: "View", D: "Cursor" }, answer: "B" },
+            { id: 33, text: "Blok kode SQL prosedural yang tersimpan di dalam basis data dan secara otomatis dieksekusi oleh DBMS ketika terjadi peristiwa tertentu (seperti INSERT, UPDATE, atau DELETE) pada suatu tabel disebut...", options: { A: "Stored Function", B: "Trigger", C: "View", D: "Synonym" }, answer: "B" },
+            { id: 34, text: "Dalam konsep manajemen transaksi basis data, empat sifat wajib yang menjamin keandalan pemrosesan transaksi dikenal dengan akronim...", options: { A: "CRUD", B: "ACID (Atomicity, Consistency, Isolation, Durability)", C: "BASE", D: "OLAP" }, answer: "B" },
+            { id: 35, text: "Sifat Atomicity pada transaksi basis data memiliki arti bahwa...", options: { A: "Data transaksi dapat dibaca oleh transaksi lain sebelum selesai", B: "Seluruh rangkaian operasi di dalam satu transaksi harus dieksekusi sampai tuntas sepenuhnya atau dibatalkan seluruhnya (all-or-nothing)", C: "Data yang sudah di-commit akan hilang saat listrik padam", D: "Transaksi hanya boleh terdiri dari satu perintah SQL" }, answer: "B" },
+            { id: 36, text: "Perintah Transaction Control Language (TCL) yang digunakan untuk membatalkan seluruh perubahan data yang dilakukan dalam transaksi aktif dan mengembalikannya ke kondisi stabil terakhir adalah...", options: { A: "COMMIT", B: "ROLLBACK", C: "SAVEPOINT", D: "REVOKE" }, answer: "B" },
+            { id: 37, text: "Masalah konkurensi transaksi di mana suatu transaksi membaca data yang belum di-commit oleh transaksi lain yang sedang berjalan (sehingga berisiko membaca data tidak valid jika transaksi pertama di-rollback) disebut...", options: { A: "Lost Update", B: "Dirty Read", C: "Phantom Read", D: "Deadlock" }, answer: "B" },
+            { id: 38, text: "Kondisi kebuntuan dalam pengendalian konkurensi basis data di mana dua atau lebih transaksi saling menunggu pelepasan kunci (lock) sumber daya yang sedang dipegang oleh transaksi lainnya secara melingkar disebut...", options: { A: "Starvation", B: "Deadlock", C: "Checkpoint", D: "Normalization" }, answer: "B" },
+            { id: 39, text: "Perintah Data Control Language (DCL) yang digunakan oleh administrator basis data untuk memberikan hak akses tertentu (seperti SELECT atau INSERT) kepada suatu akun pengguna adalah...", options: { A: "ALLOW", B: "GRANT", C: "PERMIT", D: "REVOKE" }, answer: "B" },
+            { id: 40, text: "Untuk mencabut kembali hak akses yang sebelumnya telah diberikan kepada pengguna basis data, perintah SQL yang dijalankan adalah...", options: { A: "DENY", B: "REMOVE", C: "REVOKE", D: "DROP" }, answer: "C" },
+            { id: 41, text: "Sistem basis data yang dirancang khusus untuk menangani pemrosesan transaksi harian berskala besar secara real-time dengan operasi baca-tulis cepat dan terstruktur dikenal dengan istilah...", options: { A: "OLAP (Online Analytical Processing)", B: "OLTP (Online Transaction Processing)", C: "Data Mining", D: "Data Lake" }, answer: "B" },
+            { id: 42, text: "Sebaliknya, sistem yang dioptimalkan untuk analisis data historis multidimensi berskala besar guna mendukung pengambilan keputusan strategis manajemen disebut...", options: { A: "OLTP", B: "OLAP (Online Analytical Processing)", C: "RDBMS Transaksional", D: "File System" }, answer: "B" },
+            { id: 43, text: "Skema pemodelan dimensional pada Data Warehouse yang terdiri dari satu tabel fakta (Fact Table) di pusat yang dikelilingi langsung oleh beberapa tabel dimensi (Dimension Tables) terdenormalisasi disebut...", options: { A: "Snowflake Schema", B: "Star Schema (Skema Bintang)", C: "Relational Schema 3NF", D: "Network Schema" }, answer: "B" },
+            { id: 44, text: "Basis data non-relasional (NoSQL) seperti MongoDB yang menyimpan data dalam format objek mirip JSON/BSON tergolong ke dalam kategori...", options: { A: "Key-Value Store", B: "Document Store (Document-Oriented Database)", C: "Column-Family Store", D: "Graph Database" }, answer: "B" },
+            { id: 45, text: "Jenis basis data NoSQL yang menyimpan entitas sebagai simpul (node) dan hubungan antar-entitas sebagai sisi (edge), sehingga sangat efisien untuk jejaring sosial dan sistem rekomendasi, adalah...", options: { A: "Key-Value Store", B: "Graph Database (seperti Neo4j)", C: "Relational Database", D: "Time-Series Database" }, answer: "B" },
+            { id: 46, text: "Dalam teori sistem basis data terdistribusi, Teorema CAP menyatakan bahwa sebuah sistem penyimpanan terdistribusi tidak dapat menjamin secara bersamaan ketiga sifat berikut...", options: { A: "Consistency, Availability, dan Partition Tolerance", B: "Concurrency, Atomicity, dan Performance", C: "Confidentiality, Authentication, dan Privacy", D: "Capacity, Accuracy, dan Portability" }, answer: "A" },
+            { id: 47, text: "Teknik pemecahan satu tabel basis data berukuran sangat besar secara horizontal menjadi beberapa bagian lebih kecil yang tersebar di beberapa server berbeda berdasarkan kunci partisi disebut...", options: { A: "Normalization", B: "Sharding", C: "Indexing", D: "Triggering" }, answer: "B" },
+            { id: 48, text: "Proses menyalin dan menyinkronkan data secara otomatis dari server basis data utama (Primary/Master) ke satu atau lebih server cadangan (Replica/Slave) untuk meningkatkan ketersediaan dan performa baca disebut...", options: { A: "Fragmentasi", B: "Replikasi Basis Data (Database Replication)", C: "Normalisasi", D: "Enkripsi" }, answer: "B" },
+            { id: 49, text: "Jenis kerentanan keamanan aplikasi basis data di mana penyerang menyisipkan kode perintah SQL berbahaya melalui input formulir pengguna yang tidak divalidasi dengan benar disebut...", options: { A: "Cross-Site Scripting (XSS)", B: "SQL Injection", C: "DDoS Attack", D: "Man-in-the-Middle" }, answer: "B" },
+            { id: 50, text: "Langkah pencegahan paling efektif di sisi kode program aplikasi untuk melindungi basis data dari serangan SQL Injection adalah...", options: { A: "Menyembunyikan nama tabel di HTML", B: "Menggunakan Prepared Statements (Parameterized Queries)", C: "Menonaktifkan indeks pada semua tabel", D: "Mengganti port default server" }, answer: "B" }
+        ];
 
         function renderDashboard() {
             const list = document.getElementById('subject-list');
@@ -1211,7 +811,10 @@ const soalProsesBisnis = [
                         <div>
                             <span class="text-xs font-bold text-gray-400 tracking-wider uppercase">${mk.kode}</span>
                             <h3 class="text-xl font-bold text-gray-800 leading-tight mt-1 mb-2">${mk.nama}</h3>
-                            <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded font-medium"><i class="far fa-file-alt mr-1"></i> 50 Pilihan Ganda</span>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <span class="inline-block bg-gray-100 text-gray-600 text-xs px-2.5 py-1 rounded font-medium"><i class="far fa-file-alt mr-1"></i> 50 Pilihan Ganda</span>
+                                <span class="inline-block bg-blue-50 text-blue-700 text-xs px-2.5 py-1 rounded font-medium"><i class="far fa-calendar-alt mr-1"></i> ${mk.sesi}</span>
+                            </div>
                         </div>
                     </div>
                     <div class="bg-blue-50/50 px-6 py-4 border-t border-gray-100 mt-auto group">
@@ -1231,26 +834,20 @@ const soalProsesBisnis = [
             currentQuestionIndex = 0;
             userAnswers = {};
 
-            // Cek apakah yang dipilih adalah Sistem Informasi Manajemen (STSI4207)
-if (idMataKuliah === 'STSI4207') {
-    questionsData = soalSIM;
-}
-else if (idMataKuliah === 'STSI4102') {
-    questionsData = soalAlgoritma;
-}
-else if (idMataKuliah === 'STSI4206') {
-        questionsData = soalProsesBisnis; 
-    } 
-else if (idMataKuliah === 'MKDI4203') {
-        questionsData = soalWirausaha; 
-    }
-else {
-    questionsData = generateDummyQuestions(currentSubject.nama);
-}
+            // Hubungkan tiap kode MK ke bank soalnya masing-masing
+            if (idMataKuliah === 'FSAP4102') {
+                questionsData = soalTeoriOrganisasi;
+            } else if (idMataKuliah === 'STSI4303') {
+                questionsData = soalPPB;
+            } else if (idMataKuliah === 'STSI4302') {
+                questionsData = soalAdminServer;
+            } else if (idMataKuliah === 'STSI4105') {
+                questionsData = soalBasisData;
+            }
             
             // Set Text Header
             document.getElementById('quiz-title').innerText = currentSubject.nama;
-            document.getElementById('quiz-code').innerText = currentSubject.kode;
+            document.getElementById('quiz-code').innerText = `${currentSubject.kode} • ${currentSubject.sesi}`;
 
             // Tampilkan View
             document.getElementById('dashboard-view').classList.add('hidden');
@@ -1286,33 +883,27 @@ else {
                 let textClass = 'pt-1 font-medium leading-relaxed ';
                 
                 if (isAnswered) {
-                    // Kunci tombol jika sudah dijawab
                     btn.disabled = true;
                     btn.style.cursor = 'default';
                     
                     if (isCorrectAnswer) {
-                        // Jawaban Benar (selalu dihijaukan)
                         baseClass += 'bg-green-50 border-green-500 text-green-900 shadow-sm';
                         letterClass += 'bg-green-500 border-green-500 text-white';
                         textClass += 'text-green-800';
                     } else if (isSelected && !isCorrectAnswer) {
-                        // Jawaban yang dipilih salah (dimerahkan)
                         baseClass += 'bg-red-50 border-red-500 text-red-900';
                         letterClass += 'bg-red-500 border-red-500 text-white';
                         textClass += 'text-red-800';
                     } else {
-                        // Opsi sisanya yang tidak dipilih diredupkan
                         baseClass += 'border-gray-200 opacity-50 bg-gray-50';
                         letterClass += 'border-gray-300 text-gray-400';
                         textClass += 'text-gray-500';
                     }
                 } else {
-                    // Kondisi belum dijawab
                     baseClass += 'border-gray-200 hover:border-blue-300 hover:bg-blue-50 cursor-pointer';
                     letterClass += 'border-gray-300 text-gray-500';
                     textClass += 'text-gray-700';
                     
-                    // Tambahkan event click hanya jika belum dijawab
                     btn.onclick = () => pilihJawaban(key);
                 }
                 
@@ -1346,8 +937,8 @@ else {
 
         function pilihJawaban(kunci) {
             userAnswers[currentQuestionIndex] = kunci;
-            renderQuestion(); // Render ulang opsi untuk beri warna biru
-            renderGrid();     // Render ulang grid untuk beri warna hijau
+            renderQuestion();
+            renderGrid();
         }
 
         function bersihkanJawaban() {
@@ -1365,7 +956,7 @@ else {
                 const isAnswered = userAnswers[i] !== undefined;
                 
                 let baseClass = 'q-number w-full aspect-square rounded-lg font-bold text-sm flex items-center justify-center border-2 ';
-                if(isAnswered) baseClass += 'answered';
+                if (isAnswered) baseClass += 'answered';
                 else baseClass += 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100';
 
                 btn.className = baseClass;
@@ -1381,17 +972,14 @@ else {
         }
 
         function updateGridSelection() {
-            // Hapus cincin biru (indikator aktif) dari semua tombol grid
             document.querySelectorAll('.q-number').forEach(btn => {
                 btn.classList.remove('ring-4', 'ring-blue-200', 'border-blue-500');
-                // Restore border if not answered
-                if(!btn.classList.contains('answered')) {
+                if (!btn.classList.contains('answered')) {
                     btn.classList.add('border-gray-200');
                 }
             });
-            // Beri cincin biru pada soal yang sedang dibuka
             const activeBtn = document.getElementById(`grid-btn-${currentQuestionIndex}`);
-            if(activeBtn) {
+            if (activeBtn) {
                 activeBtn.classList.add('ring-4', 'ring-blue-200', 'border-blue-500');
                 activeBtn.classList.remove('border-gray-200');
             }
@@ -1415,7 +1003,7 @@ else {
 
         // --- TIMER ---
         function mulaiTimer() {
-            timeLeft = 90 * 60; // Set 90 Menit
+            timeLeft = 90 * 60;
             clearInterval(timerInterval);
             updateTampilanWaktu();
             timerInterval = setInterval(() => {
@@ -1439,9 +1027,8 @@ else {
             document.getElementById('time-text').innerText = 
                 `${menit.toString().padStart(2, '0')}:${detik.toString().padStart(2, '0')}`;
             
-            // Ubah warna merah jika sisa < 5 menit
             const timerDisplay = document.getElementById('timer-display');
-            if(timeLeft < 300) {
+            if (timeLeft < 300) {
                 timerDisplay.classList.replace('text-blue-800', 'text-red-600');
                 timerDisplay.classList.replace('border-blue-200', 'border-red-200');
                 timerDisplay.querySelector('i').classList.replace('text-blue-500', 'text-red-500');
@@ -1499,10 +1086,9 @@ else {
         }
 
         function hitungDanTampilkanNilai() {
-            clearInterval(timerInterval); // Stop timer
+            clearInterval(timerInterval);
             
             let jumlahBenar = 0;
-            // Evaluasi jawaban
             questionsData.forEach((q, index) => {
                 if (userAnswers[index] === q.answer) {
                     jumlahBenar++;
@@ -1513,19 +1099,16 @@ else {
             const jumlahSalah = total - jumlahBenar;
             const nilaiAkhir = Math.round((jumlahBenar / total) * 100);
 
-            // Update UI Modal Hasil
             document.getElementById('final-score').innerText = nilaiAkhir;
             document.getElementById('correct-count').innerText = jumlahBenar;
             document.getElementById('wrong-count').innerText = jumlahSalah;
 
-            // Ganti warna teks nilai berdasarkan skor
             const scoreEl = document.getElementById('final-score');
             scoreEl.className = 'text-6xl font-black mb-4 drop-shadow-sm ';
-            if(nilaiAkhir >= 80) scoreEl.className += 'text-green-600';
-            else if(nilaiAkhir >= 60) scoreEl.className += 'text-blue-600';
+            if (nilaiAkhir >= 80) scoreEl.className += 'text-green-600';
+            else if (nilaiAkhir >= 60) scoreEl.className += 'text-blue-600';
             else scoreEl.className += 'text-red-600';
 
-            // Tampilkan Modal
             const modal = document.getElementById('result-modal');
             const content = document.getElementById('result-content');
             modal.classList.remove('hidden');
@@ -1537,7 +1120,6 @@ else {
             document.getElementById('quiz-view').classList.add('hidden');
             document.getElementById('dashboard-view').classList.remove('hidden');
             
-            // Reset timer display warnanya
             const timerDisplay = document.getElementById('timer-display');
             timerDisplay.classList.replace('text-red-600', 'text-blue-800');
             timerDisplay.classList.replace('border-red-200', 'border-blue-200');
@@ -1549,5 +1131,6 @@ else {
     </script>
     <footer class="mt-12 mb-6 text-center text-gray-500 text-sm">
         &copy; 2026 Soal Latihan UAS Sistem Informasi UT by Sodikin M.
+    </footer>
 </body>
 </html>
